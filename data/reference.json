@@ -1621,6 +1621,99 @@
           ]
         }
       ]
+    },
+    {
+      "id": "animals",
+      "title": "Animals",
+      "blurb": "Masculine, feminine, and plural forms.",
+      "kind": "animals",
+      "lead": "Common animals in Maltese, with their masculine, feminine, and plural forms.",
+      "items": [
+        {
+          "id": "dog",
+          "english": "Dog",
+          "masculine": "kelb",
+          "feminine": "kelba",
+          "plural": "klieb"
+        },
+        {
+          "id": "cat",
+          "english": "Cat",
+          "masculine": "qattus",
+          "feminine": "qattusa",
+          "plural": "qtates"
+        },
+        {
+          "id": "horse",
+          "english": "Horse",
+          "masculine": "żiemel",
+          "feminine": "debba",
+          "plural": "żwiemel"
+        },
+        {
+          "id": "cow",
+          "english": "Cow / Bull",
+          "masculine": "barri",
+          "feminine": "baqra",
+          "plural": "baqar"
+        },
+        {
+          "id": "sheep",
+          "english": "Sheep",
+          "masculine": "muntun",
+          "feminine": "nagħġa",
+          "plural": "nagħaġ"
+        },
+        {
+          "id": "goat",
+          "english": "Goat",
+          "masculine": "bodbod",
+          "feminine": "mogħża",
+          "plural": "mogħoż"
+        },
+        {
+          "id": "chicken",
+          "english": "Chicken",
+          "masculine": "serduk",
+          "feminine": "tiġieġa",
+          "plural": "tiġieġ"
+        },
+        {
+          "id": "duck",
+          "english": "Duck",
+          "masculine": "papru",
+          "feminine": "papra",
+          "plural": "papri"
+        },
+        {
+          "id": "rabbit",
+          "english": "Rabbit",
+          "masculine": "fenek",
+          "feminine": "fenka",
+          "plural": "fniek"
+        },
+        {
+          "id": "lion",
+          "english": "Lion",
+          "masculine": "iljun",
+          "feminine": "iljuna",
+          "plural": "iljuni"
+        },
+        {
+          "id": "donkey",
+          "english": "Donkey",
+          "masculine": "ħmar",
+          "feminine": "ħmara",
+          "plural": "ħmir"
+        },
+        {
+          "id": "pig",
+          "english": "Pig",
+          "masculine": "ħanżir",
+          "feminine": "ħanżira",
+          "plural": "ħnieżer"
+        }
+      ]
     }
   ]
 }

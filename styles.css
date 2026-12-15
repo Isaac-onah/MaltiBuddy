@@ -2553,3 +2553,222 @@ h1, h2, h3, h4 { margin: 0; }
     background: linear-gradient(to top, #f4f6f9 70%, rgba(244, 246, 249, 0));
   }
 }
+
+/* --- Choice options: clear selected state (wins over hover) --- */
+.option { background: #ffffff; transition: border-color 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease; }
+
+.option:hover:not(:disabled):not(.is-picked) { border-color: var(--line-strong); }
+
+.option.is-picked,
+.option.is-picked:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: #fef2f2;
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+
+.option.is-picked .option-key { color: var(--accent); font-weight: 700; }
+
+.option.is-correct,
+.option.is-correct:hover:not(:disabled) { border-color: #86c5a4; background: var(--moss-soft); box-shadow: none; }
+
+.option.is-wrong,
+.option.is-wrong:hover:not(:disabled) { border-color: #f1a7ae; background: var(--garnet-soft); box-shadow: none; }
+
+/* --- Lesson header + tabs stay pinned while the middle column scrolls --- */
+.lesson-sticky {
+  position: sticky;
+  top: -1.5rem;
+  z-index: 6;
+  margin: -1.5rem -1.5rem 1rem;
+  padding: 1.5rem 1.5rem 0;
+  background: #f4f6f9;
+  border-bottom: 1px solid var(--line);
+}
+
+.lesson-sticky .tabs {
+  margin: 0.9rem 0 0;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.tab {
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 0.35rem 0 0.6rem;
+  margin-bottom: -1px;
+}
+
+.tab[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.section-note { font-size: 0.88rem; margin-bottom: 1.1rem; }
+
+/* --- Reading: conversation layout (speaker vs. speech) --- */
+.passage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.passage-head .passage-label { margin: 0; }
+
+.dialogue-cast { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+.dialogue {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.dialogue-scene {
+  align-self: center;
+  margin: 0.15rem 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.dialogue-line {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  max-width: 85%;
+}
+
+.dialogue-line.is-right {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+/* Speaker name: small, bold UI label */
+.dialogue-speaker,
+.dialogue-chip {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dialogue-speaker { padding: 0 0.35rem; color: var(--sp-ink); }
+
+.dialogue-chip {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--sp-soft);
+  color: var(--sp-ink);
+}
+
+/* What they said: larger reading text in a bubble */
+.dialogue-text {
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  border-radius: 4px 14px 14px 14px;
+  background: var(--sp-soft);
+  border-left: 3px solid var(--sp-ink);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.dialogue-line.is-right .dialogue-text {
+  border-radius: 14px 4px 14px 14px;
+  border-left: 0;
+  border-right: 3px solid var(--sp-ink);
+}
+
+.speaker-0 { --sp-ink: #cf142b; --sp-soft: #fef2f2; }
+.speaker-1 { --sp-ink: #374151; --sp-soft: #f1f3f5; }
+.speaker-2 { --sp-ink: #1d4ed8; --sp-soft: #eff6ff; }
+.speaker-3 { --sp-ink: #047857; --sp-soft: #ecfdf5; }
+
+/* --- Reference: Animals (SVG + Masculine / Feminine / Plural) --- */
+.animal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.75rem;
+}
+
+.animal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.animal-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.animal-art {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: #fef2f2;
+  color: var(--accent);
+}
+
+.animal-title {
+  margin: 0;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.animal-forms {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.animal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+}
+
+.animal-row dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.animal-row dd {
+  margin: 0;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 600;
+  color: var(--ink);
+}

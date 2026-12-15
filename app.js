@@ -587,7 +587,7 @@ function dashRightSidebarHtml() {
       </a>`;
   }).join("");
 
-  const topics = (state.reference?.topics || []).slice(0, 6);
+  const topics = state.reference?.topics || [];
   const refRows = topics.map((topic) => `
     <a class="dash-ref-item" href="#/reference/${esc(topic.id)}">
       <span class="dash-ref-dot" aria-hidden="true">${icon("bookOpen", 15)}</span>
@@ -1051,6 +1051,7 @@ function lessonHtml() {
   if (state.lessonError || !state.lesson) return missingLesson();
   const { kicker, heading } = splitTitle(state.lesson.title, state.lesson.lesson_id);
   return shell(`
+    <div class="lesson-sticky">
     <div class="lesson-head">
       <div class="lesson-head-row">
         <div>
@@ -1061,6 +1062,8 @@ function lessonHtml() {
       </div>
     </div>
     ${tabsHtml()}
+    </div>
+    ${sectionNoteHtml()}
     ${state.quiz?.finished ? resultsBlock() : practiceBlock()}`);
 }
 
@@ -1085,8 +1088,11 @@ function tabsHtml() {
     const current = section.id === state.section ? ' aria-current="page"' : "";
     return `<a class="tab" href="#/lesson/${id}/${section.id}"${current}>${section.label}</a>`;
   }).join("");
-  const note = state.quiz?.finished ? "" : `<p class="section-note">${esc(NOTES[state.section] || "")}</p>`;
-  return `<nav class="tabs" aria-label="Practice">${tabs}</nav>${note}`;
+  return `<nav class="tabs" aria-label="Practice">${tabs}</nav>`;
+}
+
+function sectionNoteHtml() {
+  return state.quiz?.finished ? "" : `<p class="section-note">${esc(NOTES[state.section] || "")}</p>`;
 }
 
 function practiceBlock() {
@@ -1202,11 +1208,44 @@ function quizBlock() {
     ${item.kind === "choice" ? choiceHtml(item, quiz) : textHtml(item, quiz)}`;
 }
 
+const SPEAKER_LINE = /^\s*([A-ZÀ-ÿĊĠĦŻ][^:\n]{0,24}?):\s+(.+)$/u;
+
 function passageHtml() {
   const text = state.lesson.comprehension?.text || "";
+  const lines = text.split("\n");
+  const spoken = lines.filter((line) => SPEAKER_LINE.test(line));
+
+  if (spoken.length < 2) {
+    return `
+      <p class="kicker passage-label">Passage</p>
+      <blockquote class="passage" lang="mt">${esc(text)}</blockquote>`;
+  }
+
+  const speakers = [];
+  const rows = lines.map((line) => {
+    if (!line.trim()) return "";
+    const match = line.match(SPEAKER_LINE);
+    if (!match) return `<p class="dialogue-scene">${esc(line.trim())}</p>`;
+    const name = match[1].trim();
+    if (!speakers.includes(name)) speakers.push(name);
+    const slot = speakers.indexOf(name) % 4;
+    const side = speakers.indexOf(name) % 2 === 1 ? " is-right" : "";
+    return `
+      <div class="dialogue-line speaker-${slot}${side}">
+        <span class="dialogue-speaker">${esc(name)}</span>
+        <p class="dialogue-text">${esc(match[2].trim())}</p>
+      </div>`;
+  }).join("");
+
+  const cast = speakers.map((name, i) =>
+    `<span class="dialogue-chip speaker-${i % 4}">${esc(name)}</span>`).join("");
+
   return `
-    <p class="kicker passage-label">Passage</p>
-    <blockquote class="passage" lang="mt">${esc(text)}</blockquote>`;
+    <div class="passage-head">
+      <p class="kicker passage-label">Conversation</p>
+      <div class="dialogue-cast" aria-label="Speakers">${cast}</div>
+    </div>
+    <div class="dialogue" lang="mt">${rows}</div>`;
 }
 
 function directionControl() {
@@ -1376,6 +1415,7 @@ function findBits(item, extra) {
     item?.form, item?.title, item?.word, item?.kind, item?.sound, item?.means,
     item?.example, item?.gloss, item?.note, item?.formed, item?.join, item?.joined,
     item?.also, item?.alsoGloss,
+    item?.english, item?.masculine, item?.feminine, item?.plural,
     ...(extra || []),
   ].filter(Boolean).join(" ");
 }
@@ -1465,7 +1505,44 @@ function referenceBody(topic) {
   if (topic.kind === "prepositions") return prepositionsHtml(topic);
   if (topic.kind === "particles") return particlesHtml(topic);
   if (topic.kind === "phrases") return phrasesHtml(topic);
+  if (topic.kind === "animals") return animalsHtml(topic);
   return "";
+}
+
+const ANIMAL_SVGS = {
+  dog: '<circle cx="24" cy="26" r="10"/><path d="M16 19 12 11l7 4M32 19l4-8-7 4"/><circle cx="20.5" cy="24.5" r="1.2" fill="currentColor"/><circle cx="27.5" cy="24.5" r="1.2" fill="currentColor"/><path d="M22 29.5q2 1.8 4 0"/>',
+  cat: '<circle cx="24" cy="27" r="10"/><path d="M15 21 13 11l7 6M33 21l2-10-7 6"/><circle cx="20.5" cy="25.5" r="1.2" fill="currentColor"/><circle cx="27.5" cy="25.5" r="1.2" fill="currentColor"/><path d="M22 30l2 1.5L26 30M11 27h5M32 27h5"/>',
+  horse: '<path d="M15 36v-12l5-10 4-4 3 4 7 4-2 5-6-1v14"/><path d="M19 14l-5 4"/><circle cx="26.5" cy="15.5" r="1.1" fill="currentColor"/>',
+  cow: '<rect x="14" y="19" width="20" height="16" rx="7"/><path d="M14 21q-4-5-2-9M34 21q4-5 2-9"/><circle cx="20" cy="24.5" r="1.2" fill="currentColor"/><circle cx="28" cy="24.5" r="1.2" fill="currentColor"/><ellipse cx="24" cy="30.5" rx="5.5" ry="3.2"/>',
+  sheep: '<circle cx="24" cy="25" r="10"/><path d="M15 22a4 4 0 0 1 4-6 4 4 0 0 1 10 0 4 4 0 0 1 4 6"/><circle cx="20.5" cy="25" r="1.2" fill="currentColor"/><circle cx="27.5" cy="25" r="1.2" fill="currentColor"/><path d="M22 29.5h4"/>',
+  goat: '<path d="M17 18l-2-7M31 18l2-7"/><path d="M16 19h16l-2 13-6 4-6-4z"/><circle cx="20.5" cy="24" r="1.1" fill="currentColor"/><circle cx="27.5" cy="24" r="1.1" fill="currentColor"/><path d="M24 36v3"/>',
+  chicken: '<circle cx="24" cy="27" r="9"/><path d="M20 18c0-3 2-5 4-3 2-2 4 0 4 3"/><path d="M24 27l5 2-5 2z"/><circle cx="21" cy="25" r="1.1" fill="currentColor"/>',
+  duck: '<path d="M14 29c0-6 4-11 9-11 4 0 7 3 7 7l6 1-5 3c-1 4-5 7-10 7-4 0-7-3-7-7z"/><circle cx="24" cy="22" r="1.1" fill="currentColor"/>',
+  rabbit: '<ellipse cx="24" cy="29" rx="9" ry="8"/><path d="M19 22c-2-7 0-12 2-12s3 5 2 11M29 22c2-7 0-12-2-12s-3 5-2 11"/><circle cx="21" cy="28" r="1.1" fill="currentColor"/><circle cx="27" cy="28" r="1.1" fill="currentColor"/>',
+  lion: '<circle cx="24" cy="25" r="13" stroke-dasharray="3 2"/><circle cx="24" cy="25" r="8.5"/><circle cx="21" cy="24" r="1.1" fill="currentColor"/><circle cx="27" cy="24" r="1.1" fill="currentColor"/><path d="M22 28.5h4"/>',
+  donkey: '<path d="M18 19l-3-10 5 7M30 19l3-10-5 7"/><rect x="16" y="19" width="16" height="17" rx="7"/><circle cx="20.5" cy="24.5" r="1.1" fill="currentColor"/><circle cx="27.5" cy="24.5" r="1.1" fill="currentColor"/><ellipse cx="24" cy="31" rx="4.5" ry="2.5"/>',
+  pig: '<circle cx="24" cy="26" r="10"/><path d="M16 19l-3-4 6 2M32 19l3-4-6 2"/><ellipse cx="24" cy="28.5" rx="4.5" ry="3"/><circle cx="22.5" cy="28.5" r=".8" fill="currentColor"/><circle cx="25.5" cy="28.5" r=".8" fill="currentColor"/><circle cx="20.5" cy="23.5" r="1.1" fill="currentColor"/><circle cx="27.5" cy="23.5" r="1.1" fill="currentColor"/>',
+};
+
+function animalSvg(id) {
+  const body = ANIMAL_SVGS[id] || ANIMAL_SVGS.dog;
+  return `<svg class="animal-svg" width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+}
+
+function animalsHtml(topic) {
+  const cards = (topic.items || []).map((item) => `
+    <article class="animal-card"${refAttr(item.id)} data-find="${esc(findBits(item))}">
+      <div class="animal-head">
+        <div class="animal-art">${animalSvg(item.id)}</div>
+        <h2 class="animal-title">${esc(item.english)}</h2>
+      </div>
+      <dl class="animal-forms">
+        <div class="animal-row"><dt>Masculine</dt><dd lang="mt">${esc(item.masculine)}</dd></div>
+        <div class="animal-row"><dt>Feminine</dt><dd lang="mt">${esc(item.feminine)}</dd></div>
+        <div class="animal-row"><dt>Plural</dt><dd lang="mt">${esc(item.plural)}</dd></div>
+      </dl>
+    </article>`).join("");
+  return `<div class="animal-grid">${cards}</div>`;
 }
 
 function alphabetHtml(topic) {
@@ -2329,7 +2406,7 @@ async function boot() {
     const [indexResponse, configResponse, referenceResponse] = await Promise.all([
       fetch("data/index.json"),
       fetch("data/config.json"),
-      fetch("data/reference.json"),
+      fetch("data/reference.json", { cache: "no-store" }),
     ]);
     if (!indexResponse.ok) throw new Error("index");
     state.index = await indexResponse.json();
