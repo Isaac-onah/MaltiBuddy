@@ -50,6 +50,7 @@ const state = {
   cardIndex: 0,
   flipped: false,
   quiz: null,
+  showPhonetics: (() => { try { return localStorage.getItem("ilmalti.phonetics") === "1"; } catch { return false; } })(),
   preview: { index: 0, flipped: false, completed: false, dismissed: false },
 };
 
@@ -327,6 +328,7 @@ function parseHash() {
     .split("/")
     .filter(Boolean);
   if (parts[0] === "progress") return { view: "progress" };
+  if (parts[0] === "settings") return { view: "settings" };
   if (parts[0] === "reference") {
     return {
       view: "reference",
@@ -455,26 +457,33 @@ async function syncRoute() {
 
   if (token !== routeToken) return;
   if (route.view === "progress" && state.account && state.remoteScores == null) void loadRemoteScores();
-  if (changed) window.scrollTo(0, 0);
+  if (changed) {
+    window.scrollTo(0, 0);
+    state.resetMainScroll = true;
+  }
   render();
 }
 
 function setTitle() {
   if (state.route.view === "progress") {
-    document.title = "Progress · Il-Malti";
+    document.title = "Progress · Luzzu";
+    return;
+  }
+  if (state.route.view === "settings") {
+    document.title = "Account & Settings · Luzzu";
     return;
   }
   if (state.route.view === "reference") {
     const topic = referenceTopic();
-    document.title = topic ? `${topic.title} · Il-Malti` : "Reference · Il-Malti";
+    document.title = topic ? `${topic.title} · Luzzu` : "Reference · Luzzu";
     return;
   }
   if (state.route.view === "lesson" && state.lesson) {
     const { heading } = splitTitle(state.lesson.title, state.lesson.lesson_id);
-    document.title = `${heading} · Il-Malti`;
+    document.title = `${heading} · Luzzu`;
     return;
   }
-  document.title = "Il-Malti";
+  document.title = "Luzzu — Learn Maltese";
 }
 
 function starSvg(on) {
@@ -486,14 +495,252 @@ function starsHtml(count) {
   return `<span class="stars" role="img" aria-label="${count} of 3 stars">${stars}</span>`;
 }
 
-function shell(main, wide) {
+const ICONS = {
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+  book: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>',
+  bookOpen: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+  chart: '<path d="M3 3v18h18"/><path d="M8 16v-5"/><path d="M13 16V8"/><path d="M18 16v-3"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  arrowRight: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+  chevronRight: '<path d="m9 6 6 6-6 6"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',
+  zap: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  cross: '<path d="M12 3v18"/><path d="M3 12h18"/>',
+  sailboat: '<path d="M12 3v13"/><path d="M12 4 5 15h7"/><path d="M12 6l6 9h-6"/><path d="M3 18h18l-2 3H5z"/>',
+  landmark: '<path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="M2 10 12 3l10 7z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  anchor: '<circle cx="12" cy="5" r="2"/><path d="M12 7v14"/><path d="M5 12H3a9 9 0 0 0 18 0h-2"/><path d="M8 11h8"/>',
+  fish: '<path d="M6.5 12c3-5 9-6 14-3-1 1-1 5 0 6-5 3-11 2-14-3z"/><path d="M6.5 12 2 8v8z"/><circle cx="16" cy="11" r=".6"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  download: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
+  rotate: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+  shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+};
+
+function icon(name, size = 18) {
+  const body = ICONS[name] || "";
+  return `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+}
+
+const EMBLEMS = ["sailboat", "landmark", "sun", "anchor", "fish"];
+
+function currentEmblem() {
+  try {
+    const saved = localStorage.getItem("ilmalti.emblem");
+    return EMBLEMS.includes(saved) ? saved : "sailboat";
+  } catch {
+    return "sailboat";
+  }
+}
+
+function dashLeftNavHtml(activeView) {
+  const account = state.account;
+  const displayName = account ? `${account.firstName || "Learner"} ${account.lastName || ""}`.trim() : "Guest learner";
+  const subLine = account?.email || "Local profile";
+  const item = (href, view, ico, label) =>
+    `<a href="${href}"${activeView === view ? ' aria-current="page"' : ""}>${icon(ico, 17)}<span>${label}</span></a>`;
   return `
-    <div class="shell${wide ? " is-wide" : ""}">
-      <header class="topbar">
-        <a class="brand" href="#/">Il-Malti</a>
-        ${navHtml()}
-      </header>
-      <main>${main}</main>
+    <aside class="dash-nav" aria-label="Main navigation">
+      <a class="dash-brand" href="#/">
+        <span class="dash-logo" aria-hidden="true">${icon("sailboat", 18)}</span>
+        <span class="dash-brand-name">Luzzu</span>
+      </a>
+      <a class="btn btn-primary dash-cta" href="#/lesson/1/cards">${icon("zap", 16)}<span>Quick practice</span></a>
+      <p class="nav-label">Menu</p>
+      <nav class="dash-menu">
+        ${item("#/", "home", "home", "Dashboard")}
+        ${item("#/lesson/1/cards", "lesson", "book", "Lessons")}
+        ${item("#/reference", "reference", "bookOpen", "Reference")}
+        ${item("#/progress", "progress", "chart", "Progress")}
+        ${item("#/settings", "settings", "settings", "Settings")}
+      </nav>
+      <div class="dash-nav-foot">
+        <a class="nav-profile" href="#/settings"${activeView === "settings" ? ' aria-current="page"' : ""}>
+          <span class="nav-profile-avatar" aria-hidden="true">${icon(currentEmblem(), 18)}</span>
+          <span class="nav-profile-text">
+            <span class="nav-profile-name">${esc(displayName)}</span>
+            <span class="nav-profile-sub">${esc(subLine)}</span>
+          </span>
+          <span class="nav-profile-chev">${icon("chevronRight", 16)}</span>
+        </a>
+      </div>
+    </aside>`;
+}
+
+function dashRightSidebarHtml() {
+  const lessons = (state.index?.lessons || []).filter((l) => l.status === "active");
+  const progressRows = lessons.map((lesson) => {
+    const { heading } = splitTitle(lesson.title, lesson.id);
+    const entry = loadStore().lessons[String(lesson.id)];
+    const pct = lessonProgressPercent(entry);
+    return `
+      <a class="dash-progress-row" href="#/lesson/${lesson.id}/cards">
+        <div class="dash-progress-info">
+          <span class="dash-progress-title">${esc(heading)}</span>
+          <span class="meta">${pct}%</span>
+        </div>
+        <div class="dash-bar"><span style="width:${pct}%"></span></div>
+      </a>`;
+  }).join("");
+
+  const topics = (state.reference?.topics || []).slice(0, 6);
+  const refRows = topics.map((topic) => `
+    <a class="dash-ref-item" href="#/reference/${esc(topic.id)}">
+      <span class="dash-ref-dot" aria-hidden="true">${icon("bookOpen", 15)}</span>
+      <span>
+        <span class="dash-ref-title">${esc(topic.title)}</span>
+        <span class="meta">${esc(topic.blurb || "")}</span>
+      </span>
+    </a>`).join("");
+
+  return `
+    <aside class="dash-right" aria-label="Progress and Quick Reference">
+      <div class="dash-side-block">
+        <h2 class="dash-side-title">Progress</h2>
+        <div class="dash-progress-list">${progressRows}</div>
+      </div>
+      <div class="dash-side-block">
+        <div class="dash-side-head">
+          <h2 class="dash-side-title">Quick Reference</h2>
+          <a class="meta" href="#/reference">View all</a>
+        </div>
+        <div class="dash-ref-list">${refRows}</div>
+      </div>
+    </aside>`;
+}
+
+function settingsHtml() {
+  const account = state.account;
+  const fullName = account ? `${account.firstName || "Learner"} ${account.lastName || ""}`.trim() : "Guest Learner";
+  const email = account?.email || "Local-first progress storage";
+  const malteseFirst = state.faceFirst !== "en";
+  const store = loadStore();
+  const lessons = Object.values(store.lessons || {});
+  let doneSections = 0;
+  let totalStars = 0;
+  lessons.forEach((l) => {
+    Object.values(l.sections || {}).forEach((s) => {
+      doneSections += 1;
+      totalStars += s.bestStars || 0;
+    });
+  });
+
+  const pace = (() => { try { return localStorage.getItem("ilmalti.pace") || "normali"; } catch { return "normali"; } })();
+  const emblem = currentEmblem();
+  const emblems = EMBLEMS;
+
+  return shell(`
+    <div class="page-head">
+      <div>
+        <p class="kicker">Kont · Account</p>
+        <h1 class="page-title">Profile &amp; settings</h1>
+      </div>
+    </div>
+    <div class="set-profile-card">
+      <div class="set-profile-left">
+        <div class="set-avatar-box" aria-hidden="true">${icon(emblem, 30)}</div>
+        <div>
+          <div class="set-badges">
+            <span class="badge">Esploratur tal-Kliem</span>
+            <span class="meta">${esc(email)}</span>
+          </div>
+          <h2 class="set-name">${esc(fullName)}</h2>
+          <div class="set-emblems" role="group" aria-label="Choose emblem">
+            <span class="meta">Emblem:</span>
+            ${emblems.map((e) => `<button type="button" class="set-emblem-btn${e === emblem ? " is-active" : ""}" data-action="set-emblem" data-emblem="${e}" aria-label="${e} emblem">${icon(e, 16)}</button>`).join("")}
+          </div>
+        </div>
+      </div>
+      <div class="set-stats">
+        <div class="set-stat"><span class="set-stat-num">${doneSections}</span><span class="meta">SECTIONS</span></div>
+        <div class="set-stat"><span class="set-stat-num">${totalStars}</span><span class="meta">STARS</span></div>
+        <div class="set-stat"><span class="set-stat-num">${lessons.length}</span><span class="meta">LESSONS</span></div>
+      </div>
+    </div>
+
+    <div class="set-grid">
+      <div class="dash-card">
+        <p class="kicker">Preferenzi tat-Tagħlim</p>
+        <h2 class="dash-card-title">Learning Preferences</h2>
+
+        <p class="set-sublabel">Daily Study Pace · Il-Pass Tiegħek</p>
+        <div class="set-pace-grid">
+          <button type="button" class="set-pace-card${pace === "bil-mod" ? " is-active" : ""}" data-action="set-pace" data-pace="bil-mod">
+            <strong>Bil-Mod</strong> <span class="meta">5 mins</span>
+            <span class="meta">Gentle, step-by-step</span>
+          </button>
+          <button type="button" class="set-pace-card${pace === "normali" ? " is-active" : ""}" data-action="set-pace" data-pace="normali">
+            <strong>Normali</strong> <span class="meta">15 mins</span>
+            <span class="meta">Steady daily progress</span>
+          </button>
+          <button type="button" class="set-pace-card${pace === "intensiv" ? " is-active" : ""}" data-action="set-pace" data-pace="intensiv">
+            <strong>Intensiv</strong> <span class="meta">30 mins</span>
+            <span class="meta">Deep island immersion</span>
+          </button>
+        </div>
+
+        <p class="set-sublabel">Default Flashcard Front</p>
+        <div class="preview-actions">
+          <button type="button" class="btn${malteseFirst ? " btn-primary" : ""}" data-action="face" data-face="mt" aria-pressed="${malteseFirst ? "true" : "false"}">Maltese first</button>
+          <button type="button" class="btn${!malteseFirst ? " btn-primary" : ""}" data-action="face" data-face="en" aria-pressed="${malteseFirst ? "false" : "true"}">English first</button>
+        </div>
+
+        <p class="set-sublabel">Live Maltese Keyboard Sandbox</p>
+        <div class="set-sandbox">
+          <div class="set-sandbox-head">
+            <span class="kicker">Test typing Maltese</span>
+            <button type="button" class="meta set-clear-btn" data-action="sandbox-clear">Clear</button>
+          </div>
+          <input id="sandbox-input" class="dash-search" type="text" lang="mt" placeholder="Test typing Maltese here (e.g., Għaxaq, Ħobż)...">
+          <div class="set-keys">
+            ${["ċ", "ġ", "għ", "ħ", "ż"].map((k) => `<button type="button" class="letter-pill" data-action="sandbox-key" data-key="${k}">${k}</button>`).join("")}
+          </div>
+        </div>
+      </div>
+
+      <div class="set-col-right">
+        <div class="dash-card">
+          <p class="kicker">Ħoss u Aċċessibbiltà</p>
+          <h2 class="dash-card-title">Accessibility</h2>
+          <div class="set-toggle-row">
+            <div>
+              <strong>Phonetic Guides</strong>
+              <p class="meta">Display italicized phonetic hints beneath Maltese words.</p>
+            </div>
+            <button type="button" class="phonetics-toggle" data-action="toggle-phonetics" aria-pressed="${state.showPhonetics ? "true" : "false"}">
+              ${state.showPhonetics ? "On" : "Off"}
+            </button>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <p class="kicker">Kont u Privatezza</p>
+          <h2 class="dash-card-title">Account & Privacy</h2>
+          <div class="set-identity-box">
+            <strong>${account ? "Cloud Account Connected" : "Local-First Identity Active"}</strong>
+            <p class="meta">${esc(email)}</p>
+          </div>
+          <div class="set-actions-col">
+            <a class="btn" href="#/progress">${icon("chart", 16)}<span>View progress charts</span></a>
+            <button type="button" class="btn" data-action="export-json">${icon("download", 16)}<span>Export progress (JSON)</span></button>
+            <button type="button" class="btn set-danger-btn" data-action="reset-local">${icon("rotate", 16)}<span>Reset course progress</span></button>
+          </div>
+        </div>
+      </div>
+    </div>`);
+}
+
+function shell(main) {
+  const view = state.route.view || "home";
+  return `
+    <div class="dash-frame">
+      ${dashLeftNavHtml(view)}
+      <main class="dash-main">${main}</main>
+      ${dashRightSidebarHtml()}
     </div>`;
 }
 
@@ -519,38 +766,68 @@ function homeHtml() {
   const lessons = state.index?.lessons || [];
   const cards = lessons.map((lesson) => {
     const { kicker, heading } = splitTitle(lesson.title, lesson.id);
+    const num = String(lesson.id).padStart(2, "0");
     if (lesson.status !== "active") {
       return `
-        <article class="lesson-card is-soon" aria-disabled="true">
-          <div class="card-top">
-            <p class="kicker">${esc(kicker)}</p>
-            <span class="badge">Coming soon</span>
+        <article class="dash-card is-soon" data-lesson-title="${esc(heading.toLowerCase())}" aria-disabled="true">
+          <div class="dash-card-top">
+            <span class="dash-num-badge is-locked" aria-hidden="true">${icon("lock", 15)}</span>
+            <span class="dash-status is-locked">Locked</span>
           </div>
-          <h2 class="card-title">${esc(heading)}</h2>
+          <h3 class="dash-card-title">${esc(heading)}</h3>
           <p class="meta">Not open yet.</p>
+          <div class="dash-card-foot">
+            <span class="meta">${esc(kicker)}</span>
+            <span class="meta">Coming soon</span>
+          </div>
         </article>`;
     }
+    const entry = loadStore().lessons[String(lesson.id)];
+    const pct = lessonProgressPercent(entry);
+    const isDone = pct === 100;
     return `
-      <a class="lesson-card" href="#/lesson/${lesson.id}/cards">
-        <p class="kicker">${esc(kicker)}</p>
-        <h2 class="card-title">${esc(heading)}</h2>
+      <a class="dash-card${isDone ? " is-done" : " is-current"}" href="#/lesson/${lesson.id}/cards" data-lesson-title="${esc(heading.toLowerCase())}">
+        <div class="dash-card-top">
+          <span class="dash-num-badge${isDone ? " is-done" : " is-current"}" aria-hidden="true">${isDone ? icon("check", 16) : num}</span>
+          <span class="dash-status${isDone ? " is-done" : " is-current"}">${isDone ? "Completed" : "Current"}</span>
+        </div>
+        <h3 class="dash-card-title">${esc(heading)}</h3>
         <p class="meta">${esc(progressLine(lesson.id))}</p>
+        <div class="dash-card-foot">
+          <span class="dash-foot-label">${esc(kicker)}</span>
+          <span class="${isDone ? "dash-foot-link" : "dash-start-pill"}">${isDone ? "Review" : "Start"} ${icon("arrowRight", 14)}</span>
+        </div>
       </a>`;
   }).join("");
 
-  const body = lessons.length
-    ? cards
-    : `<p class="lede">No lessons are listed yet.</p>`;
+  const activeLessons = lessons.filter((l) => l.status === "active");
 
   return shell(`
-    <p class="kicker">MQF 1</p>
-    <h1 class="home-title">Il-Malti</h1>
-    <p class="lede">Maltese as a foreign language. Work through a lesson, or look something up below.</p>
-    ${previewWidgetHtml()}
-    <p class="list-label">Lessons</p>
-    <div class="catalog">${body}</div>
-    ${referenceHomeStrip()}
-    <p class="colophon">For the MQF 1 class.</p>`);
+    <div class="page-head">
+      <div>
+        <p class="kicker">Merħba · Welcome</p>
+        <h1 class="page-title">Dashboard</h1>
+      </div>
+      <label class="dash-search-wrap">
+        ${icon("search", 16)}
+        <input id="dash-search" class="dash-search" type="search" placeholder="Search lessons" aria-label="Search lessons">
+      </label>
+    </div>
+    <section class="dash-hero" aria-label="Featured 60-second preview">
+      ${previewWidgetHtml()}
+    </section>
+    <div class="dash-section-head">
+      <h2 class="section-title">All lessons</h2>
+      <span class="meta">${activeLessons.length} active</span>
+    </div>
+    <div class="dash-grid">${cards || `<p class="lede">No lessons are listed yet.</p>`}</div>`);
+}
+
+function lessonProgressPercent(entry) {
+  if (!entry || !entry.sections) return 0;
+  const keys = ["mcq", "blanks", "reading", "translate", "revision"];
+  const done = keys.filter((k) => entry.sections[k]).length;
+  return Math.round((done / keys.length) * 100);
 }
 
 function previewWidgetHtml() {
@@ -561,7 +838,7 @@ function previewWidgetHtml() {
       <section class="preview-widget is-complete" aria-label="60-second Maltese preview">
         <div class="preview-top">
           <p class="kicker">60-second preview · Complete</p>
-          <button type="button" class="preview-dismiss" data-action="preview-dismiss" aria-label="Dismiss preview">×</button>
+          <button type="button" class="preview-dismiss" data-action="preview-dismiss" aria-label="Dismiss preview">${icon("x", 16)}</button>
         </div>
         <h2 class="preview-done-title">Prosit! You just learned 3 Maltese phrases.</h2>
         <p class="meta">Save your progress to keep your streak and scores across devices, or jump straight into Lesson 1.</p>
@@ -633,9 +910,80 @@ function progressHtml() {
     <p class="kicker">This browser</p>
     <h1>Progress</h1>
     <p class="lede">Kept on this device. A later try never replaces a better score. 1 star at 60%, 2 at 80%, 3 at 100%.</p>
+    ${progressVisualsHtml(store, metas)}
     ${recordStatusHtml()}
     ${ids.length ? `<div class="score-groups">${blocks}</div>` : empty}
     ${progressRecordForm()}`);
+}
+
+function progressVisualsHtml(store, metas) {
+  const activeLessons = [...metas.values()].filter((m) => m.status === "active");
+  if (!activeLessons.length) return "";
+  const sectionKeys = ["mcq", "blanks", "reading", "translate", "revision"];
+  let totalSections = 0;
+  let doneSections = 0;
+  let totalStars = 0;
+  let maxStars = 0;
+
+  const lessonBars = activeLessons.map((meta) => {
+    const entry = store.lessons?.[String(meta.id)];
+    const { heading } = splitTitle(meta.title, meta.id);
+    let done = 0;
+    let sumPct = 0;
+    sectionKeys.forEach((k) => {
+      totalSections += 1;
+      maxStars += 3;
+      const row = entry?.sections?.[k];
+      if (row) {
+        done += 1;
+        doneSections += 1;
+        totalStars += row.bestStars || 0;
+        sumPct += row.bestPercent || 0;
+      }
+    });
+    const pct = Math.round((done / sectionKeys.length) * 100);
+    const avg = done ? Math.round(sumPct / done) : 0;
+    return `
+      <div class="prog-bar-row">
+        <div class="prog-bar-head">
+          <span>${esc(heading)}</span>
+          <span class="meta">${pct}% done${done ? ` · ${avg}% avg` : ""}</span>
+        </div>
+        <div class="dash-bar"><span style="width:${pct}%"></span></div>
+      </div>`;
+  }).join("");
+
+  const overallPct = totalSections ? Math.round((doneSections / totalSections) * 100) : 0;
+  const r = 34;
+  const c = 2 * Math.PI * r;
+  const offset = c - (overallPct / 100) * c;
+
+  return `
+    <div class="prog-visuals">
+      <div class="prog-stat-card prog-ring-card">
+        <svg class="prog-ring" width="84" height="84" viewBox="0 0 84 84" aria-hidden="true">
+          <circle cx="42" cy="42" r="${r}" fill="none" stroke="#f1f3f5" stroke-width="8"/>
+          <circle cx="42" cy="42" r="${r}" fill="none" stroke="#cf142b" stroke-width="8"
+            stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+            stroke-linecap="round" transform="rotate(-90 42 42)"/>
+          <text x="42" y="47" text-anchor="middle" class="prog-ring-text">${overallPct}%</text>
+        </svg>
+        <div>
+          <p class="kicker">Overall</p>
+          <p class="prog-stat-num">${doneSections} / ${totalSections}</p>
+          <p class="meta">Sections completed</p>
+        </div>
+      </div>
+      <div class="prog-stat-card">
+        <p class="kicker">Stars Earned</p>
+        <p class="prog-stat-num">${totalStars} <span class="prog-star">${icon("star", 20)}</span></p>
+        <p class="meta">Out of ${maxStars} possible</p>
+      </div>
+    </div>
+    <div class="dash-card prog-chart-card">
+      <h2 class="dash-card-title">Lesson Completion</h2>
+      <div class="prog-bars">${lessonBars}</div>
+    </div>`;
 }
 
 function scoreBlock(id, entry, meta) {
@@ -684,14 +1032,33 @@ function scoreRow(name, detail, stars, percent) {
     </li>`;
 }
 
+function toPhonetic(text) {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/għ/g, "")
+    .replace(/ħ/g, "h")
+    .replace(/ċ/g, "ch")
+    .replace(/ġ/g, "j")
+    .replace(/ż/g, "z")
+    .replace(/x/g, "sh")
+    .replace(/q/g, "'")
+    .replace(/j/g, "y")
+    .replace(/z/g, "ts");
+}
+
 function lessonHtml() {
   if (state.loadingLesson) return loadingBlock("Opening lesson");
   if (state.lessonError || !state.lesson) return missingLesson();
   const { kicker, heading } = splitTitle(state.lesson.title, state.lesson.lesson_id);
   return shell(`
     <div class="lesson-head">
-      <p class="kicker lesson-kicker">${esc(kicker)}</p>
-      <h1>${esc(heading)}</h1>
+      <div class="lesson-head-row">
+        <div>
+          <p class="kicker lesson-kicker">${esc(kicker)}</p>
+          <h1>${esc(heading)}</h1>
+        </div>
+        <button type="button" class="phonetics-toggle" data-action="toggle-phonetics" aria-pressed="${state.showPhonetics ? "true" : "false"}">Aa / Phonetics</button>
+      </div>
     </div>
     ${tabsHtml()}
     ${state.quiz?.finished ? resultsBlock() : practiceBlock()}`);
@@ -786,10 +1153,14 @@ function cardsBlock() {
 
 function faceHtml(side, place, hidden) {
   const content = side.lang === "mt" ? highlightMalteseChars(side.text) : esc(side.text);
+  const phonetic = side.lang === "mt"
+    ? `<span class="phonetic-hint${state.showPhonetics ? "" : " is-hidden"}" aria-hidden="${state.showPhonetics ? "false" : "true"}">${esc(toPhonetic(side.text))}</span>`
+    : "";
   return `
     <span class="face ${place}" ${hidden ? 'aria-hidden="true"' : ""}>
       <span class="face-label">${esc(side.label)}</span>
       <span class="word" lang="${side.lang}">${content}</span>
+      ${phonetic}
       <span class="face-foot">Turn</span>
     </span>`;
 }
@@ -1241,11 +1612,17 @@ function render(options = {}) {
       <h1>The lesson list did not load.</h1>
       <p class="lede">Open this app through a local server or a hosted link. Opening the file directly blocks the lesson files.</p>`);
   } else if (state.route.view === "progress") html = progressHtml();
+  else if (state.route.view === "settings") html = settingsHtml();
   else if (state.route.view === "reference") html = referenceHtml();
   else if (state.route.view === "lesson") html = lessonHtml();
   else html = homeHtml();
 
+  const prevMain = root.querySelector(".dash-main");
+  const prevScroll = prevMain ? prevMain.scrollTop : 0;
   root.innerHTML = html;
+  const nextMain = root.querySelector(".dash-main");
+  if (nextMain) nextMain.scrollTop = state.resetMainScroll ? 0 : prevScroll;
+  state.resetMainScroll = false;
   setTitle();
   if (state.route.view === "reference" && state.route.anchor) {
     document.getElementById(`ref-${state.route.anchor}`)?.scrollIntoView({ block: "start" });
@@ -1437,6 +1814,60 @@ function onClick(event) {
     closeLetterPopover();
     return;
   }
+  if (action === "toggle-phonetics") {
+    state.showPhonetics = !state.showPhonetics;
+    try { localStorage.setItem("ilmalti.phonetics", state.showPhonetics ? "1" : "0"); } catch {}
+    render({ focus: "[data-action='toggle-phonetics']" });
+    return;
+  }
+  if (action === "reset-local") {
+    if (window.confirm("Clear all locally saved lesson scores and preview progress?")) {
+      try {
+        localStorage.removeItem("ilmalti.v1");
+        localStorage.removeItem("ilmalti.previewCompleted");
+      } catch {}
+      state.preview = { index: 0, flipped: false, completed: false, dismissed: false };
+      render();
+    }
+    return;
+  }
+  if (action === "set-pace") {
+    try { localStorage.setItem("ilmalti.pace", el.dataset.pace || "normali"); } catch {}
+    render();
+    return;
+  }
+  if (action === "set-emblem") {
+    try { localStorage.setItem("ilmalti.emblem", el.dataset.emblem || "sailboat"); } catch {}
+    render();
+    return;
+  }
+  if (action === "sandbox-key") {
+    const input = document.getElementById("sandbox-input");
+    if (input) {
+      input.value += el.dataset.key || "";
+      input.focus();
+    }
+    return;
+  }
+  if (action === "sandbox-clear") {
+    const input = document.getElementById("sandbox-input");
+    if (input) {
+      input.value = "";
+      input.focus();
+    }
+    return;
+  }
+  if (action === "export-json") {
+    const data = JSON.stringify(loadStore(), null, 2);
+    const blob = new Blob([data], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "luzzu-progress.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    return;
+  }
   if (action === "pick") {
     pickOption(Number(el.dataset.index));
     return;
@@ -1456,6 +1887,7 @@ function onClick(event) {
   if (action === "retry") {
     startSection(state.section);
     window.scrollTo(0, 0);
+    state.resetMainScroll = true;
     render();
     return;
   }
@@ -1939,6 +2371,14 @@ document.addEventListener("input", (event) => {
     filterReference(event.target.value);
     return;
   }
+  if (event.target.id === "dash-search") {
+    const q = event.target.value.trim().toLowerCase();
+    document.querySelectorAll(".dash-card").forEach((card) => {
+      const title = card.dataset.lessonTitle || "";
+      card.hidden = Boolean(q && !title.includes(q));
+    });
+    return;
+  }
   if (event.target.id !== "answer" || !state.quiz?.note) return;
   state.quiz.note = "";
   document.querySelector(".form-note")?.remove();
@@ -1978,7 +2418,7 @@ function toggleLetterPopover(letter, triggerEl) {
     <div class="letter-pop-head">
       <strong class="letter-pop-char" lang="mt">${esc(letter)}</strong>
       <span class="letter-cue is-${esc(info.cue.toLowerCase())}">${esc(info.cue)}</span>
-      <button type="button" class="letter-pop-close" data-action="letter-close" aria-label="Close sound guide">×</button>
+      <button type="button" class="letter-pop-close" data-action="letter-close" aria-label="Close sound guide">${icon("x", 16)}</button>
     </div>
     <p class="letter-pop-sound">${esc(info.sound)}</p>
     <ul class="letter-pop-examples">
