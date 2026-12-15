@@ -50,7 +50,14 @@ const state = {
   cardIndex: 0,
   flipped: false,
   quiz: null,
+  preview: { index: 0, flipped: false, completed: false, dismissed: false },
 };
+
+const PREVIEW_CARDS = [
+  { mt: "Bonġu", en: "Good morning", note: "Used until around noon." },
+  { mt: "Kif int?", en: "How are you?", note: "Friendly, everyday greeting." },
+  { mt: "Grazzi ħafna", en: "Thank you very much", note: "ħ sounds like a breathy h." },
+];
 
 const lessonCache = new Map();
 let routeToken = 0;
@@ -514,10 +521,51 @@ function homeHtml() {
     <p class="kicker">MQF 1</p>
     <h1 class="home-title">Il-Malti</h1>
     <p class="lede">Maltese as a foreign language. Work through a lesson, or look something up below.</p>
+    ${previewWidgetHtml()}
     <p class="list-label">Lessons</p>
     <div class="catalog">${body}</div>
     ${referenceHomeStrip()}
     <p class="colophon">For the MQF 1 class.</p>`);
+}
+
+function previewWidgetHtml() {
+  const p = state.preview;
+  if (p.dismissed) return "";
+  if (p.completed) {
+    return `
+      <section class="preview-widget is-complete" aria-label="60-second Maltese preview">
+        <div class="preview-top">
+          <p class="kicker">60-second preview · Complete</p>
+          <button type="button" class="preview-dismiss" data-action="preview-dismiss" aria-label="Dismiss preview">×</button>
+        </div>
+        <h2 class="preview-done-title">Prosit! You just learned 3 Maltese phrases.</h2>
+        <p class="meta">Save your progress to keep your streak and scores across devices, or jump straight into Lesson 1.</p>
+        <div class="preview-actions">
+          <a class="btn btn-primary" href="#/progress">Save your progress</a>
+          <a class="btn" href="#/lesson/1/cards">Start Lesson 1</a>
+        </div>
+      </section>`;
+  }
+  const card = PREVIEW_CARDS[p.index] || PREVIEW_CARDS[0];
+  const dots = PREVIEW_CARDS.map((_, i) =>
+    `<span class="preview-dot${i === p.index ? " is-active" : i < p.index ? " is-done" : ""}"></span>`
+  ).join("");
+  return `
+    <section class="preview-widget" aria-label="60-second Maltese preview">
+      <div class="preview-top">
+        <p class="kicker">60-second preview · Card ${p.index + 1} of ${PREVIEW_CARDS.length}</p>
+        <div class="preview-dots" aria-hidden="true">${dots}</div>
+      </div>
+      <button type="button" class="preview-card${p.flipped ? " is-flipped" : ""}" data-action="preview-flip" aria-pressed="${p.flipped ? "true" : "false"}">
+        <span class="preview-mt" lang="mt">${esc(card.mt)}</span>
+        ${p.flipped
+          ? `<span class="preview-en">${esc(card.en)}</span><span class="preview-note">${esc(card.note)}</span>`
+          : `<span class="preview-tap">Tap to reveal meaning</span>`}
+      </button>
+      <div class="preview-actions">
+        <button type="button" class="btn btn-primary" data-action="preview-next">${p.index + 1 < PREVIEW_CARDS.length ? "Next phrase" : "Finish preview"}</button>
+      </div>
+    </section>`;
 }
 
 function referenceHomeStrip() {
@@ -1318,6 +1366,27 @@ function onClick(event) {
   const action = el.dataset.action;
   if (action === "flip") {
     flipCard();
+    return;
+  }
+  if (action === "preview-flip") {
+    state.preview.flipped = !state.preview.flipped;
+    render({ focus: "[data-action='preview-flip']" });
+    return;
+  }
+  if (action === "preview-next") {
+    if (state.preview.index + 1 < PREVIEW_CARDS.length) {
+      state.preview.index += 1;
+      state.preview.flipped = false;
+    } else {
+      state.preview.completed = true;
+      try { localStorage.setItem("ilmalti.previewCompleted", "1"); } catch {}
+    }
+    render();
+    return;
+  }
+  if (action === "preview-dismiss") {
+    state.preview.dismissed = true;
+    render();
     return;
   }
   if (action === "pick") {
