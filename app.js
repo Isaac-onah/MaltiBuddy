@@ -53,6 +53,31 @@ const state = {
   preview: { index: 0, flipped: false, completed: false, dismissed: false },
 };
 
+const MALTESE_SOUNDS = {
+  "għ": { sound: "Silent (lengthens vowel)", cue: "Silent", examples: ["għada (tomorrow)", "tiegħi (my)"] },
+  "ħ": { sound: "Breathy 'h' (like 'hat')", cue: "Sharp", examples: ["ħobż (bread)", "ħafna (many)"] },
+  "ċ": { sound: "'ch' as in 'church'", cue: "Sharp", examples: ["ċaw (bye)", "ċavetta (key)"] },
+  "ġ": { sound: "'j' as in 'jam'", cue: "Soft", examples: ["ġobon (cheese)", "ġdid (new)"] },
+  "ż": { sound: "'z' as in 'zoo'", cue: "Soft", examples: ["żewġ (two)", "żmien (time)"] },
+  "q": { sound: "Glottal stop (like 'uh-oh')", cue: "Sharp", examples: ["qalb (heart)", "qamar (moon)"] },
+  "x": { sound: "'sh' as in 'shoe'", cue: "Soft", examples: ["xemx (sun)", "xita (rain)"] },
+};
+
+function extractTrickyLetters(text) {
+  const lower = String(text || "").toLowerCase();
+  const found = [];
+  const order = ["għ", "ħ", "ċ", "ġ", "ż", "q", "x"];
+  for (const key of order) {
+    if (lower.includes(key)) found.push(key);
+  }
+  return found;
+}
+
+function highlightMalteseChars(text) {
+  const raw = String(text || "");
+  return raw.replace(/(għ|ħ|ċ|ġ|ż|q|x)/gi, (match) => `<span class="mt-char">${esc(match)}</span>`);
+}
+
 const PREVIEW_CARDS = [
   { mt: "Bonġu", en: "Good morning", note: "Used until around noon." },
   { mt: "Kif int?", en: "How are you?", note: "Friendly, everyday greeting." },
@@ -752,6 +777,7 @@ function cardsBlock() {
         ${faceHtml(back, "back", !state.flipped)}
       </button>
     </div>
+    ${letterSoundBarHtml(card.maltese)}
     <div class="actions pair dock">
       <button type="button" class="btn" data-action="still">Still learning</button>
       <button type="button" class="btn btn-primary" data-action="knew">Knew it</button>
@@ -759,12 +785,26 @@ function cardsBlock() {
 }
 
 function faceHtml(side, place, hidden) {
+  const content = side.lang === "mt" ? highlightMalteseChars(side.text) : esc(side.text);
   return `
     <span class="face ${place}" ${hidden ? 'aria-hidden="true"' : ""}>
       <span class="face-label">${esc(side.label)}</span>
-      <span class="word" lang="${side.lang}">${esc(side.text)}</span>
+      <span class="word" lang="${side.lang}">${content}</span>
       <span class="face-foot">Turn</span>
     </span>`;
+}
+
+function letterSoundBarHtml(malteseText) {
+  const letters = extractTrickyLetters(malteseText);
+  if (!letters.length) return "";
+  const buttons = letters.map((letter) =>
+    `<button type="button" class="letter-pill" data-action="letter-info" data-letter="${esc(letter)}" aria-expanded="false">${esc(letter)}</button>`
+  ).join("");
+  return `
+    <div class="letter-sound-bar" role="group" aria-label="Letter and sound hints">
+      <span class="letter-sound-label">Sounds:</span>
+      ${buttons}
+    </div>`;
 }
 
 function quizBlock() {
@@ -1389,6 +1429,14 @@ function onClick(event) {
     render();
     return;
   }
+  if (action === "letter-info") {
+    toggleLetterPopover(el.dataset.letter, el);
+    return;
+  }
+  if (action === "letter-close") {
+    closeLetterPopover();
+    return;
+  }
   if (action === "pick") {
     pickOption(Number(el.dataset.index));
     return;
@@ -1896,7 +1944,71 @@ document.addEventListener("input", (event) => {
   document.querySelector(".form-note")?.remove();
 });
 window.addEventListener("hashchange", () => {
+  closeLetterPopover();
   if (state.index) void syncRoute();
+});
+
+let activeLetterTrigger = null;
+
+function closeLetterPopover() {
+  const existing = document.getElementById("letter-popover");
+  if (existing) existing.remove();
+  if (activeLetterTrigger) {
+    activeLetterTrigger.setAttribute("aria-expanded", "false");
+    activeLetterTrigger = null;
+  }
+}
+
+function toggleLetterPopover(letter, triggerEl) {
+  const info = MALTESE_SOUNDS[letter];
+  if (!info) return;
+  const wasSame = activeLetterTrigger === triggerEl && document.getElementById("letter-popover");
+  closeLetterPopover();
+  if (wasSame) return;
+
+  activeLetterTrigger = triggerEl;
+  triggerEl.setAttribute("aria-expanded", "true");
+
+  const pop = document.createElement("div");
+  pop.id = "letter-popover";
+  pop.className = "letter-popover";
+  pop.setAttribute("role", "dialog");
+  pop.setAttribute("aria-label", `Sound guide for ${letter}`);
+  pop.innerHTML = `
+    <div class="letter-pop-head">
+      <strong class="letter-pop-char" lang="mt">${esc(letter)}</strong>
+      <span class="letter-cue is-${esc(info.cue.toLowerCase())}">${esc(info.cue)}</span>
+      <button type="button" class="letter-pop-close" data-action="letter-close" aria-label="Close sound guide">×</button>
+    </div>
+    <p class="letter-pop-sound">${esc(info.sound)}</p>
+    <ul class="letter-pop-examples">
+      ${info.examples.map((ex) => `<li>${esc(ex)}</li>`).join("")}
+    </ul>`;
+  document.body.appendChild(pop);
+
+  const rect = triggerEl.getBoundingClientRect();
+  const popRect = pop.getBoundingClientRect();
+  const pad = 12;
+  let left = rect.left + rect.width / 2 - popRect.width / 2;
+  left = Math.max(pad, Math.min(left, window.innerWidth - popRect.width - pad));
+  let top = rect.bottom + 8;
+  if (top + popRect.height > window.innerHeight - pad) {
+    top = Math.max(pad, rect.top - popRect.height - 8);
+  }
+  pop.style.left = `${left + window.scrollX}px`;
+  pop.style.top = `${top + window.scrollY}px`;
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeLetterPopover();
+});
+
+document.addEventListener("click", (event) => {
+  const pop = document.getElementById("letter-popover");
+  if (!pop) return;
+  if (!pop.contains(event.target) && !event.target.closest("[data-action='letter-info']")) {
+    closeLetterPopover();
+  }
 });
 
 boot();
