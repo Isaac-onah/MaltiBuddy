@@ -1530,18 +1530,21 @@ function animalSvg(id) {
 }
 
 function animalsHtml(topic) {
-  const cards = (topic.items || []).map((item) => `
-    <article class="animal-card"${refAttr(item.id)} data-find="${esc(findBits(item))}">
-      <div class="animal-head">
-        <div class="animal-art">${animalSvg(item.id)}</div>
+  const cards = (topic.items || []).map((item) => {
+    const media = item.image
+      ? `<img class="animal-img" src="${esc(item.image)}" alt="${esc(item.english)}" loading="lazy">`
+      : `<div class="animal-art">${animalSvg(item.id)}</div>`;
+    return `
+      <article class="animal-card"${refAttr(item.id)} data-find="${esc(findBits(item))}">
+        ${media}
         <h2 class="animal-title">${esc(item.english)}</h2>
-      </div>
-      <dl class="animal-forms">
-        <div class="animal-row"><dt>Masculine</dt><dd lang="mt">${esc(item.masculine)}</dd></div>
-        <div class="animal-row"><dt>Feminine</dt><dd lang="mt">${esc(item.feminine)}</dd></div>
-        <div class="animal-row"><dt>Plural</dt><dd lang="mt">${esc(item.plural)}</dd></div>
-      </dl>
-    </article>`).join("");
+        <dl class="animal-forms">
+          <div class="animal-row"><dt>Masculine</dt><dd lang="mt">${esc(item.masculine)}</dd></div>
+          <div class="animal-row"><dt>Feminine</dt><dd lang="mt">${esc(item.feminine)}</dd></div>
+          <div class="animal-row"><dt>Plural</dt><dd lang="mt">${esc(item.plural)}</dd></div>
+        </dl>
+      </article>`;
+  }).join("");
   return `<div class="animal-grid">${cards}</div>`;
 }
 

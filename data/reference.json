@@ -1627,91 +1627,231 @@
       "title": "Animals",
       "blurb": "Masculine, feminine, and plural forms.",
       "kind": "animals",
-      "lead": "Common animals in Maltese, with their masculine, feminine, and plural forms.",
+      "lead": "Animals from Lesson 9, with their images and masculine, feminine, and plural forms.",
       "items": [
         {
           "id": "dog",
           "english": "Dog",
           "masculine": "kelb",
           "feminine": "kelba",
-          "plural": "klieb"
+          "plural": "klieb",
+          "image": "assets/animals/kelb.png"
         },
         {
           "id": "cat",
           "english": "Cat",
           "masculine": "qattus",
           "feminine": "qattusa",
-          "plural": "qtates"
+          "plural": "qtates",
+          "image": "assets/animals/qattus.png"
         },
         {
           "id": "horse",
           "english": "Horse",
           "masculine": "żiemel",
           "feminine": "debba",
-          "plural": "żwiemel"
+          "plural": "żwiemel",
+          "image": "assets/animals/ziemel.png"
         },
         {
           "id": "cow",
           "english": "Cow / Bull",
           "masculine": "barri",
           "feminine": "baqra",
-          "plural": "baqar"
+          "plural": "baqar",
+          "image": "assets/animals/baqra.png"
         },
         {
           "id": "sheep",
           "english": "Sheep",
           "masculine": "muntun",
           "feminine": "nagħġa",
-          "plural": "nagħaġ"
+          "plural": "nagħaġ",
+          "image": "assets/animals/muntun.png"
         },
         {
           "id": "goat",
           "english": "Goat",
           "masculine": "bodbod",
           "feminine": "mogħża",
-          "plural": "mogħoż"
+          "plural": "mogħoż",
+          "image": "assets/animals/bodbod.png"
         },
         {
           "id": "chicken",
           "english": "Chicken",
           "masculine": "serduk",
           "feminine": "tiġieġa",
-          "plural": "tiġieġ"
+          "plural": "tiġieġ",
+          "image": "assets/animals/serduk.png"
         },
         {
           "id": "duck",
           "english": "Duck",
           "masculine": "papru",
           "feminine": "papra",
-          "plural": "papri"
+          "plural": "papri",
+          "image": "assets/animals/papru.png"
         },
         {
           "id": "rabbit",
           "english": "Rabbit",
           "masculine": "fenek",
           "feminine": "fenka",
-          "plural": "fniek"
+          "plural": "fniek",
+          "image": "assets/animals/fenek.png"
         },
         {
           "id": "lion",
           "english": "Lion",
           "masculine": "iljun",
           "feminine": "iljuna",
-          "plural": "iljuni"
+          "plural": "iljuni",
+          "image": "assets/animals/ljun.png"
         },
         {
           "id": "donkey",
           "english": "Donkey",
           "masculine": "ħmar",
           "feminine": "ħmara",
-          "plural": "ħmir"
+          "plural": "ħmir",
+          "image": "assets/animals/hmar.png"
         },
         {
           "id": "pig",
           "english": "Pig",
           "masculine": "ħanżir",
           "feminine": "ħanżira",
-          "plural": "ħnieżer"
+          "plural": "ħnieżer",
+          "image": "assets/animals/hanzir.png"
+        },
+        {
+          "id": "monkey",
+          "english": "Monkey",
+          "masculine": "xadin",
+          "feminine": "xadina",
+          "plural": "xadini",
+          "image": "assets/animals/xadin.png"
+        },
+        {
+          "id": "mouse",
+          "english": "Mouse",
+          "masculine": "ġurdien",
+          "feminine": "ġurdiena",
+          "plural": "ġrieden",
+          "image": "assets/animals/gurdien.png"
+        },
+        {
+          "id": "pigeon",
+          "english": "Pigeon / Dove",
+          "masculine": "ħamiemu",
+          "feminine": "ħamiema",
+          "plural": "ħamiem",
+          "image": "assets/animals/hamiemu.png"
+        },
+        {
+          "id": "penguin",
+          "english": "Penguin",
+          "masculine": "pingwin",
+          "feminine": "pingwina",
+          "plural": "pingwini",
+          "image": "assets/animals/pingwin.png"
+        },
+        {
+          "id": "elephant",
+          "english": "Elephant",
+          "masculine": "iljunfant",
+          "feminine": "iljunfanta",
+          "plural": "iljunfanti",
+          "image": "assets/animals/ljunfant.png"
+        },
+        {
+          "id": "bear",
+          "english": "Bear",
+          "masculine": "ors",
+          "feminine": "orsa",
+          "plural": "orsijiet",
+          "image": "assets/animals/ors.png"
+        },
+        {
+          "id": "bird",
+          "english": "Bird",
+          "masculine": "għasfur",
+          "feminine": "għasfura",
+          "plural": "għasafar",
+          "image": "assets/animals/ghasfur.png"
+        },
+        {
+          "id": "frog",
+          "english": "Frog",
+          "masculine": "żrinġ",
+          "feminine": "żrinġa",
+          "plural": "żrinġijiet",
+          "image": "assets/animals/zring.png"
+        },
+        {
+          "id": "owl",
+          "english": "Owl",
+          "masculine": "kokk",
+          "feminine": "kokka",
+          "plural": "kokki",
+          "image": "assets/animals/kokka.png"
+        },
+        {
+          "id": "giraffe",
+          "english": "Giraffe",
+          "masculine": "ġiraff",
+          "feminine": "ġiraffa",
+          "plural": "ġiraffi",
+          "image": "assets/animals/giraff.png"
+        },
+        {
+          "id": "parrot",
+          "english": "Parrot",
+          "masculine": "pappagall",
+          "feminine": "pappagalla",
+          "plural": "pappagalli",
+          "image": "assets/animals/pappagall.png"
+        },
+        {
+          "id": "tiger",
+          "english": "Tiger",
+          "masculine": "tigru",
+          "feminine": "tigra",
+          "plural": "tigri",
+          "image": "assets/animals/tigra.png"
+        },
+        {
+          "id": "camel",
+          "english": "Camel",
+          "masculine": "ġemel",
+          "feminine": "ġemla",
+          "plural": "iġmla",
+          "image": "assets/animals/gemel.png"
+        },
+        {
+          "id": "zebra",
+          "english": "Zebra",
+          "masculine": "żebra",
+          "feminine": "żebra",
+          "plural": "żebri",
+          "image": "assets/animals/zebra.png"
+        },
+        {
+          "id": "deer",
+          "english": "Deer",
+          "masculine": "ċerv",
+          "feminine": "ċerva",
+          "plural": "ċriev",
+          "image": "assets/animals/cerv.png"
+        },
+        {
+          "id": "squirrel",
+          "english": "Squirrel",
+          "masculine": "skwiril",
+          "feminine": "skwiril",
+          "plural": "skwirils",
+          "image": "assets/animals/skwiril.png"
         }
       ]
     }
