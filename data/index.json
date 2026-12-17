@@ -45,7 +45,13 @@
     {
       "id": 8,
       "file": "lesson-8.json",
-      "title": "Lesson 8: Opens later",
+      "title": "Lesson 8: Ikel, Xorb u l-Ġens tan-Nom",
+      "status": "active"
+    },
+    {
+      "id": 9,
+      "file": "lesson-9.json",
+      "title": "Lesson 9: Opens later",
       "status": "coming_soon"
     }
   ]
