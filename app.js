@@ -3,6 +3,7 @@
 const STORAGE_KEY = "mh.progress.v2";
 
 const SECTIONS = [
+  { id: "guide", label: "Study Guide" },
   { id: "cards", label: "Cards" },
   { id: "mcq", label: "Choices" },
   { id: "blanks", label: "Blanks" },
@@ -12,6 +13,7 @@ const SECTIONS = [
 ];
 
 const SECTION_LABEL = {
+  guide: "Study Guide",
   cards: "Cards",
   mcq: "Choices",
   blanks: "Blanks",
@@ -21,6 +23,7 @@ const SECTION_LABEL = {
 };
 
 const NOTES = {
+  guide: "Grammar, verbs, expressions, and places from this lesson.",
   cards: "Turn the card, then mark it.",
   mcq: "Choose one, then check it.",
   blanks: "Capitals do not matter. ħ and ġ still do.",
@@ -319,6 +322,7 @@ function buildDeck(vocab, lessonId) {
 
 function allowedSections(lesson) {
   const ids = ["cards", "mcq", "blanks", "reading", "translate"];
+  if (lesson.guide || (Array.isArray(lesson.places) && lesson.places.length)) ids.unshift("guide");
   if (Array.isArray(lesson.revision) && lesson.revision.length) ids.push("revision");
   return ids;
 }
@@ -347,12 +351,20 @@ function parseHash() {
   return { view: "home" };
 }
 
+function comprehensionPassages(lesson) {
+  const comp = lesson?.comprehension;
+  if (!comp) return [];
+  return Array.isArray(comp) ? comp : [comp];
+}
+
 function itemsFor(section) {
   const lesson = state.lesson;
   if (section === "mcq") return (lesson.multiple_choice || []).map((question) => choiceItem(question));
   if (section === "blanks") return (lesson.fill_in_blank || []).map((question) => textItem(question));
   if (section === "reading") {
-    return (lesson.comprehension?.questions || []).map((question) => choiceItem(question));
+    return comprehensionPassages(lesson).flatMap((passage, passageIndex) =>
+      (passage.questions || []).map((question) => ({ ...choiceItem(question), passageIndex }))
+    );
   }
   if (section === "translate") return translationItems(lesson.vocabulary || [], state.direction);
   if (section === "revision") return (lesson.revision || []).map(revisionItem);
@@ -404,7 +416,7 @@ async function ensureLesson(id) {
     state.lessonError = "";
     return;
   }
-  const response = await fetch(`data/${meta.file}`);
+  const response = await fetch(`data/${meta.file}`, { cache: "no-store" });
   if (!response.ok) {
     state.lesson = null;
     state.lessonError = "file";
@@ -1096,8 +1108,47 @@ function sectionNoteHtml() {
 }
 
 function practiceBlock() {
+  if (state.section === "guide") return guideBlock();
   if (state.section === "cards") return cardsBlock();
   return quizBlock();
+}
+
+function guideBlock() {
+  const guide = state.lesson.guide || {};
+  const places = state.lesson.places || [];
+  const sectionsHtml = (guide.sections || []).map((sec) => {
+    const rowsHtml = (sec.rows || []).map((row) => `
+      <tr>
+        ${row.map((cell, i) => `<td${i === 0 ? ' lang="mt" class="guide-lead-cell"' : ""}>${esc(cell)}</td>`).join("")}
+      </tr>`).join("");
+    const headHtml = sec.headers
+      ? `<thead><tr>${sec.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
+      : "";
+    return `
+      <section class="dash-card guide-section">
+        <h2 class="dash-card-title">${esc(sec.title)}</h2>
+        ${sec.summary ? `<p class="meta">${esc(sec.summary)}</p>` : ""}
+        ${sec.rows ? `<div class="guide-table-wrap"><table class="guide-table">${headHtml}<tbody>${rowsHtml}</tbody></table></div>` : ""}
+      </section>`;
+  }).join("");
+
+  const placesHtml = places.length
+    ? `<section class="guide-places-wrap">
+        <h2 class="section-title" style="margin:1.25rem 0 0.75rem;">Postijiet ta' interess f'pajjiżna</h2>
+        <div class="place-grid">
+          ${places.map((pl) => `
+            <article class="place-card">
+              <img class="place-img" src="${esc(pl.image)}" alt="${esc(pl.name)}" loading="lazy">
+              <div class="place-body">
+                <h3 class="place-name" lang="mt">${esc(pl.name)}</h3>
+                ${pl.english ? `<p class="meta">${esc(pl.english)}</p>` : ""}
+              </div>
+            </article>`).join("")}
+        </div>
+      </section>`
+    : "";
+
+  return `<div class="guide-stack">${sectionsHtml}${placesHtml}</div>`;
 }
 
 function faceControl() {
@@ -1132,11 +1183,11 @@ function cardsBlock() {
   const weak = new Set(loadStore().lessons[String(state.lesson.lesson_id)]?.weak || []);
   const malteseFirst = state.faceFirst !== "en";
   const front = malteseFirst
-    ? { label: "Maltese", text: card.maltese, lang: "mt" }
-    : { label: "English", text: card.english, lang: "en" };
+    ? { label: "Maltese", text: card.maltese, lang: "mt", image: card.image || "" }
+    : { label: "English", text: card.english, lang: "en", image: card.image || "" };
   const back = malteseFirst
-    ? { label: "English", text: card.english, lang: "en" }
-    : { label: "Maltese", text: card.maltese, lang: "mt" };
+    ? { label: "English", text: card.english, lang: "en", image: "" }
+    : { label: "Maltese", text: card.maltese, lang: "mt", image: "" };
 
   return `
     ${faceControl()}
@@ -1159,12 +1210,16 @@ function cardsBlock() {
 
 function faceHtml(side, place, hidden) {
   const content = side.lang === "mt" ? highlightMalteseChars(side.text) : esc(side.text);
+  const photo = side.image
+    ? `<img class="card-photo" src="${esc(side.image)}" alt="" loading="lazy">`
+    : "";
   const phonetic = side.lang === "mt"
     ? `<span class="phonetic-hint${state.showPhonetics ? "" : " is-hidden"}" aria-hidden="${state.showPhonetics ? "false" : "true"}">${esc(toPhonetic(side.text))}</span>`
     : "";
   return `
     <span class="face ${place}" ${hidden ? 'aria-hidden="true"' : ""}>
       <span class="face-label">${esc(side.label)}</span>
+      ${photo}
       <span class="word" lang="${side.lang}">${content}</span>
       ${phonetic}
       <span class="face-foot">Turn</span>
@@ -1211,13 +1266,27 @@ function quizBlock() {
 const SPEAKER_LINE = /^\s*([A-ZÀ-ÿĊĠĦŻ][^:\n]{0,24}?):\s+(.+)$/u;
 
 function passageHtml() {
-  const text = state.lesson.comprehension?.text || "";
+  const passages = comprehensionPassages(state.lesson);
+  const item = state.quiz?.items?.[state.quiz.index];
+  const idx = item?.passageIndex ?? 0;
+  const passage = passages[idx] || passages[0];
+  const text = passage?.text || "";
+  const title = passage?.title ? ` · ${passage.title}` : "";
+  const multi = passages.length > 1 ? ` ${idx + 1} of ${passages.length}` : "";
   const lines = text.split("\n");
   const spoken = lines.filter((line) => SPEAKER_LINE.test(line));
 
+  const switcher = passages.length > 1
+    ? `<div class="segment passage-switch" role="group" aria-label="Choose passage">${passages.map((p, i) => {
+        const label = p.title ? `${i + 1}. ${p.title}` : `Passage ${i + 1}`;
+        return `<button type="button" data-action="pick-passage" data-index="${i}" aria-pressed="${i === idx ? "true" : "false"}">${esc(label)}</button>`;
+      }).join("")}</div>`
+    : "";
+
   if (spoken.length < 2) {
     return `
-      <p class="kicker passage-label">Passage</p>
+      ${switcher}
+      <p class="kicker passage-label">Passage${esc(multi)}${esc(title)}</p>
       <blockquote class="passage" lang="mt">${esc(text)}</blockquote>`;
   }
 
@@ -1241,8 +1310,9 @@ function passageHtml() {
     `<span class="dialogue-chip speaker-${i % 4}">${esc(name)}</span>`).join("");
 
   return `
+    ${switcher}
     <div class="passage-head">
-      <p class="kicker passage-label">Conversation</p>
+      <p class="kicker passage-label">Conversation${esc(multi)}${esc(title)}</p>
       <div class="dialogue-cast" aria-label="Speakers">${cast}</div>
     </div>
     <div class="dialogue" lang="mt">${rows}</div>`;
@@ -1948,6 +2018,21 @@ function onClick(event) {
     URL.revokeObjectURL(url);
     return;
   }
+  if (action === "pick-passage") {
+    const targetIdx = Number(el.dataset.index);
+    const q = state.quiz;
+    if (q && !q.finished) {
+      const firstQ = q.items.findIndex((it) => it.passageIndex === targetIdx);
+      if (firstQ !== -1) {
+        q.index = firstQ;
+        q.picked = null;
+        q.checked = false;
+        q.note = "";
+        render();
+      }
+    }
+    return;
+  }
   if (action === "pick") {
     pickOption(Number(el.dataset.index));
     return;
@@ -2407,7 +2492,7 @@ async function boot() {
   render();
   try {
     const [indexResponse, configResponse, referenceResponse] = await Promise.all([
-      fetch("data/index.json"),
+      fetch("data/index.json", { cache: "no-store" }),
       fetch("data/config.json"),
       fetch("data/reference.json", { cache: "no-store" }),
     ]);

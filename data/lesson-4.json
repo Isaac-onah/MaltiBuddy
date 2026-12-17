@@ -1,0 +1,632 @@
+{
+  "lesson_id": 4,
+  "title": "Lesson 4: Il-Pronomi",
+  "status": "active",
+  "vocabulary": [
+    {
+      "maltese": "jien",
+      "english": "I",
+      "accept_maltese": [
+        "jiena"
+      ]
+    },
+    {
+      "maltese": "int",
+      "english": "you (singular)",
+      "accept_maltese": [
+        "inti"
+      ],
+      "accept_english": [
+        "you"
+      ]
+    },
+    {
+      "maltese": "hu",
+      "english": "he"
+    },
+    {
+      "maltese": "hi",
+      "english": "she"
+    },
+    {
+      "maltese": "aħna",
+      "english": "we"
+    },
+    {
+      "maltese": "intom",
+      "english": "you (plural)",
+      "accept_english": [
+        "you"
+      ]
+    },
+    {
+      "maltese": "huma",
+      "english": "they"
+    },
+    {
+      "maltese": "dan",
+      "english": "this (masculine)",
+      "accept_english": [
+        "this"
+      ]
+    },
+    {
+      "maltese": "din",
+      "english": "this (feminine)",
+      "accept_english": [
+        "this"
+      ]
+    },
+    {
+      "maltese": "dawn",
+      "english": "these"
+    },
+    {
+      "maltese": "dak",
+      "english": "that (masculine)",
+      "accept_english": [
+        "that"
+      ]
+    },
+    {
+      "maltese": "dik",
+      "english": "that (feminine)",
+      "accept_english": [
+        "that"
+      ]
+    },
+    {
+      "maltese": "dawk",
+      "english": "those"
+    },
+    {
+      "maltese": "aqsam it-triq",
+      "english": "cross the road"
+    },
+    {
+      "maltese": "mur fuq dak l-istejġ",
+      "english": "go to that bus stage",
+      "accept_english": [
+        "go to that bus station"
+      ]
+    },
+    {
+      "maltese": "skużani",
+      "english": "excuse me"
+    },
+    {
+      "maltese": "ta' xejn",
+      "english": "you're welcome",
+      "accept_english": [
+        "you are welcome"
+      ]
+    },
+    {
+      "maltese": "tista' tgħidli...?",
+      "english": "can you tell me...?",
+      "accept_maltese": [
+        "tista' tgħidli"
+      ]
+    },
+    {
+      "maltese": "kartolina",
+      "english": "postcard"
+    },
+    {
+      "maltese": "karozzin",
+      "english": "horse-drawn carriage"
+    },
+    {
+      "maltese": "imbiegħed",
+      "english": "far"
+    },
+    {
+      "maltese": "xufier",
+      "english": "driver"
+    },
+    {
+      "maltese": "isptar",
+      "english": "hospital"
+    },
+    {
+      "maltese": "It-tieqa tad-Dwejra",
+      "english": "The Azure Window (Gozo)",
+      "image": "assets/places/dwejra.png"
+    },
+    {
+      "maltese": "Bejn il-Kmiemen",
+      "english": "Blue Lagoon (Comino)",
+      "image": "assets/places/blue-lagoon.png"
+    },
+    {
+      "maltese": "Il-Belt Valletta",
+      "english": "Valletta",
+      "image": "assets/places/valletta.png"
+    },
+    {
+      "maltese": "Għawdex",
+      "english": "Gozo",
+      "image": "assets/places/ghawdex.png"
+    },
+    {
+      "maltese": "L-Imdina",
+      "english": "Mdina",
+      "image": "assets/places/imdina.png"
+    },
+    {
+      "maltese": "L-Ipoġew ta' Ħal Saflieni",
+      "english": "Ħal Saflieni Hypogeum",
+      "image": "assets/places/ipogew.png"
+    },
+    {
+      "maltese": "Il-Ħnejja",
+      "english": "Blue Grotto",
+      "image": "assets/places/blue-grotto.png"
+    },
+    {
+      "maltese": "L-irdumijiet ta' Ħad-Dingli",
+      "english": "Dingli Cliffs",
+      "image": "assets/places/dingli.png"
+    },
+    {
+      "maltese": "Il-Mellieħa",
+      "english": "Mellieħa",
+      "image": "assets/places/mellieha.png"
+    }
+  ],
+  "multiple_choice": [
+    {
+      "question": "Which personal pronoun replaces “Marthese” in “Marthese tħobb timxi”?",
+      "options": [
+        "Hi",
+        "Hu",
+        "Huma",
+        "Intom"
+      ],
+      "answer": "Hi"
+    },
+    {
+      "question": "Which personal pronoun replaces “Pietru” in “Pietru mar għax-xogħol”?",
+      "options": [
+        "Hu",
+        "Hi",
+        "Jien",
+        "Aħna"
+      ],
+      "answer": "Hu"
+    },
+    {
+      "question": "Which personal pronoun replaces “Alex u Jerry”?",
+      "options": [
+        "Huma",
+        "Intom",
+        "Aħna",
+        "Hu"
+      ],
+      "answer": "Huma"
+    },
+    {
+      "question": "Choose the right demonstrative pronoun: “___ it-tifel tiegħi” (close to you, masculine).",
+      "options": [
+        "Dan",
+        "Din",
+        "Dawn"
+      ],
+      "answer": "Dan"
+    },
+    {
+      "question": "Choose the right demonstrative pronoun: “___ it-tifla tiegħi” (not close to you, feminine).",
+      "options": [
+        "Dik",
+        "Dak",
+        "Dawk"
+      ],
+      "answer": "Dik"
+    },
+    {
+      "question": "Choose the right demonstrative pronoun: “___ it-tfal tiegħi” (close to you, plural).",
+      "options": [
+        "Dawn",
+        "Dan",
+        "Din"
+      ],
+      "answer": "Dawn"
+    },
+    {
+      "question": "Choose the right demonstrative pronoun: “___ min hi?” (not close to you, feminine).",
+      "options": [
+        "Dik",
+        "Dak",
+        "Dawk"
+      ],
+      "answer": "Dik"
+    },
+    {
+      "question": "Choose the right demonstrative pronoun: “___ min huma?” (close to you, plural).",
+      "options": [
+        "Dawn",
+        "Dan",
+        "Din"
+      ],
+      "answer": "Dawn"
+    }
+  ],
+  "fill_in_blank": [
+    {
+      "sentence": "___ tħobb timxi.",
+      "hint": "Replace: Marthese",
+      "answer": "Hi"
+    },
+    {
+      "sentence": "___ mar għax-xogħol.",
+      "hint": "Replace: Pietru",
+      "answer": "Hu"
+    },
+    {
+      "sentence": "___ marru jimxu.",
+      "hint": "Replace: Alex u Jerry",
+      "answer": "Huma"
+    },
+    {
+      "sentence": "___ mietet.",
+      "hint": "Replace: Il-kelba",
+      "answer": "Hi"
+    },
+    {
+      "sentence": "___, trid tiġi ħdejna?",
+      "hint": "Replace: Charles (you singular)",
+      "answer": "Int",
+      "answers": [
+        "Int",
+        "Inti"
+      ]
+    },
+    {
+      "sentence": "___ missieri. Hu jismu Felix.",
+      "hint": "this (masculine, close to you)",
+      "answer": "Dan"
+    },
+    {
+      "sentence": "___ ommi. Hi jisimha Marija.",
+      "hint": "this (feminine, close to you)",
+      "answer": "Din"
+    },
+    {
+      "sentence": "___ veru ħbieb sinċieri.",
+      "hint": "those (plural, not close to you)",
+      "answer": "Dawk"
+    }
+  ],
+  "comprehension": [
+    {
+      "title": "Kartolina: It-tieqa tad-Dwejra",
+      "text": "Caroline marret ġimgħa Għawdex ma' sħabha tar-raħal. Hija bagħtet kartolina lill-familja tagħha mid-Dwejra.\n\nGħeżież mamà, papà u David,\nKif intom? Jien ninsab tajba ħafna. It-temp huwa tassew sabiħ.\nQed nieħu ħafna pjaċir ma' sħabi u qed ingawdu kull minuta. Qed imorru ngħumu kuljum, f'bajjiet differenti.\nIllum morna d-Dwejra. U ftakart fikom. Kemm ħadna gost meta konna ġejna ġurnata Għawdex flimkien!\nInselli ħafna għalikom!\nCaroline.",
+      "questions": [
+        {
+          "question": "Fejn marret Caroline ma' sħabha tar-raħal?",
+          "options": [
+            "Għawdex",
+            "Il-Belt Valletta",
+            "L-Imdina",
+            "Ħad-Dingli"
+          ],
+          "answer": "Għawdex"
+        },
+        {
+          "question": "Lil min bagħtet il-kartolina Caroline?",
+          "options": [
+            "Lill-familja tagħha",
+            "Lil sħabha",
+            "Lix-xufier",
+            "Lill-librar"
+          ],
+          "answer": "Lill-familja tagħha"
+        },
+        {
+          "question": "X'qed jagħmlu kuljum f'bajjiet differenti?",
+          "options": [
+            "Qed imorru jgħumu",
+            "Qed imorru l-iskola",
+            "Qed jaqraw kotba",
+            "Qed jistennewh tal-linja"
+          ],
+          "answer": "Qed imorru jgħumu"
+        }
+      ]
+    },
+    {
+      "title": "Intlift",
+      "text": "Turista: Skużani sinjorina. Tista' tgħidli fejn qiegħda?\nCaroline: Hawn qiegħda l-Mellieħa. Int fejn xtaqt tmur?\nTurista: Jien xtaqt immur l-isptar Mater Dei. Imbiegħed wisq?\nCaroline: Iva, imbiegħed.\nTurista: Kif nista' mmur?\nCaroline: Ara, aqsam it-triq u mur fuq dak l-istejġ. Stenna tal-linja bin-numru X1. Lix-xufier għidlu li trid tieqaf l-isptar.\nTurista: Grazzi ħafna u l-ġurnata t-tajba.\nCaroline: Ta' xejn. Il-ġurnata t-tajba.",
+      "questions": [
+        {
+          "question": "Fejn qiegħda t-turista fil-bidu tad-djalogu?",
+          "options": [
+            "Il-Mellieħa",
+            "Għawdex",
+            "L-Imdina",
+            "Il-Belt Valletta"
+          ],
+          "answer": "Il-Mellieħa"
+        },
+        {
+          "question": "Fejn tixtieq tmur it-turista?",
+          "options": [
+            "L-isptar Mater Dei",
+            "Bejn il-Kmiemen",
+            "Il-Ħnejja",
+            "Id-Dwejra"
+          ],
+          "answer": "L-isptar Mater Dei"
+        },
+        {
+          "question": "Liema numru tal-linja għandha tistenna t-turista?",
+          "options": [
+            "X1",
+            "X2",
+            "112",
+            "4"
+          ],
+          "answer": "X1"
+        }
+      ]
+    }
+  ],
+  "revision": [
+    {
+      "from_lesson": 1,
+      "type": "mcq",
+      "question": "How do you say “Excuse me”?",
+      "options": [
+        "Skużani",
+        "Ta' xejn",
+        "Grazzi ħafna"
+      ],
+      "answer": "Skużani"
+    },
+    {
+      "from_lesson": 2,
+      "type": "fib",
+      "sentence": "___ jisimha Marija.",
+      "hint": "My mother",
+      "answer": "Ommi",
+      "answers": [
+        "Ommi",
+        "Omm"
+      ]
+    },
+    {
+      "from_lesson": 3,
+      "type": "mcq",
+      "question": "Which particle means “with”?",
+      "options": [
+        "ma'",
+        "ta'",
+        "minn",
+        "lil"
+      ],
+      "answer": "ma'"
+    }
+  ],
+  "guide": {
+    "sections": [
+      {
+        "title": "Personal Pronouns (Il-Pronomi Personali)",
+        "summary": "Independent pronouns that replace a person or noun (e.g., Charles mexa → Hu mexa).",
+        "headers": [
+          "Maltese",
+          "Variant",
+          "English"
+        ],
+        "rows": [
+          [
+            "jien",
+            "jiena",
+            "I"
+          ],
+          [
+            "int",
+            "inti",
+            "you (singular)"
+          ],
+          [
+            "hu",
+            "—",
+            "he"
+          ],
+          [
+            "hi",
+            "—",
+            "she"
+          ],
+          [
+            "aħna",
+            "—",
+            "we"
+          ],
+          [
+            "intom",
+            "—",
+            "you (plural)"
+          ],
+          [
+            "huma",
+            "—",
+            "they"
+          ]
+        ]
+      },
+      {
+        "title": "Demonstrative Pronouns (Pronomi Dimostrattivi)",
+        "summary": "Change according to masculine/feminine/plural and whether the item is close or far.",
+        "headers": [
+          "Pronoun",
+          "Distance & Gender",
+          "Example",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "dan",
+            "Close · Masculine",
+            "Dan raġel.",
+            "This is a man."
+          ],
+          [
+            "din",
+            "Close · Feminine",
+            "Din mara.",
+            "This is a woman."
+          ],
+          [
+            "dawn",
+            "Close · Plural",
+            "Dawn nies.",
+            "These are people."
+          ],
+          [
+            "dak",
+            "Far · Masculine",
+            "Dak mutur.",
+            "That is a motorcycle."
+          ],
+          [
+            "dik",
+            "Far · Feminine",
+            "Dik karozza.",
+            "That is a car."
+          ],
+          [
+            "dawk",
+            "Far · Plural",
+            "Dawk vetturi.",
+            "Those are vehicles."
+          ]
+        ]
+      },
+      {
+        "title": "New Verbs (Verbi Ġodda)",
+        "summary": "Key verbs from the dialogue Intlift.",
+        "headers": [
+          "In dialogue",
+          "Mamma",
+          "Imperative",
+          "Root (Għerq)",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "aqsam",
+            "qasam",
+            "aqsam / aqsmu",
+            "q-s-m",
+            "to cross"
+          ],
+          [
+            "nista'",
+            "seta'",
+            "—",
+            "s-t-għ",
+            "to be able"
+          ],
+          [
+            "stenna",
+            "stenna",
+            "stenna / stennew",
+            "—",
+            "to wait"
+          ],
+          [
+            "tgħidli",
+            "qal",
+            "għid / għidu",
+            "—",
+            "to tell"
+          ],
+          [
+            "tieqaf",
+            "waqaf",
+            "ieqaf / ieqfu",
+            "w-q-f",
+            "to stop"
+          ]
+        ]
+      },
+      {
+        "title": "Important Expressions (Espressjonijiet Importanti)",
+        "headers": [
+          "Maltese",
+          "English"
+        ],
+        "rows": [
+          [
+            "Aqsam it-triq.",
+            "Cross the road."
+          ],
+          [
+            "Mur fuq dak l-istejġ.",
+            "Go to that bus station / stage."
+          ],
+          [
+            "Skużani.",
+            "Excuse me."
+          ],
+          [
+            "Ta' xejn.",
+            "You're welcome."
+          ],
+          [
+            "Tista' tgħidli...?",
+            "Can you tell me...?"
+          ]
+        ]
+      }
+    ]
+  },
+  "places": [
+    {
+      "name": "It-tieqa tad-Dwejra",
+      "english": "The Azure Window (Gozo)",
+      "image": "assets/places/dwejra.png"
+    },
+    {
+      "name": "Bejn il-Kmiemen",
+      "english": "Blue Lagoon (Comino)",
+      "image": "assets/places/blue-lagoon.png"
+    },
+    {
+      "name": "Il-Belt Valletta",
+      "english": "Valletta",
+      "image": "assets/places/valletta.png"
+    },
+    {
+      "name": "Għawdex",
+      "english": "Gozo",
+      "image": "assets/places/ghawdex.png"
+    },
+    {
+      "name": "L-Imdina",
+      "english": "Mdina",
+      "image": "assets/places/imdina.png"
+    },
+    {
+      "name": "L-Ipoġew ta' Ħal Saflieni",
+      "english": "Ħal Saflieni Hypogeum",
+      "image": "assets/places/ipogew.png"
+    },
+    {
+      "name": "Il-Ħnejja",
+      "english": "Blue Grotto",
+      "image": "assets/places/blue-grotto.png"
+    },
+    {
+      "name": "L-irdumijiet ta' Ħad-Dingli",
+      "english": "Dingli Cliffs",
+      "image": "assets/places/dingli.png"
+    },
+    {
+      "name": "Il-Mellieħa",
+      "english": "Mellieħa",
+      "image": "assets/places/mellieha.png"
+    }
+  ]
+}
