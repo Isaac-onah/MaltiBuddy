@@ -27,7 +27,13 @@
     {
       "id": 5,
       "file": "lesson-5.json",
-      "title": "Lesson 5: Opens later",
+      "title": "Lesson 5: Pronomi Mehmużin u s-Saħħa",
+      "status": "active"
+    },
+    {
+      "id": 6,
+      "file": "lesson-6.json",
+      "title": "Lesson 6: Opens later",
       "status": "coming_soon"
     }
   ]
