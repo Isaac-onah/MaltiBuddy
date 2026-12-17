@@ -1627,7 +1627,7 @@
       "title": "Animals",
       "blurb": "Masculine, feminine, and plural forms.",
       "kind": "animals",
-      "lead": "Animals from Lesson 9, with their images and masculine, feminine, and plural forms.",
+      "lead": "38 animals with 2D storybook illustrations and their masculine, feminine, and plural forms.",
       "items": [
         {
           "id": "dog",
@@ -1651,7 +1651,7 @@
           "masculine": "żiemel",
           "feminine": "debba",
           "plural": "żwiemel",
-          "image": "assets/animals/ziemel.png"
+          "image": "assets/animals/ziemel-card.png"
         },
         {
           "id": "cow",
@@ -1691,7 +1691,7 @@
           "masculine": "papru",
           "feminine": "papra",
           "plural": "papri",
-          "image": "assets/animals/papru.png"
+          "image": "assets/animals/papra.png"
         },
         {
           "id": "rabbit",
@@ -1699,7 +1699,7 @@
           "masculine": "fenek",
           "feminine": "fenka",
           "plural": "fniek",
-          "image": "assets/animals/fenek.png"
+          "image": "assets/animals/fenek-card.png"
         },
         {
           "id": "lion",
@@ -1731,7 +1731,7 @@
           "masculine": "xadin",
           "feminine": "xadina",
           "plural": "xadini",
-          "image": "assets/animals/xadin.png"
+          "image": "assets/animals/xadina.png"
         },
         {
           "id": "mouse",
@@ -1852,6 +1852,1162 @@
           "feminine": "skwiril",
           "plural": "skwirils",
           "image": "assets/animals/skwiril.png"
+        },
+        {
+          "id": "shark",
+          "english": "Shark",
+          "masculine": "kelb il-baħar",
+          "feminine": "kelba tal-baħar",
+          "plural": "klieb il-baħar",
+          "image": "assets/animals/kelb-il-bahar.png"
+        },
+        {
+          "id": "octopus",
+          "english": "Octopus",
+          "masculine": "qarnit",
+          "feminine": "qarnita",
+          "plural": "qarnit",
+          "image": "assets/animals/qarnita.png"
+        },
+        {
+          "id": "fish",
+          "english": "Fish",
+          "masculine": "ħut",
+          "feminine": "ħuta",
+          "plural": "ħut",
+          "image": "assets/animals/huta.png"
+        },
+        {
+          "id": "jellyfish",
+          "english": "Jellyfish",
+          "masculine": "brama",
+          "feminine": "brama",
+          "plural": "bram",
+          "image": "assets/animals/brama.png"
+        },
+        {
+          "id": "seal",
+          "english": "Seal",
+          "masculine": "foka",
+          "feminine": "foka",
+          "plural": "foki",
+          "image": "assets/animals/foka.png"
+        },
+        {
+          "id": "hedgehog",
+          "english": "Hedgehog",
+          "masculine": "qanfud",
+          "feminine": "qanfuda",
+          "plural": "qniefed",
+          "image": "assets/animals/qanfud.png"
+        },
+        {
+          "id": "lizard",
+          "english": "Lizard",
+          "masculine": "gremxul",
+          "feminine": "gremxula",
+          "plural": "gremxul",
+          "image": "assets/animals/gremxula.png"
+        },
+        {
+          "id": "ant",
+          "english": "Ant",
+          "masculine": "nemel",
+          "feminine": "nemla",
+          "plural": "nemel",
+          "image": "assets/animals/nemlu.png"
+        },
+        {
+          "id": "turtle",
+          "english": "Turtle",
+          "masculine": "fekrun",
+          "feminine": "fekruna",
+          "plural": "fkieren",
+          "image": "assets/animals/fekruna.png"
+        },
+        {
+          "id": "fox",
+          "english": "Fox",
+          "masculine": "volpi",
+          "feminine": "volpi",
+          "plural": "volpijiet",
+          "image": "assets/animals/volpi.png"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food & Drink",
+      "blurb": "Fruits, vegetables, meals, and drinks.",
+      "kind": "gallery",
+      "lead": "Everyday Maltese food and drink vocabulary with illustrations.",
+      "items": [
+        {
+          "id": "bajtra tax-xewk",
+          "maltese": "bajtra tax-xewk",
+          "english": "prickly pear",
+          "image": "assets/food/bajtra.png"
+        },
+        {
+          "id": "banana",
+          "maltese": "banana",
+          "english": "banana",
+          "image": "assets/food/banana.png"
+        },
+        {
+          "id": "bettieħa",
+          "maltese": "bettieħa",
+          "english": "melon",
+          "image": "assets/food/bettieha.png"
+        },
+        {
+          "id": "dulliegħa",
+          "maltese": "dulliegħa",
+          "english": "watermelon",
+          "image": "assets/food/dulliegha.png"
+        },
+        {
+          "id": "frawla",
+          "maltese": "frawla",
+          "english": "strawberry",
+          "image": "assets/food/frawla.png"
+        },
+        {
+          "id": "għenba",
+          "maltese": "għenba",
+          "english": "grape",
+          "image": "assets/food/ghenba.png"
+        },
+        {
+          "id": "ħawħa",
+          "maltese": "ħawħa",
+          "english": "peach",
+          "image": "assets/food/hawha.png"
+        },
+        {
+          "id": "kiwi",
+          "maltese": "kiwi",
+          "english": "kiwi",
+          "image": "assets/food/kiwi.png"
+        },
+        {
+          "id": "lanġasa",
+          "maltese": "lanġasa",
+          "english": "pear",
+          "image": "assets/food/langasa.png"
+        },
+        {
+          "id": "larinġa",
+          "maltese": "larinġa",
+          "english": "orange",
+          "image": "assets/food/laringa.png"
+        },
+        {
+          "id": "lumija",
+          "maltese": "lumija",
+          "english": "lemon",
+          "image": "assets/food/lumija.png"
+        },
+        {
+          "id": "tina",
+          "maltese": "tina",
+          "english": "fig",
+          "image": "assets/food/tina.png"
+        },
+        {
+          "id": "tuffieħa",
+          "maltese": "tuffieħa",
+          "english": "apple",
+          "image": "assets/food/tuffieha.png"
+        },
+        {
+          "id": "basla",
+          "maltese": "basla",
+          "english": "onion",
+          "image": "assets/food/basla.png"
+        },
+        {
+          "id": "brunġiela",
+          "maltese": "brunġiela",
+          "english": "aubergine",
+          "image": "assets/food/brungiela.png"
+        },
+        {
+          "id": "bżaru",
+          "maltese": "bżaru",
+          "english": "pepper",
+          "image": "assets/food/bzaru.png"
+        },
+        {
+          "id": "faqqiegħa",
+          "maltese": "faqqiegħa",
+          "english": "mushroom",
+          "image": "assets/food/faqqiegha.png"
+        },
+        {
+          "id": "ħassa",
+          "maltese": "ħassa",
+          "english": "lettuce",
+          "image": "assets/food/hassa.png"
+        },
+        {
+          "id": "ħjara",
+          "maltese": "ħjara",
+          "english": "cucumber",
+          "image": "assets/food/hjara.png"
+        },
+        {
+          "id": "kaboċċa",
+          "maltese": "kaboċċa",
+          "english": "cabbage",
+          "image": "assets/food/kabocca.png"
+        },
+        {
+          "id": "karrotta",
+          "maltese": "karrotta",
+          "english": "carrot",
+          "image": "assets/food/karrotta.png"
+        },
+        {
+          "id": "pastarda",
+          "maltese": "pastarda",
+          "english": "cauliflower",
+          "image": "assets/food/pastarda.png"
+        },
+        {
+          "id": "patata",
+          "maltese": "patata",
+          "english": "potato",
+          "image": "assets/food/patata.png"
+        },
+        {
+          "id": "piżella",
+          "maltese": "piżella",
+          "english": "pea",
+          "image": "assets/food/pizella.png"
+        },
+        {
+          "id": "qargħa ħamra",
+          "maltese": "qargħa ħamra",
+          "english": "pumpkin",
+          "image": "assets/food/qargha-hamra.png"
+        },
+        {
+          "id": "spinaċi",
+          "maltese": "spinaċi",
+          "english": "spinach",
+          "image": "assets/food/spinaci.png"
+        },
+        {
+          "id": "tadama",
+          "maltese": "tadama",
+          "english": "tomato",
+          "image": "assets/food/tadama.png"
+        },
+        {
+          "id": "tewma",
+          "maltese": "tewma",
+          "english": "garlic",
+          "image": "assets/food/tewma.png"
+        },
+        {
+          "id": "frott",
+          "maltese": "frott",
+          "english": "fruit",
+          "image": "assets/food/frott.png"
+        },
+        {
+          "id": "ġobon",
+          "maltese": "ġobon",
+          "english": "cheese",
+          "image": "assets/food/gobon.png"
+        },
+        {
+          "id": "għaġin",
+          "maltese": "għaġin",
+          "english": "pasta",
+          "image": "assets/food/ghagin.png"
+        },
+        {
+          "id": "ħalib",
+          "maltese": "ħalib",
+          "english": "milk",
+          "image": "assets/food/halib.png"
+        },
+        {
+          "id": "ħaxix",
+          "maltese": "ħaxix",
+          "english": "vegetables",
+          "image": "assets/food/haxix.png"
+        },
+        {
+          "id": "ħelu",
+          "maltese": "ħelu",
+          "english": "sweets",
+          "image": "assets/food/helu.png"
+        },
+        {
+          "id": "ħobż",
+          "maltese": "ħobż",
+          "english": "bread",
+          "image": "assets/food/hobz.png"
+        },
+        {
+          "id": "ħut",
+          "maltese": "ħut",
+          "english": "fish",
+          "image": "assets/food/hut.png"
+        },
+        {
+          "id": "ilma",
+          "maltese": "ilma",
+          "english": "water",
+          "image": "assets/food/ilma.png"
+        },
+        {
+          "id": "inbid",
+          "maltese": "inbid",
+          "english": "wine",
+          "image": "assets/food/inbid.png"
+        },
+        {
+          "id": "kafè",
+          "maltese": "kafè",
+          "english": "coffee",
+          "image": "assets/food/kafe.png"
+        },
+        {
+          "id": "laħam",
+          "maltese": "laħam",
+          "english": "meat",
+          "image": "assets/food/laham.png"
+        },
+        {
+          "id": "luminata",
+          "maltese": "luminata",
+          "english": "soft drink / lemonade",
+          "image": "assets/food/luminata.png"
+        },
+        {
+          "id": "perżut",
+          "maltese": "perżut",
+          "english": "ham",
+          "image": "assets/food/perzut.png"
+        },
+        {
+          "id": "ross",
+          "maltese": "ross",
+          "english": "rice",
+          "image": "assets/food/ross.png"
+        },
+        {
+          "id": "tè",
+          "maltese": "tè",
+          "english": "tea",
+          "image": "assets/food/te.png"
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "title": "Health",
+      "blurb": "Medical, clinic, and health terms.",
+      "kind": "gallery",
+      "lead": "Health and medical vocabulary from Lesson 5.",
+      "items": [
+        {
+          "id": "allerġija",
+          "maltese": "allerġija",
+          "english": "allergy",
+          "image": "assets/health/allergija.png"
+        },
+        {
+          "id": "appuntament",
+          "maltese": "appuntament",
+          "english": "appointment",
+          "image": "assets/health/appuntament.png"
+        },
+        {
+          "id": "ċentru tas-saħħa",
+          "maltese": "ċentru tas-saħħa",
+          "english": "health centre / polyclinic",
+          "image": "assets/health/centru-tas-sahha.png"
+        },
+        {
+          "id": "ċertifikat",
+          "maltese": "ċertifikat",
+          "english": "medical certificate",
+          "image": "assets/health/certifikat.png"
+        },
+        {
+          "id": "dieta",
+          "maltese": "dieta",
+          "english": "diet",
+          "image": "assets/health/dieta.png"
+        },
+        {
+          "id": "infezzjoni",
+          "maltese": "infezzjoni",
+          "english": "infection",
+          "image": "assets/health/infezzjoni.png"
+        },
+        {
+          "id": "ingwent",
+          "maltese": "ingwent",
+          "english": "ointment",
+          "image": "assets/health/ingwent.png"
+        },
+        {
+          "id": "in-numru tat-telefown tal-isptar",
+          "maltese": "in-numru tat-telefown tal-isptar",
+          "english": "hospital telephone number",
+          "image": "assets/health/numru-isptar.png"
+        },
+        {
+          "id": "intolleranza",
+          "maltese": "intolleranza",
+          "english": "intolerance",
+          "image": "assets/health/intolleranza.png"
+        },
+        {
+          "id": "kundizzjoni",
+          "maltese": "kundizzjoni",
+          "english": "health condition",
+          "image": "assets/health/kundizzjoni.png"
+        },
+        {
+          "id": "marda",
+          "maltese": "marda",
+          "english": "illness / disease",
+          "image": "assets/health/marda.png"
+        },
+        {
+          "id": "mediċina",
+          "maltese": "mediċina",
+          "english": "medicine",
+          "image": "assets/health/medicina.png"
+        },
+        {
+          "id": "operazzjoni",
+          "maltese": "operazzjoni",
+          "english": "operation / surgery",
+          "image": "assets/health/operazzjoni.png"
+        },
+        {
+          "id": "pillola",
+          "maltese": "pillola",
+          "english": "pill",
+          "image": "assets/health/pillola.png"
+        },
+        {
+          "id": "raxx",
+          "maltese": "raxx",
+          "english": "rash",
+          "image": "assets/health/raxx.png"
+        },
+        {
+          "id": "speċjalista",
+          "maltese": "speċjalista",
+          "english": "specialist",
+          "image": "assets/health/specjalista.png"
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "title": "Places in Malta",
+      "blurb": "Landmarks and localities around Malta & Gozo.",
+      "kind": "gallery",
+      "lead": "Notable places of interest across Malta, Gozo, and Comino.",
+      "items": [
+        {
+          "id": "It-tieqa tad-Dwejra",
+          "maltese": "It-tieqa tad-Dwejra",
+          "english": "The Azure Window (Gozo)",
+          "image": "assets/places/dwejra.png"
+        },
+        {
+          "id": "Bejn il-Kmiemen",
+          "maltese": "Bejn il-Kmiemen",
+          "english": "Blue Lagoon (Comino)",
+          "image": "assets/places/blue-lagoon.png"
+        },
+        {
+          "id": "Il-Belt Valletta",
+          "maltese": "Il-Belt Valletta",
+          "english": "Valletta",
+          "image": "assets/places/valletta.png"
+        },
+        {
+          "id": "Għawdex",
+          "maltese": "Għawdex",
+          "english": "Gozo",
+          "image": "assets/places/ghawdex.png"
+        },
+        {
+          "id": "L-Imdina",
+          "maltese": "L-Imdina",
+          "english": "Mdina",
+          "image": "assets/places/imdina.png"
+        },
+        {
+          "id": "L-Ipoġew ta' Ħal Saflieni",
+          "maltese": "L-Ipoġew ta' Ħal Saflieni",
+          "english": "Ħal Saflieni Hypogeum",
+          "image": "assets/places/ipogew.png"
+        },
+        {
+          "id": "Il-Ħnejja",
+          "maltese": "Il-Ħnejja",
+          "english": "Blue Grotto",
+          "image": "assets/places/blue-grotto.png"
+        },
+        {
+          "id": "L-irdumijiet ta' Ħad-Dingli",
+          "maltese": "L-irdumijiet ta' Ħad-Dingli",
+          "english": "Dingli Cliffs",
+          "image": "assets/places/dingli.png"
+        },
+        {
+          "id": "Il-Mellieħa",
+          "maltese": "Il-Mellieħa",
+          "english": "Mellieħa",
+          "image": "assets/places/mellieha.png"
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "title": "Family & People",
+      "blurb": "Family members and possessive suffixes.",
+      "kind": "groups",
+      "lead": "Immediate and extended family, plus how possessive suffixes attach directly to them.",
+      "groups": [
+        {
+          "title": "Immediate & Extended Family",
+          "items": [
+            {
+              "word": "omm",
+              "means": "mother",
+              "example": "ommi — my mother",
+              "image": "assets/mascots/marija.jpg"
+            },
+            {
+              "word": "missier",
+              "means": "father",
+              "example": "missieri — my father",
+              "image": "assets/mascots/ganni.jpg"
+            },
+            {
+              "word": "ħu",
+              "means": "brother",
+              "example": "ħija — my brother, ħuk — your brother",
+              "image": "assets/mascots/david.jpg"
+            },
+            {
+              "word": "oħt",
+              "means": "sister",
+              "example": "oħti — my sister, oħtok — your sister",
+              "image": "assets/mascots/klara.jpg"
+            },
+            {
+              "word": "nannu",
+              "means": "grandfather",
+              "example": "nannuwi — my grandfather",
+              "image": "assets/mascots/wejter.jpg"
+            },
+            {
+              "word": "nanna",
+              "means": "grandmother",
+              "example": "nanniti — my grandmother",
+              "image": "assets/mascots/rita.jpg"
+            },
+            {
+              "word": "ziju / zija",
+              "means": "uncle / aunt",
+              "image": "assets/mascots/xerrej.jpg"
+            },
+            {
+              "word": "kuġin / kuġina",
+              "means": "cousin (m. / f.)",
+              "image": "assets/mascots/mark.jpg"
+            },
+            {
+              "word": "tifel / tifla",
+              "means": "son, boy / daughter, girl",
+              "image": "assets/mascots/david.jpg"
+            },
+            {
+              "word": "raġel / mara",
+              "means": "husband, man / wife, woman",
+              "image": "assets/mascots/marija.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colors",
+      "title": "Colors",
+      "blurb": "Masculine, feminine, and plural forms.",
+      "kind": "forms",
+      "lead": "Maltese colors act like adjectives and change for masculine, feminine, and plural.",
+      "cols": [
+        "Masculine",
+        "Feminine",
+        "Plural"
+      ],
+      "items": [
+        {
+          "id": "white",
+          "title": "White",
+          "hex": "#ffffff",
+          "c1": "abjad",
+          "c2": "bajda",
+          "c3": "bojod",
+          "image": "assets/ref/col-white.svg"
+        },
+        {
+          "id": "black",
+          "title": "Black",
+          "hex": "#111827",
+          "c1": "iswed",
+          "c2": "sewda",
+          "c3": "suwed",
+          "image": "assets/ref/col-black.svg"
+        },
+        {
+          "id": "red",
+          "title": "Red",
+          "hex": "#cf142b",
+          "c1": "aħmar",
+          "c2": "ħamra",
+          "c3": "ħomor",
+          "image": "assets/ref/col-red.svg"
+        },
+        {
+          "id": "green",
+          "title": "Green",
+          "hex": "#16a34a",
+          "c1": "aħdar",
+          "c2": "ħadra",
+          "c3": "ħodor",
+          "image": "assets/ref/col-green.svg"
+        },
+        {
+          "id": "yellow",
+          "title": "Yellow",
+          "hex": "#eab308",
+          "c1": "isfar",
+          "c2": "safra",
+          "c3": "sofor",
+          "image": "assets/ref/col-yellow.svg"
+        },
+        {
+          "id": "light-blue",
+          "title": "Light Blue",
+          "hex": "#38bdf8",
+          "c1": "ikħal",
+          "c2": "kaħla",
+          "c3": "koħol",
+          "image": "assets/ref/col-light-blue.svg"
+        },
+        {
+          "id": "blue",
+          "title": "Blue",
+          "hex": "#2563eb",
+          "c1": "blu",
+          "c2": "blu",
+          "c3": "blu",
+          "image": "assets/ref/col-blue.svg"
+        },
+        {
+          "id": "grey",
+          "title": "Grey",
+          "hex": "#6b7280",
+          "c1": "griż",
+          "c2": "griża",
+          "c3": "griżi",
+          "image": "assets/ref/col-grey.svg"
+        },
+        {
+          "id": "brown",
+          "title": "Brown",
+          "hex": "#92400e",
+          "c1": "kannella",
+          "c2": "kannella",
+          "c3": "kannella",
+          "image": "assets/ref/col-brown.svg"
+        },
+        {
+          "id": "orange",
+          "title": "Orange",
+          "hex": "#f97316",
+          "c1": "oranġjo",
+          "c2": "oranġjo",
+          "c3": "oranġjo",
+          "image": "assets/ref/col-orange.svg"
+        },
+        {
+          "id": "pink",
+          "title": "Pink",
+          "hex": "#ec4899",
+          "c1": "roża",
+          "c2": "roża",
+          "c3": "roża",
+          "image": "assets/ref/col-pink.svg"
+        },
+        {
+          "id": "purple",
+          "title": "Purple",
+          "hex": "#7c3aed",
+          "c1": "vjola",
+          "c2": "vjola",
+          "c3": "vjola",
+          "image": "assets/ref/col-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "title": "The Body",
+      "blurb": "Body parts and dual forms for pairs.",
+      "kind": "forms",
+      "lead": "Parts of the body, highlighting the special dual form (-ejn / -ajn) used for pairs.",
+      "cols": [
+        "Singular",
+        "Dual (Pair)",
+        "Plural"
+      ],
+      "items": [
+        {
+          "id": "eye",
+          "title": "Eye",
+          "c1": "għajn",
+          "c2": "għajnejn",
+          "c3": "għajnejn",
+          "image": "assets/ref/body-eye.svg"
+        },
+        {
+          "id": "hand",
+          "title": "Hand / Arm",
+          "c1": "id",
+          "c2": "idejn",
+          "c3": "idejn",
+          "image": "assets/ref/body-hand.svg"
+        },
+        {
+          "id": "ear",
+          "title": "Ear",
+          "c1": "widna",
+          "c2": "widnejn",
+          "c3": "widnejn",
+          "image": "assets/ref/body-ear.svg"
+        },
+        {
+          "id": "foot",
+          "title": "Foot / Leg",
+          "c1": "sieq",
+          "c2": "saqajn",
+          "c3": "saqajn",
+          "image": "assets/ref/body-foot.svg"
+        },
+        {
+          "id": "head",
+          "title": "Head",
+          "c1": "ras",
+          "c2": "—",
+          "c3": "rjus",
+          "image": "assets/ref/body-head.svg"
+        },
+        {
+          "id": "face",
+          "title": "Face",
+          "c1": "wiċċ",
+          "c2": "—",
+          "c3": "uċuħ",
+          "image": "assets/ref/body-face.svg"
+        },
+        {
+          "id": "back",
+          "title": "Back",
+          "c1": "dahar",
+          "c2": "—",
+          "c3": "dħur",
+          "image": "assets/ref/body-back.svg"
+        },
+        {
+          "id": "mouth",
+          "title": "Mouth",
+          "c1": "ħalq",
+          "c2": "—",
+          "c3": "ħluq",
+          "image": "assets/ref/body-mouth.svg"
+        },
+        {
+          "id": "nose",
+          "title": "Nose",
+          "c1": "imnieħer",
+          "c2": "—",
+          "c3": "mnieħer",
+          "image": "assets/ref/body-nose.svg"
+        },
+        {
+          "id": "finger",
+          "title": "Finger",
+          "c1": "saba'",
+          "c2": "—",
+          "c3": "swaba'",
+          "image": "assets/ref/body-finger.svg"
+        }
+      ]
+    },
+    {
+      "id": "house",
+      "title": "The House & Objects",
+      "blurb": "Rooms, objects, and place prepositions.",
+      "kind": "groups",
+      "lead": "Rooms and everyday objects—great for practicing gender, plurals, and prepositions of place.",
+      "groups": [
+        {
+          "title": "Rooms (Kmamar)",
+          "items": [
+            {
+              "word": "kċina",
+              "means": "kitchen (f.)",
+              "image": "assets/ref/house-kitchen.svg"
+            },
+            {
+              "word": "kamra tas-sodda",
+              "means": "bedroom (f.)",
+              "image": "assets/ref/house-bedroom.svg"
+            },
+            {
+              "word": "kamra tal-banju",
+              "means": "bathroom (f.)",
+              "image": "assets/ref/house-bathroom.svg"
+            },
+            {
+              "word": "salott",
+              "means": "living room (m.)",
+              "image": "assets/ref/house-living.svg"
+            },
+            {
+              "word": "ġnien",
+              "means": "garden (m.)",
+              "image": "assets/ref/house-garden.svg"
+            }
+          ]
+        },
+        {
+          "title": "Everyday Objects",
+          "items": [
+            {
+              "word": "mejda",
+              "means": "table (f.) · pl. imwejjed",
+              "image": "assets/ref/house-table.svg"
+            },
+            {
+              "word": "siġġu",
+              "means": "chair (m.) · pl. siġġijiet",
+              "image": "assets/ref/house-chair.svg"
+            },
+            {
+              "word": "sodda",
+              "means": "bed (f.) · pl. sodod",
+              "image": "assets/ref/house-bed.svg"
+            },
+            {
+              "word": "bieb",
+              "means": "door (m.) · pl. bibien",
+              "image": "assets/ref/house-door.svg"
+            },
+            {
+              "word": "tieqa",
+              "means": "window (f.) · pl. twieqi",
+              "image": "assets/ref/house-window.svg"
+            },
+            {
+              "word": "ktieb",
+              "means": "book (m.) · pl. kotba",
+              "image": "assets/ref/house-book.svg"
+            }
+          ]
+        },
+        {
+          "title": "Prepositions of Place",
+          "items": [
+            {
+              "word": "fuq",
+              "means": "on / above",
+              "example": "fuq il-mejda — on the table",
+              "image": "assets/ref/house-on.svg"
+            },
+            {
+              "word": "taħt",
+              "means": "under",
+              "example": "taħt is-siġġu — under the chair",
+              "image": "assets/ref/house-under.svg"
+            },
+            {
+              "word": "ġo",
+              "means": "inside",
+              "example": "ġol-kaxxa — inside the box",
+              "image": "assets/ref/house-in.svg"
+            },
+            {
+              "word": "ħdejn",
+              "means": "next to / near",
+              "example": "ħdejn il-bieb — next to the door",
+              "image": "assets/ref/house-next.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "Directions & Places",
+      "blurb": "Left, right, straight, and places in town.",
+      "kind": "groups",
+      "lead": "Essential directions and common places around town.",
+      "groups": [
+        {
+          "title": "Directions",
+          "items": [
+            {
+              "word": "xellug",
+              "means": "left",
+              "example": "dur fuq ix-xellug — turn left",
+              "image": "assets/ref/dir-left.svg"
+            },
+            {
+              "word": "lemin",
+              "means": "right",
+              "example": "dur fuq il-lemin — turn right",
+              "image": "assets/ref/dir-right.svg"
+            },
+            {
+              "word": "dritt",
+              "means": "straight ahead",
+              "example": "ibqa' sejjer dritt — keep going straight",
+              "image": "assets/ref/dir-straight.svg"
+            },
+            {
+              "word": "quddiem",
+              "means": "in front of",
+              "image": "assets/ref/dir-front.svg"
+            },
+            {
+              "word": "wara",
+              "means": "behind",
+              "image": "assets/ref/dir-behind.svg"
+            }
+          ]
+        },
+        {
+          "title": "Places Around Town",
+          "items": [
+            {
+              "word": "knisja",
+              "means": "church",
+              "image": "assets/ref/dir-church.svg"
+            },
+            {
+              "word": "skola",
+              "means": "school",
+              "image": "assets/ref/dir-school.svg"
+            },
+            {
+              "word": "ħanut",
+              "means": "shop",
+              "image": "assets/ref/dir-shop.svg"
+            },
+            {
+              "word": "pjazza",
+              "means": "square / piazza",
+              "image": "assets/ref/dir-square.svg"
+            },
+            {
+              "word": "baħar",
+              "means": "sea",
+              "image": "assets/ref/dir-sea.svg"
+            },
+            {
+              "word": "isptar",
+              "means": "hospital",
+              "image": "assets/ref/dir-hospital.svg"
+            },
+            {
+              "word": "librerija",
+              "means": "library",
+              "image": "assets/ref/dir-library.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nationalities",
+      "title": "Nationalities & Countries",
+      "blurb": "Countries with masculine, feminine, and plural forms.",
+      "kind": "forms",
+      "lead": "Country names paired with their masculine, feminine, and plural nationality adjectives.",
+      "cols": [
+        "Masculine",
+        "Feminine",
+        "Plural"
+      ],
+      "items": [
+        {
+          "id": "malta",
+          "title": "Malta",
+          "c1": "Malti",
+          "c2": "Maltija",
+          "c3": "Maltin",
+          "image": "assets/ref/nat-malta.svg"
+        },
+        {
+          "id": "england",
+          "title": "L-Ingilterra (England)",
+          "c1": "Ingliż",
+          "c2": "Ingliża",
+          "c3": "Ingliżi",
+          "image": "assets/ref/nat-england.svg"
+        },
+        {
+          "id": "italy",
+          "title": "L-Italja (Italy)",
+          "c1": "Taljan",
+          "c2": "Taljana",
+          "c3": "Taljani",
+          "image": "assets/ref/nat-italy.svg"
+        },
+        {
+          "id": "france",
+          "title": "Franza (France)",
+          "c1": "Franċiż",
+          "c2": "Franċiża",
+          "c3": "Franċiżi",
+          "image": "assets/ref/nat-france.svg"
+        },
+        {
+          "id": "spain",
+          "title": "Spanja (Spain)",
+          "c1": "Spanjol",
+          "c2": "Spanjola",
+          "c3": "Spanjoli",
+          "image": "assets/ref/nat-spain.svg"
+        },
+        {
+          "id": "germany",
+          "title": "Il-Ġermanja (Germany)",
+          "c1": "Ġermaniż",
+          "c2": "Ġermaniża",
+          "c3": "Ġermaniżi",
+          "image": "assets/ref/nat-germany.svg"
+        },
+        {
+          "id": "usa",
+          "title": "L-Amerika (USA)",
+          "c1": "Amerikan",
+          "c2": "Amerikana",
+          "c3": "Amerikani",
+          "image": "assets/ref/nat-usa.svg"
+        },
+        {
+          "id": "nigeria",
+          "title": "In-Niġerja (Nigeria)",
+          "c1": "Niġerjan",
+          "c2": "Niġerjana",
+          "c3": "Niġerjani",
+          "image": "assets/ref/nat-nigeria.svg"
+        }
+      ]
+    },
+    {
+      "id": "professions",
+      "title": "Professions & Work",
+      "blurb": "Common jobs in masculine, feminine, and plural.",
+      "kind": "forms",
+      "lead": "Common Maltese professions with their masculine, feminine, and plural forms.",
+      "cols": [
+        "Masculine",
+        "Feminine",
+        "Plural"
+      ],
+      "items": [
+        {
+          "id": "doctor",
+          "title": "Doctor",
+          "c1": "tabib",
+          "c2": "tabiba",
+          "c3": "tobba",
+          "image": "assets/ref/prof-doctor.svg"
+        },
+        {
+          "id": "teacher",
+          "title": "Teacher",
+          "c1": "għalliem",
+          "c2": "għalliema",
+          "c3": "għalliema",
+          "image": "assets/ref/prof-teacher.svg"
+        },
+        {
+          "id": "lawyer",
+          "title": "Lawyer",
+          "c1": "avukat",
+          "c2": "avukata",
+          "c3": "avukati",
+          "image": "assets/ref/prof-lawyer.svg"
+        },
+        {
+          "id": "nurse",
+          "title": "Nurse",
+          "c1": "infermier",
+          "c2": "infermiera",
+          "c3": "infermiera",
+          "image": "assets/ref/prof-nurse.svg"
+        },
+        {
+          "id": "driver",
+          "title": "Driver",
+          "c1": "xufier",
+          "c2": "xufiera",
+          "c3": "xufiera",
+          "image": "assets/ref/prof-driver.svg"
+        },
+        {
+          "id": "sailor",
+          "title": "Sailor",
+          "c1": "baħħar",
+          "c2": "baħħara",
+          "c3": "baħħara",
+          "image": "assets/mascots/ganni.jpg"
+        },
+        {
+          "id": "farmer",
+          "title": "Farmer",
+          "c1": "bidwi",
+          "c2": "bidwija",
+          "c3": "bdiewa",
+          "image": "assets/ref/prof-farmer.svg"
+        },
+        {
+          "id": "librarian",
+          "title": "Librarian",
+          "c1": "librar",
+          "c2": "librara",
+          "c3": "librara",
+          "image": "assets/ref/prof-librarian.svg"
+        },
+        {
+          "id": "police",
+          "title": "Police Officer",
+          "c1": "pulizija",
+          "c2": "pulizija",
+          "c3": "pulizija",
+          "image": "assets/ref/prof-police.svg"
         }
       ]
     }

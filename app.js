@@ -327,12 +327,174 @@ function allowedSections(lesson) {
   return ids;
 }
 
+const GAMIFY_KEY = "ilmalti.gamify";
+
+function todayIso() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function dailyGoalXp() {
+  try {
+    const pace = localStorage.getItem("ilmalti.pace") || "normali";
+    if (pace === "bil-mod") return 25;
+    if (pace === "intensiv") return 100;
+  } catch {}
+  return 50;
+}
+
+function loadGamify() {
+  const today = todayIso();
+  try {
+    const raw = JSON.parse(localStorage.getItem(GAMIFY_KEY) || "{}");
+    const g = {
+      totalXp: Number(raw.totalXp) || 0,
+      dailyXp: raw.lastDate === today ? (Number(raw.dailyXp) || 0) : 0,
+      lastDate: raw.lastDate || "",
+      streak: Number(raw.streak) || 0,
+      freezes: Number(raw.freezes) || 0,
+      mistakes: Array.isArray(raw.mistakes) ? raw.mistakes : [],
+      history: raw.history && typeof raw.history === "object" ? raw.history : {},
+    };
+    return g;
+  } catch {
+    return { totalXp: 0, dailyXp: 0, lastDate: "", streak: 0, freezes: 0, mistakes: [], history: {} };
+  }
+}
+
+function saveGamify(g) {
+  try { localStorage.setItem(GAMIFY_KEY, JSON.stringify(g)); } catch {}
+}
+
+function awardXp(points) {
+  if (!points || points <= 0) return;
+  const g = loadGamify();
+  const today = todayIso();
+  if (g.lastDate !== today) {
+    if (g.lastDate) {
+      const prev = new Date(g.lastDate + "T00:00:00");
+      const cur = new Date(today + "T00:00:00");
+      const diffDays = Math.round((cur - prev) / 86400000);
+      if (diffDays === 1) {
+        g.streak += 1;
+        if (g.streak % 7 === 0) g.freezes += 1;
+      } else if (diffDays === 2 && g.freezes > 0) {
+        g.freezes -= 1;
+        g.streak += 1;
+      } else if (diffDays > 1) {
+        g.streak = 1;
+      }
+    } else {
+      g.streak = 1;
+    }
+    g.dailyXp = 0;
+    g.lastDate = today;
+  }
+  g.totalXp += points;
+  g.dailyXp += points;
+  g.history = g.history || {};
+  g.history[today] = (Number(g.history[today]) || 0) + points;
+  saveGamify(g);
+}
+
+function rankForXp(xp) {
+  if (xp >= 1000) return "Imgħallem";
+  if (xp >= 600) return "Esploratur tal-Kliem";
+  if (xp >= 300) return "Kaptan";
+  if (xp >= 100) return "Baħri";
+  return "Passiġġier";
+}
+
+function recordMistake(item) {
+  if (!item) return;
+  const key = item.prompt || item.sentence || "";
+  if (!key) return;
+  const g = loadGamify();
+  const filtered = g.mistakes.filter((m) => (m.prompt || m.sentence) !== key);
+  filtered.unshift({
+    kind: item.kind,
+    prompt: item.prompt || "",
+    sentence: item.sentence || "",
+    hint: item.hint || "",
+    options: item.options || [],
+    answer: item.answer || item.displayAnswer || "",
+    accept: item.accept || [item.displayAnswer || item.answer || ""],
+    lang: item.lang || "mt",
+  });
+  g.mistakes = filtered.slice(0, 20);
+  saveGamify(g);
+}
+
+function clearMistake(item) {
+  const key = item?.prompt || item?.sentence || "";
+  if (!key) return;
+  const g = loadGamify();
+  g.mistakes = g.mistakes.filter((m) => (m.prompt || m.sentence) !== key);
+  saveGamify(g);
+}
+
+const MASCOTS = {
+  ganni: `<svg class="mascot-svg" viewBox="0 0 96 96" aria-hidden="true">
+    <circle cx="48" cy="48" r="44" fill="#e0f2fe"/>
+    <path d="M22 80c2-14 14-22 26-22s24 8 26 22" fill="#0369a1"/>
+    <circle cx="48" cy="45" r="20" fill="#fde68a"/>
+    <path d="M27 36c0-10 9-17 21-17s21 7 21 17z" fill="#1e3a8a"/>
+    <rect x="26" y="34" width="44" height="6" rx="3" fill="#cf142b"/>
+    <circle cx="41" cy="45" r="2.6" fill="#111827"/>
+    <circle cx="55" cy="45" r="2.6" fill="#111827"/>
+    <path d="M40 53c3 3.5 13 3.5 16 0" fill="none" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M35 50c4 2 22 2 26 0" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  </svg>`,
+  klara: `<svg class="mascot-svg" viewBox="0 0 96 96" aria-hidden="true">
+    <circle cx="48" cy="48" r="44" fill="#fef2f2"/>
+    <path d="M24 80c2-13 12-20 24-20s22 7 24 20" fill="#cf142b"/>
+    <circle cx="48" cy="46" r="19" fill="#fed7aa"/>
+    <path d="M28 38c3-14 37-14 40 0" fill="#92400e"/>
+    <ellipse cx="48" cy="27" rx="28" ry="6" fill="#fbbf24"/>
+    <path d="M33 27c2-9 28-9 30 0z" fill="#f59e0b"/>
+    <circle cx="41" cy="46" r="2.5" fill="#111827"/>
+    <circle cx="55" cy="46" r="2.5" fill="#111827"/>
+    <circle cx="36" cy="50" r="3" fill="#fca5a5"/>
+    <circle cx="60" cy="50" r="3" fill="#fca5a5"/>
+    <path d="M42 53c3 3.5 9 3.5 12 0" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>`,
+  merill: `<svg class="mascot-svg" viewBox="0 0 96 96" aria-hidden="true">
+    <circle cx="48" cy="48" r="44" fill="#ecfdf5"/>
+    <ellipse cx="48" cy="54" rx="22" ry="20" fill="#1d4ed8"/>
+    <ellipse cx="48" cy="58" rx="14" ry="13" fill="#60a5fa"/>
+    <circle cx="48" cy="36" r="15" fill="#1e40af"/>
+    <path d="M44 40l4 6 4-6z" fill="#f59e0b"/>
+    <circle cx="41" cy="34" r="4.5" fill="#ffffff"/>
+    <circle cx="55" cy="34" r="4.5" fill="#ffffff"/>
+    <circle cx="41" cy="34" r="2" fill="#111827"/>
+    <circle cx="55" cy="34" r="2" fill="#111827"/>
+    <path d="M26 52c-6-4-9-10-4-14 4 4 7 8 7 12" fill="#1e40af"/>
+    <path d="M70 52c6-4 9-10 4-14-4 4-7 8-7 12" fill="#1e40af"/>
+  </svg>`,
+  zuzu: `<svg class="mascot-svg" viewBox="0 0 96 96" aria-hidden="true">
+    <circle cx="48" cy="48" r="44" fill="#fef3c7"/>
+    <path d="M18 56c8-20 52-20 60 0-8 14-52 14-60 0z" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+    <path d="M26 48c8-8 36-8 44 0" fill="none" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="40" cy="52" r="2.6" fill="#111827"/>
+    <circle cx="56" cy="52" r="2.6" fill="#111827"/>
+    <circle cx="34" cy="56" r="3" fill="#fca5a5"/>
+    <circle cx="62" cy="56" r="3" fill="#fca5a5"/>
+    <path d="M43 58c3 3.5 7 3.5 10 0" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>`,
+};
+
+function mascotHtml(name, cls = "") {
+  const safe = ["ganni", "klara", "merill", "zuzu"].includes(name) ? name : "ganni";
+  return `<div class="mascot-wrap ${cls}"><img class="mascot-img" src="assets/mascots/${safe}.jpg" alt="" loading="lazy"></div>`;
+}
+
 function parseHash() {
   const parts = (location.hash.replace(/^#/, "") || "/")
     .split("/")
     .filter(Boolean);
   if (parts[0] === "progress") return { view: "progress" };
   if (parts[0] === "settings") return { view: "settings" };
+  if (parts[0] === "mistakes") return { view: "mistakes" };
   if (parts[0] === "reference") {
     return {
       view: "reference",
@@ -375,6 +537,15 @@ function startSection(section) {
   state.section = section;
   state.flipped = false;
   state.cardIndex = 0;
+  if (state.lesson?.lesson_id) {
+    try {
+      localStorage.setItem("ilmalti.lastVisited", JSON.stringify({
+        id: state.lesson.lesson_id,
+        title: state.lesson.title || `Lesson ${state.lesson.lesson_id}`,
+        section,
+      }));
+    } catch {}
+  }
   if (section === "cards") {
     state.deck = buildDeck(state.lesson.vocabulary || [], state.lesson.lesson_id);
     state.quiz = null;
@@ -469,6 +640,28 @@ async function syncRoute() {
 
   if (token !== routeToken) return;
   if (route.view === "progress" && state.account && state.remoteScores == null) void loadRemoteScores();
+  if (route.view === "mistakes" && changed) {
+    const items = loadGamify().mistakes.map((m) => ({
+      ...m,
+      displayAnswer: m.answer,
+      accept: m.accept?.length ? m.accept : [m.answer],
+      isMistakeReview: true,
+    }));
+    state.quiz = {
+      section: "mistakes",
+      items,
+      index: 0,
+      picked: null,
+      checked: false,
+      outcome: "",
+      given: "",
+      note: "",
+      correct: 0,
+      combo: 0,
+      xpEarned: 0,
+      finished: false,
+    };
+  }
   if (changed) {
     window.scrollTo(0, 0);
     state.resetMainScroll = true;
@@ -549,10 +742,21 @@ function currentEmblem() {
   }
 }
 
+function nextLessonHref() {
+  const active = (state.index?.lessons || []).filter((l) => l.status === "active");
+  if (!active.length) return "#/lesson/1/cards";
+  const store = loadStore().lessons || {};
+  const target = active.find((l) => lessonProgressPercent(store[String(l.id)]) < 100) || active[0];
+  const pct = lessonProgressPercent(store[String(target.id)]);
+  const tab = pct === 0 && Number(target.id) >= 4 ? "guide" : "cards";
+  return `#/lesson/${target.id}/${tab}`;
+}
+
 function dashLeftNavHtml(activeView) {
   const account = state.account;
   const displayName = account ? `${account.firstName || "Learner"} ${account.lastName || ""}`.trim() : "Guest learner";
   const subLine = account?.email || "Local profile";
+  const quickHref = nextLessonHref();
   const item = (href, view, ico, label) =>
     `<a href="${href}"${activeView === view ? ' aria-current="page"' : ""}>${icon(ico, 17)}<span>${label}</span></a>`;
   return `
@@ -561,14 +765,13 @@ function dashLeftNavHtml(activeView) {
         <span class="dash-logo" aria-hidden="true">${icon("sailboat", 18)}</span>
         <span class="dash-brand-name">Luzzu</span>
       </a>
-      <a class="btn btn-primary dash-cta" href="#/lesson/1/cards">${icon("zap", 16)}<span>Quick practice</span></a>
+      <a class="btn btn-primary dash-cta" href="${quickHref}">${icon("zap", 16)}<span>Quick practice</span></a>
       <p class="nav-label">Menu</p>
       <nav class="dash-menu">
         ${item("#/", "home", "home", "Dashboard")}
-        ${item("#/lesson/1/cards", "lesson", "book", "Lessons")}
+        ${item(quickHref, "lesson", "book", "Lessons")}
         ${item("#/reference", "reference", "bookOpen", "Reference")}
         ${item("#/progress", "progress", "chart", "Progress")}
-        ${item("#/settings", "settings", "settings", "Settings")}
       </nav>
       <div class="dash-nav-foot">
         <a class="nav-profile" href="#/settings"${activeView === "settings" ? ' aria-current="page"' : ""}>
@@ -584,10 +787,12 @@ function dashLeftNavHtml(activeView) {
 }
 
 function dashRightSidebarHtml() {
-  const lessons = (state.index?.lessons || []).filter((l) => l.status === "active");
-  const progressRows = lessons.map((lesson) => {
+  const activeLessons = (state.index?.lessons || []).filter((l) => l.status === "active");
+  const storeLessons = loadStore().lessons || {};
+  const progressLessons = activeLessons.slice(0, 3);
+  const progressRows = progressLessons.map((lesson) => {
     const { heading } = splitTitle(lesson.title, lesson.id);
-    const entry = loadStore().lessons[String(lesson.id)];
+    const entry = storeLessons[String(lesson.id)];
     const pct = lessonProgressPercent(entry);
     return `
       <a class="dash-progress-row" href="#/lesson/${lesson.id}/cards">
@@ -599,7 +804,12 @@ function dashRightSidebarHtml() {
       </a>`;
   }).join("");
 
-  const topics = state.reference?.topics || [];
+  const allTopics = state.reference?.topics || [];
+  const preferredIds = ["alphabet", "animals", "numbers", "conversation"];
+  const picked = preferredIds
+    .map((id) => allTopics.find((t) => t.id === id))
+    .filter(Boolean);
+  const topics = picked.length ? picked : allTopics.slice(0, 4);
   const refRows = topics.map((topic) => `
     <a class="dash-ref-item" href="#/reference/${esc(topic.id)}">
       <span class="dash-ref-dot" aria-hidden="true">${icon("bookOpen", 15)}</span>
@@ -609,10 +819,25 @@ function dashRightSidebarHtml() {
       </span>
     </a>`).join("");
 
+  const g = loadGamify();
+  const goal = dailyGoalXp();
+  const goalPct = Math.min(100, Math.round((g.dailyXp / goal) * 100));
+
   return `
     <aside class="dash-right" aria-label="Progress and Quick Reference">
+      <div class="dash-side-block gamify-card">
+        <div class="dash-side-head">
+          <span class="gamify-streak">${icon("zap", 15)} <strong>${g.streak}</strong> day streak</span>
+          <span class="meta">${g.dailyXp} / ${goal} XP</span>
+        </div>
+        <div class="dash-bar"><span style="width:${goalPct}%"></span></div>
+        <p class="meta gamify-rank">${esc(rankForXp(g.totalXp))} · ${g.totalXp} XP total</p>
+      </div>
       <div class="dash-side-block">
-        <h2 class="dash-side-title">Progress</h2>
+        <div class="dash-side-head">
+          <h2 class="dash-side-title">Progress</h2>
+          <a class="meta" href="#/progress">View all</a>
+        </div>
         <div class="dash-progress-list">${progressRows}</div>
       </div>
       <div class="dash-side-block">
@@ -645,6 +870,10 @@ function settingsHtml() {
   const emblem = currentEmblem();
   const emblems = EMBLEMS;
 
+  const g = loadGamify();
+  const rank = rankForXp(g.totalXp);
+  const goal = dailyGoalXp();
+
   return shell(`
     <div class="page-head">
       <div>
@@ -657,7 +886,7 @@ function settingsHtml() {
         <div class="set-avatar-box" aria-hidden="true">${icon(emblem, 30)}</div>
         <div>
           <div class="set-badges">
-            <span class="badge">Esploratur tal-Kliem</span>
+            <span class="badge">${esc(rank)}</span>
             <span class="meta">${esc(email)}</span>
           </div>
           <h2 class="set-name">${esc(fullName)}</h2>
@@ -668,9 +897,10 @@ function settingsHtml() {
         </div>
       </div>
       <div class="set-stats">
-        <div class="set-stat"><span class="set-stat-num">${doneSections}</span><span class="meta">SECTIONS</span></div>
+        <div class="set-stat"><span class="set-stat-num">${g.streak}</span><span class="meta">DAY STREAK</span></div>
+        <div class="set-stat"><span class="set-stat-num">${g.totalXp}</span><span class="meta">TOTAL XP</span></div>
+        <div class="set-stat"><span class="set-stat-num">${g.dailyXp}/${goal}</span><span class="meta">TODAY XP</span></div>
         <div class="set-stat"><span class="set-stat-num">${totalStars}</span><span class="meta">STARS</span></div>
-        <div class="set-stat"><span class="set-stat-num">${lessons.length}</span><span class="meta">LESSONS</span></div>
       </div>
     </div>
 
@@ -776,6 +1006,11 @@ function loadingBlock(title) {
 
 function homeHtml() {
   const lessons = state.index?.lessons || [];
+  const firstCurrentId = lessons.find((l) => {
+    if (l.status !== "active") return false;
+    return lessonProgressPercent(loadStore().lessons[String(l.id)]) < 100;
+  })?.id;
+
   const cards = lessons.map((lesson) => {
     const { kicker, heading } = splitTitle(lesson.title, lesson.id);
     const num = String(lesson.id).padStart(2, "0");
@@ -797,22 +1032,60 @@ function homeHtml() {
     const entry = loadStore().lessons[String(lesson.id)];
     const pct = lessonProgressPercent(entry);
     const isDone = pct === 100;
+    const isCurrent = lesson.id === firstCurrentId;
+    const tone = `luzzu-tone-${(lesson.id - 1) % 4}`;
+    const startTab = pct === 0 && Number(lesson.id) >= 4 ? "guide" : "cards";
+
+    let cardClass = `dash-card ${tone}`;
+    let statusLabel = pct > 0 ? "In progress" : "Ready";
+    let statusClass = "is-ready";
+    let badgeClass = "is-ready";
+    let actionHtml = `<span class="dash-foot-link">${pct > 0 ? "Continue" : "Open"} ${icon("arrowRight", 14)}</span>`;
+
+    if (isDone) {
+      cardClass = "dash-card is-done";
+      statusLabel = "Completed";
+      statusClass = "is-done";
+      badgeClass = "is-done";
+      actionHtml = `<span class="dash-foot-link">Review ${icon("arrowRight", 14)}</span>`;
+    } else if (isCurrent) {
+      cardClass = "dash-card is-current";
+      statusLabel = "Up next";
+      statusClass = "is-current";
+      badgeClass = "is-current";
+      actionHtml = `<span class="dash-start-pill">Start ${icon("arrowRight", 14)}</span>`;
+    }
+
     return `
-      <a class="dash-card${isDone ? " is-done" : " is-current"}" href="#/lesson/${lesson.id}/cards" data-lesson-title="${esc(heading.toLowerCase())}">
+      <a class="${cardClass}" href="#/lesson/${lesson.id}/${startTab}" data-lesson-title="${esc(heading.toLowerCase())}">
         <div class="dash-card-top">
-          <span class="dash-num-badge${isDone ? " is-done" : " is-current"}" aria-hidden="true">${isDone ? icon("check", 16) : num}</span>
-          <span class="dash-status${isDone ? " is-done" : " is-current"}">${isDone ? "Completed" : "Current"}</span>
+          <span class="dash-num-badge ${badgeClass}" aria-hidden="true">${isDone ? icon("check", 16) : num}</span>
+          <span class="dash-status ${statusClass}">${statusLabel}</span>
         </div>
         <h3 class="dash-card-title">${esc(heading)}</h3>
         <p class="meta">${esc(progressLine(lesson.id))}</p>
         <div class="dash-card-foot">
           <span class="dash-foot-label">${esc(kicker)}</span>
-          <span class="${isDone ? "dash-foot-link" : "dash-start-pill"}">${isDone ? "Review" : "Start"} ${icon("arrowRight", 14)}</span>
+          ${actionHtml}
         </div>
       </a>`;
   }).join("");
 
   const activeLessons = lessons.filter((l) => l.status === "active");
+
+  const mistakes = loadGamify().mistakes;
+  const mistakeBanner = mistakes.length
+    ? `<a class="mistake-banner" href="#/mistakes">
+        <div class="mistake-banner-left">
+          ${mascotHtml("merill", "is-sm")}
+          <div>
+            <strong>Mistake Vault · ${mistakes.length} ${mistakes.length === 1 ? "item" : "items"}</strong>
+            <p class="meta">Merill saved your missed questions — clear them for 2× XP (+10 XP each).</p>
+          </div>
+        </div>
+        <span class="dash-start-pill">Review ${icon("arrowRight", 14)}</span>
+      </a>`
+    : "";
 
   return shell(`
     <div class="page-head">
@@ -825,9 +1098,11 @@ function homeHtml() {
         <input id="dash-search" class="dash-search" type="search" placeholder="Search lessons" aria-label="Search lessons">
       </label>
     </div>
-    <section class="dash-hero" aria-label="Featured 60-second preview">
-      ${previewWidgetHtml()}
+    <section class="dash-hero-grid" aria-label="Quick start and continue learning">
+      <div class="dash-hero">${previewWidgetHtml()}</div>
+      ${continueCardHtml(lessons)}
     </section>
+    ${mistakeBanner}
     <div class="dash-section-head">
       <h2 class="section-title">All lessons</h2>
       <span class="meta">${activeLessons.length} active</span>
@@ -842,9 +1117,55 @@ function lessonProgressPercent(entry) {
   return Math.round((done / keys.length) * 100);
 }
 
+function continueCardHtml(lessons) {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem("ilmalti.lastVisited") || "null"); } catch {}
+  const active = (lessons || []).filter((l) => l.status === "active");
+  const matched = saved ? active.find((l) => Number(l.id) === Number(saved.id)) : null;
+  const target = matched || active[0];
+  if (!target) return "";
+  const { kicker, heading } = splitTitle(target.title, target.id);
+  const entry = loadStore().lessons[String(target.id)];
+  const pct = lessonProgressPercent(entry);
+  const section = matched && saved?.section ? saved.section : (pct === 0 && Number(target.id) >= 4 ? "guide" : "cards");
+  const sectionName = SECTION_LABEL[section] || "Cards";
+  const label = matched ? "Just visited · Continue" : "Start your voyage";
+
+  return `
+    <article class="continue-card">
+      <div class="continue-head">
+        <div>
+          <p class="kicker">${esc(label)}</p>
+          <h2 class="continue-title">${esc(heading)}</h2>
+          <p class="continue-sub">${esc(kicker)} · ${esc(sectionName)} · ${pct}% complete</p>
+        </div>
+        ${mascotHtml("ganni", "is-md")}
+      </div>
+      <p class="continue-cheer">Ġanni says: “Merħba! Ready to keep sailing?”</p>
+      <div class="preview-actions">
+        <a class="btn btn-continue" href="#/lesson/${target.id}/${esc(section)}">Continue ${icon("arrowRight", 15)}</a>
+      </div>
+    </article>`;
+}
+
 function previewWidgetHtml() {
   const p = state.preview;
-  if (p.dismissed) return "";
+  if (p.dismissed) {
+    return `
+      <section class="preview-widget is-complete" aria-label="60-second Maltese preview">
+        <div class="continue-head">
+          <div>
+            <p class="kicker">60-second preview</p>
+            <h2 class="preview-done-title">Klara is cheering you on!</h2>
+            <p class="meta">Want a quick warm-up with 3 essential phrases?</p>
+          </div>
+          ${mascotHtml("klara", "is-md")}
+        </div>
+        <div class="preview-actions">
+          <button type="button" class="btn btn-primary" data-action="preview-reopen">Replay 3 phrases</button>
+        </div>
+      </section>`;
+  }
   if (p.completed) {
     return `
       <section class="preview-widget is-complete" aria-label="60-second Maltese preview">
@@ -852,8 +1173,13 @@ function previewWidgetHtml() {
           <p class="kicker">60-second preview · Complete</p>
           <button type="button" class="preview-dismiss" data-action="preview-dismiss" aria-label="Dismiss preview">${icon("x", 16)}</button>
         </div>
-        <h2 class="preview-done-title">Prosit! You just learned 3 Maltese phrases.</h2>
-        <p class="meta">Save your progress to keep your streak and scores across devices, or jump straight into Lesson 1.</p>
+        <div class="continue-head">
+          <div>
+            <h2 class="preview-done-title">Prosit! You learned 3 Maltese phrases.</h2>
+            <p class="meta">Save your progress or jump straight into Lesson 1.</p>
+          </div>
+          ${mascotHtml("klara", "is-md")}
+        </div>
         <div class="preview-actions">
           <a class="btn btn-primary" href="#/progress">Save your progress</a>
           <a class="btn" href="#/lesson/1/cards">Start Lesson 1</a>
@@ -870,12 +1196,15 @@ function previewWidgetHtml() {
         <p class="kicker">60-second preview · Card ${p.index + 1} of ${PREVIEW_CARDS.length}</p>
         <div class="preview-dots" aria-hidden="true">${dots}</div>
       </div>
-      <button type="button" class="preview-card${p.flipped ? " is-flipped" : ""}" data-action="preview-flip" aria-pressed="${p.flipped ? "true" : "false"}">
-        <span class="preview-mt" lang="mt">${esc(card.mt)}</span>
-        ${p.flipped
-          ? `<span class="preview-en">${esc(card.en)}</span><span class="preview-note">${esc(card.note)}</span>`
-          : `<span class="preview-tap">Tap to reveal meaning</span>`}
-      </button>
+      <div class="preview-with-mascot">
+        <button type="button" class="preview-card${p.flipped ? " is-flipped" : ""}" data-action="preview-flip" aria-pressed="${p.flipped ? "true" : "false"}">
+          <span class="preview-mt" lang="mt">${esc(card.mt)}</span>
+          ${p.flipped
+            ? `<span class="preview-en">${esc(card.en)}</span><span class="preview-note">${esc(card.note)}</span>`
+            : `<span class="preview-tap">Tap to reveal meaning</span>`}
+        </button>
+        ${mascotHtml("klara", "is-md")}
+      </div>
       <div class="preview-actions">
         <button type="button" class="btn btn-primary" data-action="preview-next">${p.index + 1 < PREVIEW_CARDS.length ? "Next phrase" : "Finish preview"}</button>
       </div>
@@ -932,10 +1261,13 @@ function progressVisualsHtml(store, metas) {
   const activeLessons = [...metas.values()].filter((m) => m.status === "active");
   if (!activeLessons.length) return "";
   const sectionKeys = ["mcq", "blanks", "reading", "translate", "revision"];
+  const skillTotals = Object.fromEntries(sectionKeys.map((k) => [k, { sum: 0, count: 0 }]));
   let totalSections = 0;
   let doneSections = 0;
   let totalStars = 0;
   let maxStars = 0;
+
+  const tierClass = (pct) => (pct >= 100 ? "is-emerald" : pct >= 60 ? "is-ochre" : pct > 0 ? "is-azure" : "");
 
   const lessonBars = activeLessons.map((meta) => {
     const entry = store.lessons?.[String(meta.id)];
@@ -951,18 +1283,67 @@ function progressVisualsHtml(store, metas) {
         doneSections += 1;
         totalStars += row.bestStars || 0;
         sumPct += row.bestPercent || 0;
+        skillTotals[k].sum += row.bestPercent || 0;
+        skillTotals[k].count += 1;
       }
     });
     const pct = Math.round((done / sectionKeys.length) * 100);
     const avg = done ? Math.round(sumPct / done) : 0;
+    const cls = tierClass(pct);
     return `
       <div class="prog-bar-row">
         <div class="prog-bar-head">
           <span>${esc(heading)}</span>
-          <span class="meta">${pct}% done${done ? ` · ${avg}% avg` : ""}</span>
+          <span class="meta">${pct === 100 ? '<span class="prog-mastered">Mastered</span> ' : ""}${pct}% done${done ? ` · ${avg}% avg` : ""}</span>
         </div>
-        <div class="dash-bar"><span style="width:${pct}%"></span></div>
+        <div class="dash-bar ${cls}"><span style="width:${pct}%"></span></div>
       </div>`;
+  }).join("");
+
+  const skillBars = sectionKeys.map((k) => {
+    const s = skillTotals[k];
+    const avg = s.count ? Math.round(s.sum / s.count) : 0;
+    const cls = tierClass(avg);
+    return `
+      <div class="prog-bar-row">
+        <div class="prog-bar-head">
+          <span>${esc(SECTION_LABEL[k])}</span>
+          <span class="meta">${s.count ? `${avg}% avg (${s.count})` : "No tries yet"}</span>
+        </div>
+        <div class="dash-bar ${cls}"><span style="width:${avg}%"></span></div>
+      </div>`;
+  }).join("");
+
+  const g = loadGamify();
+  const ranks = [
+    { name: "Passiġġier", xp: 0 },
+    { name: "Baħri", xp: 100 },
+    { name: "Kaptan", xp: 300 },
+    { name: "Esploratur", xp: 600 },
+    { name: "Imgħallem", xp: 1000 },
+  ];
+  const nextRank = ranks.find((r) => r.xp > g.totalXp);
+  const rankTrack = ranks.map((r) => {
+    const reached = g.totalXp >= r.xp;
+    return `<div class="rank-step${reached ? " is-reached" : ""}">
+      <span class="rank-dot">${reached ? icon("check", 12) : ""}</span>
+      <span class="rank-name">${esc(r.name)}</span>
+      <span class="meta">${r.xp} XP</span>
+    </div>`;
+  }).join("");
+
+  const goal = dailyGoalXp();
+  const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const weekStrip = Array.from({ length: 7 }, (_, offset) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (6 - offset));
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const xp = Number(g.history?.[iso]) || 0;
+    const hitGoal = xp >= goal;
+    return `<div class="week-day${hitGoal ? " is-goal" : xp > 0 ? " is-active" : ""}">
+      <span class="week-label">${dayNames[d.getDay()]}</span>
+      <span class="week-pill">${xp > 0 ? `${xp}` : "—"}</span>
+    </div>`;
   }).join("");
 
   const overallPct = totalSections ? Math.round((doneSections / totalSections) * 100) : 0;
@@ -992,9 +1373,32 @@ function progressVisualsHtml(store, metas) {
         <p class="meta">Out of ${maxStars} possible</p>
       </div>
     </div>
+
     <div class="dash-card prog-chart-card">
-      <h2 class="dash-card-title">Lesson Completion</h2>
-      <div class="prog-bars">${lessonBars}</div>
+      <div class="dash-side-head">
+        <h2 class="dash-card-title">Il-Vjaġġ tal-Luzzu · Voyage Ranks</h2>
+        <span class="meta">${nextRank ? `${nextRank.xp - g.totalXp} XP to ${nextRank.name}` : "Top rank reached!"}</span>
+      </div>
+      <div class="rank-track">${rankTrack}</div>
+    </div>
+
+    <div class="dash-card prog-chart-card">
+      <div class="dash-side-head">
+        <h2 class="dash-card-title">7-Day Activity</h2>
+        <span class="meta">Daily goal: ${goal} XP</span>
+      </div>
+      <div class="week-strip">${weekStrip}</div>
+    </div>
+
+    <div class="prog-two-col">
+      <div class="dash-card prog-chart-card">
+        <h2 class="dash-card-title">Lesson Completion</h2>
+        <div class="prog-bars">${lessonBars}</div>
+      </div>
+      <div class="dash-card prog-chart-card">
+        <h2 class="dash-card-title">Skill Balance</h2>
+        <div class="prog-bars">${skillBars}</div>
+      </div>
     </div>`;
 }
 
@@ -1265,6 +1669,22 @@ function quizBlock() {
 
 const SPEAKER_LINE = /^\s*([A-ZÀ-ÿĊĠĦŻ][^:\n]{0,24}?):\s+(.+)$/u;
 
+function speakerAvatar(name, slot) {
+  const key = String(name || "").toLowerCase();
+  if (key.includes("david")) return "david";
+  if (key.includes("mark")) return "mark";
+  if (key.includes("marija")) return "marija";
+  if (key.includes("rita")) return "rita";
+  if (key.includes("wejter") || key.includes("tal-ħanut")) return "wejter";
+  if (key.includes("xerrej")) return "xerrej";
+  if (key.includes("caroline")) return "klara";
+  if (key.includes("turista")) return "rita";
+  if (key.includes("felix")) return "ganni";
+  if (key.includes("librar")) return "mark";
+  const pool = ["david", "mark", "marija", "rita", "wejter", "xerrej"];
+  return pool[slot % pool.length];
+}
+
 function passageHtml() {
   const passages = comprehensionPassages(state.lesson);
   const item = state.quiz?.items?.[state.quiz.index];
@@ -1284,10 +1704,11 @@ function passageHtml() {
     : "";
 
   if (spoken.length < 2) {
+    const ph = state.showPhonetics ? `<p class="dialogue-phonetic">${esc(toPhonetic(text))}</p>` : "";
     return `
       ${switcher}
       <p class="kicker passage-label">Passage${esc(multi)}${esc(title)}</p>
-      <blockquote class="passage" lang="mt">${esc(text)}</blockquote>`;
+      <blockquote class="passage" lang="mt">${esc(text)}</blockquote>${ph}`;
   }
 
   const speakers = [];
@@ -1299,15 +1720,25 @@ function passageHtml() {
     if (!speakers.includes(name)) speakers.push(name);
     const slot = speakers.indexOf(name) % 4;
     const side = speakers.indexOf(name) % 2 === 1 ? " is-right" : "";
+    const avatar = speakerAvatar(name, speakers.indexOf(name));
+    const speech = match[2].trim();
+    const ph = state.showPhonetics ? `<span class="dialogue-phonetic">${esc(toPhonetic(speech))}</span>` : "";
     return `
       <div class="dialogue-line speaker-${slot}${side}">
-        <span class="dialogue-speaker">${esc(name)}</span>
-        <p class="dialogue-text">${esc(match[2].trim())}</p>
+        <div class="dialogue-row">
+          <img class="dialogue-avatar" src="assets/mascots/${avatar}.jpg" alt="" loading="lazy">
+          <div class="dialogue-bubble-col">
+            <span class="dialogue-speaker">${esc(name)}</span>
+            <p class="dialogue-text">${esc(speech)}${ph}</p>
+          </div>
+        </div>
       </div>`;
   }).join("");
 
-  const cast = speakers.map((name, i) =>
-    `<span class="dialogue-chip speaker-${i % 4}">${esc(name)}</span>`).join("");
+  const cast = speakers.map((name, i) => {
+    const avatar = speakerAvatar(name, i);
+    return `<span class="dialogue-chip speaker-${i % 4}"><img class="dialogue-chip-img" src="assets/mascots/${avatar}.jpg" alt="">${esc(name)}</span>`;
+  }).join("");
 
   return `
     ${switcher}
@@ -1389,12 +1820,18 @@ function textHtml(item, quiz) {
     response = `<div class="feedback ${right ? "is-right" : "is-wrong"}" role="status" tabindex="-1">${body}</div>
       <div class="actions dock"><button type="button" class="btn btn-primary" data-action="next">${last ? "See result" : "Next"}</button></div>`;
   } else {
+    const malteseKeys = (item.lang || "mt") === "mt"
+      ? `<div class="exercise-keys" role="group" aria-label="Insert Maltese character">
+          ${["ċ", "ġ", "għ", "ħ", "ż"].map((k) => `<button type="button" class="letter-pill" data-action="answer-key" data-key="${k}">${k}</button>`).join("")}
+        </div>`
+      : "";
     response = `
       <form data-action="check-text" autocomplete="off">
         <label class="field-label" for="answer">Your answer</label>
         <input id="answer" name="answer" class="answer-input" lang="${item.lang || "mt"}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="80">
+        ${malteseKeys}
         ${quiz.note ? `<p class="form-note">${esc(quiz.note)}</p>` : ""}
-        <div class="actions dock"><button class="btn btn-primary" type="submit">Check</button></div>
+        <div class="actions dock"><button type="button" class="btn btn-primary" onclick="this.form.requestSubmit()">Check</button></div>
       </form>`;
   }
   return prompt + response;
@@ -1426,9 +1863,14 @@ function resultsBlock() {
   const total = quiz.items.length;
   const url = leaderboardUrl();
   return `
-    <p class="kicker">${esc(SECTION_LABEL[quiz.section] || "Result")}</p>
-    <p class="result-score" tabindex="-1">${quiz.percent}%</p>
-    <p class="result-detail">${quiz.correct} of ${total} correct</p>
+    <div class="result-hero">
+      ${mascotHtml("zuzu", "is-lg")}
+      <div>
+        <p class="kicker">${esc(SECTION_LABEL[quiz.section] || "Result")}${quiz.xpEarned ? ` · +${quiz.xpEarned} XP` : ""}</p>
+        <p class="result-score" tabindex="-1">${quiz.percent}%</p>
+        <p class="result-detail">${quiz.correct} of ${total} correct</p>
+      </div>
+    </div>
     ${starsHtml(quiz.stars)}
     <p class="result-copy">${esc(resultCopy(quiz.percent, quiz.correct, total))}</p>
     <p class="rule">1 star at 60% · 2 at 80% · 3 at 100%.</p>
@@ -1485,7 +1927,8 @@ function findBits(item, extra) {
     item?.form, item?.title, item?.word, item?.kind, item?.sound, item?.means,
     item?.example, item?.gloss, item?.note, item?.formed, item?.join, item?.joined,
     item?.also, item?.alsoGloss,
-    item?.english, item?.masculine, item?.feminine, item?.plural,
+    item?.english, item?.maltese, item?.masculine, item?.feminine, item?.plural,
+    item?.c1, item?.c2, item?.c3,
     ...(extra || []),
   ].filter(Boolean).join(" ");
 }
@@ -1493,14 +1936,16 @@ function findBits(item, extra) {
 function referenceEntries() {
   const rows = [];
   (state.reference?.topics || []).forEach((topic) => {
-    const push = (title, detail, find) => {
-      rows.push({ topic: topic.id, topicTitle: topic.title, title, detail, find });
+    const push = (title, detail, find, anchor) => {
+      rows.push({ topic: topic.id, topicTitle: topic.title, title, detail, find, anchor: anchor || refSlug(title) });
     };
     (topic.letters || []).forEach((letter) => {
       push(letter.form, [letter.gloss, letter.example, letter.also].filter(Boolean).join(" · "), findBits(letter));
     });
     (topic.items || []).forEach((item) => {
-      push(item.word || item.title, item.means || item.sound || "", findBits(item, item.with));
+      const title = item.word || item.title || item.maltese || item.english || "";
+      const detail = item.means || item.sound || item.english || [item.c1, item.c2, item.c3].filter(Boolean).join(" / ") || "";
+      push(title, detail, findBits(item, item.with), item.id ? refSlug(item.id) : "");
     });
     (topic.groups || []).forEach((group) => {
       (group.items || []).forEach((item) => {
@@ -1576,7 +2021,45 @@ function referenceBody(topic) {
   if (topic.kind === "particles") return particlesHtml(topic);
   if (topic.kind === "phrases") return phrasesHtml(topic);
   if (topic.kind === "animals") return animalsHtml(topic);
+  if (topic.kind === "gallery") return galleryHtml(topic);
+  if (topic.kind === "forms") return declensionHtml(topic);
   return "";
+}
+
+function declensionHtml(topic) {
+  const [l1, l2, l3] = topic.cols || ["Masculine", "Feminine", "Plural"];
+  const cards = (topic.items || []).map((item) => {
+    const swatch = item.hex
+      ? `<span class="color-swatch" style="background:${esc(item.hex)}" aria-hidden="true"></span>`
+      : "";
+    const media = item.image
+      ? `<img class="animal-img" src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy">`
+      : "";
+    return `
+      <article class="animal-card"${refAttr(item.id)} data-find="${esc(findBits(item))}">
+        ${media}
+        <div class="animal-head">
+          ${swatch}
+          <h2 class="animal-title">${esc(item.title)}</h2>
+        </div>
+        <dl class="animal-forms">
+          <div class="animal-row"><dt>${esc(l1)}</dt><dd lang="mt">${esc(item.c1)}</dd></div>
+          <div class="animal-row"><dt>${esc(l2)}</dt><dd lang="mt">${esc(item.c2)}</dd></div>
+          <div class="animal-row"><dt>${esc(l3)}</dt><dd lang="mt">${esc(item.c3)}</dd></div>
+        </dl>
+      </article>`;
+  }).join("");
+  return `<div class="animal-grid">${cards}</div>`;
+}
+
+function galleryHtml(topic) {
+  const cards = (topic.items || []).map((item) => `
+    <article class="animal-card"${refAttr(item.id)} data-find="${esc(findBits(item))}">
+      <img class="animal-img" src="${esc(item.image)}" alt="${esc(item.english || item.maltese)}" loading="lazy">
+      <h2 class="animal-title" lang="mt">${esc(item.maltese)}</h2>
+      <p class="meta">${esc(item.english || "")}</p>
+    </article>`).join("");
+  return `<div class="animal-grid">${cards}</div>`;
 }
 
 const ANIMAL_SVGS = {
@@ -1599,11 +2082,109 @@ function animalSvg(id) {
   return `<svg class="animal-svg" width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 }
 
+function animalCartoonSvg(id) {
+  const palette = {
+    dog: ["#fde68a", "#d97706", "#92400e", "ears-flop"],
+    cat: ["#fed7aa", "#f97316", "#c2410c", "ears-point-whiskers"],
+    horse: ["#fef3c7", "#b45309", "#78350f", "mane"],
+    cow: ["#f3f4f6", "#374151", "#fca5a5", "horns-snout"],
+    sheep: ["#ecfdf5", "#f9fafb", "#fde68a", "fluffy"],
+    goat: ["#fef3c7", "#d6d3d1", "#78716c", "horns-beard"],
+    chicken: ["#fef2f2", "#ffffff", "#ef4444", "comb-beak"],
+    duck: ["#e0f2fe", "#fef08a", "#f97316", "bill"],
+    rabbit: ["#fdf2f8", "#f3f4f6", "#f472b6", "long-ears"],
+    lion: ["#fef3c7", "#fbbf24", "#b45309", "mane-ring"],
+    donkey: ["#e5e7eb", "#9ca3af", "#4b5563", "long-ears"],
+    pig: ["#fdf2f8", "#fbcfe8", "#f472b6", "pig-snout"],
+    monkey: ["#fef3c7", "#b45309", "#fde68a", "round-ears"],
+    mouse: ["#f3f4f6", "#d1d5db", "#f9a8d4", "big-round-ears"],
+    pigeon: ["#eff6ff", "#e5e7eb", "#94a3b8", "beak-wing"],
+    penguin: ["#e0f2fe", "#1e293b", "#f97316", "penguin"],
+    elephant: ["#e0f2fe", "#94a3b8", "#cbd5e1", "trunk"],
+    bear: ["#fef3c7", "#92400e", "#d97706", "round-ears"],
+    bird: ["#e0f2fe", "#38bdf8", "#f59e0b", "beak-wing"],
+    frog: ["#dcfce7", "#22c55e", "#86efac", "frog"],
+    owl: ["#fef3c7", "#a16207", "#facc15", "owl"],
+    giraffe: ["#fef9c3", "#facc15", "#a16207", "spots-horns"],
+    parrot: ["#fef2f2", "#ef4444", "#22c55e", "beak-wing"],
+    tiger: ["#ffedd5", "#f97316", "#111827", "stripes"],
+    camel: ["#fef3c7", "#d97706", "#b45309", "round-ears"],
+    zebra: ["#f3f4f6", "#ffffff", "#111827", "stripes"],
+    deer: ["#fef3c7", "#b45309", "#78350f", "antlers"],
+    squirrel: ["#ffedd5", "#ea580c", "#fed7aa", "ears-point"],
+    turtle: ["#dcfce7", "#16a34a", "#15803d", "shell"],
+    fox: ["#ffedd5", "#ea580c", "#ffffff", "ears-point-whiskers"],
+    wolf: ["#f3f4f6", "#6b7280", "#d1d5db", "ears-point"],
+    shark: ["#e0f2fe", "#64748b", "#f8fafc", "shark"],
+    octopus: ["#fce7f3", "#ec4899", "#fbcfe8", "octopus"],
+    fish: ["#e0f2fe", "#fb923c", "#facc15", "fish"],
+    jellyfish: ["#f3e8ff", "#a855f7", "#e9d5ff", "jelly"],
+    seal: ["#e0f2fe", "#94a3b8", "#e2e8f0", "whiskers"],
+    butterfly: ["#fdf4ff", "#d946ef", "#facc15", "butterfly"],
+    bee: ["#fef9c3", "#facc15", "#111827", "bee"],
+    hedgehog: ["#fef3c7", "#92400e", "#fde68a", "spiky"],
+    snake: ["#dcfce7", "#22c55e", "#15803d", "snake"],
+  };
+  const [bg, main, accent, shape] = palette[id] || ["#e0f2fe", "#60a5fa", "#1d4ed8", "round-ears"];
+
+  let extraBack = "";
+  let extraFront = "";
+  if (shape === "long-ears") {
+    extraBack = `<ellipse cx="28" cy="22" rx="7" ry="18" fill="${main}" stroke="#1f2937" stroke-width="2"/><ellipse cx="52" cy="22" rx="7" ry="18" fill="${main}" stroke="#1f2937" stroke-width="2"/><ellipse cx="28" cy="23" rx="3.5" ry="12" fill="${accent}"/><ellipse cx="52" cy="23" rx="3.5" ry="12" fill="${accent}"/>`;
+  } else if (shape === "ears-flop") {
+    extraBack = `<ellipse cx="18" cy="42" rx="7" ry="14" transform="rotate(14 18 42)" fill="${accent}" stroke="#1f2937" stroke-width="2"/><ellipse cx="62" cy="42" rx="7" ry="14" transform="rotate(-14 62 42)" fill="${accent}" stroke="#1f2937" stroke-width="2"/>`;
+  } else if (shape.includes("ears-point")) {
+    extraBack = `<polygon points="18,36 22,14 35,28" fill="${main}" stroke="#1f2937" stroke-width="2"/><polygon points="62,36 58,14 45,28" fill="${main}" stroke="#1f2937" stroke-width="2"/>`;
+  } else if (shape === "round-ears" || shape === "big-round-ears") {
+    const r = shape === "big-round-ears" ? 11 : 8;
+    extraBack = `<circle cx="22" cy="25" r="${r}" fill="${main}" stroke="#1f2937" stroke-width="2"/><circle cx="58" cy="25" r="${r}" fill="${main}" stroke="#1f2937" stroke-width="2"/><circle cx="22" cy="25" r="${r - 4}" fill="${accent}"/><circle cx="58" cy="25" r="${r - 4}" fill="${accent}"/>`;
+  } else if (shape === "mane-ring") {
+    extraBack = `<circle cx="40" cy="43" r="27" fill="${accent}" stroke="#1f2937" stroke-width="2"/>`;
+  } else if (shape === "horns-snout" || shape === "horns-beard") {
+    extraBack = `<path d="M22 26c-6-6-4-14 2-12M58 26c6-6 4-14-2-12" fill="none" stroke="${accent}" stroke-width="4" stroke-linecap="round"/>`;
+    extraFront = `<ellipse cx="40" cy="51" rx="11" ry="7" fill="${accent}" stroke="#1f2937" stroke-width="1.5"/>`;
+  } else if (shape === "antlers") {
+    extraBack = `<path d="M26 24l-8-12m4 6l-6 1m38 5l8-12m-4 6l6 1" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>`;
+  } else if (shape === "pig-snout") {
+    extraBack = `<polygon points="20,34 22,16 34,27" fill="${main}" stroke="#1f2937" stroke-width="2"/><polygon points="60,34 58,16 46,27" fill="${main}" stroke="#1f2937" stroke-width="2"/>`;
+    extraFront = `<ellipse cx="40" cy="49" rx="9" ry="6" fill="${accent}" stroke="#1f2937" stroke-width="1.5"/><circle cx="37" cy="49" r="1.4" fill="#1f2937"/><circle cx="43" cy="49" r="1.4" fill="#1f2937"/>`;
+  } else if (shape === "trunk") {
+    extraBack = `<ellipse cx="16" cy="40" rx="10" ry="14" fill="${main}" stroke="#1f2937" stroke-width="2"/><ellipse cx="64" cy="40" rx="10" ry="14" fill="${main}" stroke="#1f2937" stroke-width="2"/>`;
+    extraFront = `<path d="M40 46v13c0 4 5 5 7 2" fill="none" stroke="${main}" stroke-width="6" stroke-linecap="round"/>`;
+  } else if (shape === "butterfly") {
+    extraBack = `<ellipse cx="22" cy="36" rx="14" ry="12" fill="${main}" stroke="#1f2937" stroke-width="2"/><ellipse cx="58" cy="36" rx="14" ry="12" fill="${main}" stroke="#1f2937" stroke-width="2"/><ellipse cx="25" cy="52" rx="10" ry="9" fill="${accent}" stroke="#1f2937" stroke-width="2"/><ellipse cx="55" cy="52" rx="10" ry="9" fill="${accent}" stroke="#1f2937" stroke-width="2"/>`;
+  } else if (shape === "octopus" || shape === "jelly") {
+    extraBack = `<path d="M22 54q-4 12 2 14m10-12q0 12 4 14m10-14q2 12 6 12m8-14q6 10 2 14" fill="none" stroke="${main}" stroke-width="4" stroke-linecap="round"/>`;
+  } else if (shape === "fish" || shape === "shark") {
+    extraBack = `<polygon points="16,43 5,32 5,54" fill="${main}" stroke="#1f2937" stroke-width="2"/><polygon points="38,24 44,12 50,25" fill="${main}" stroke="#1f2937" stroke-width="2"/>`;
+  } else if (shape === "comb-beak" || shape === "bill" || shape === "beak-wing" || shape === "owl") {
+    extraBack = shape === "comb-beak" ? `<path d="M33 23c0-5 4-7 7-4 3-3 7-1 7 4" fill="${accent}" stroke="#1f2937" stroke-width="1.8"/>` : "";
+    extraFront = `<polygon points="36,46 44,46 40,53" fill="#f59e0b" stroke="#1f2937" stroke-width="1.5"/>`;
+  } else if (shape === "frog") {
+    extraBack = `<circle cx="27" cy="26" r="7" fill="${main}" stroke="#1f2937" stroke-width="2"/><circle cx="53" cy="26" r="7" fill="${main}" stroke="#1f2937" stroke-width="2"/>`;
+  } else if (shape === "spiky") {
+    extraBack = `<circle cx="40" cy="42" r="25" fill="${main}" stroke="#1f2937" stroke-width="2" stroke-dasharray="5 3"/>`;
+  }
+
+  return `<svg class="animal-cartoon" viewBox="0 0 80 80" aria-hidden="true">
+    <rect width="80" height="80" rx="18" fill="${bg}"/>
+    ${extraBack}
+    <circle cx="40" cy="43" r="20" fill="${main}" stroke="#1f2937" stroke-width="2"/>
+    <circle cx="33" cy="40" r="3" fill="#1f2937"/>
+    <circle cx="47" cy="40" r="3" fill="#1f2937"/>
+    <circle cx="32" cy="39" r="1" fill="#ffffff"/>
+    <circle cx="46" cy="39" r="1" fill="#ffffff"/>
+    <circle cx="27" cy="46" r="3" fill="#fca5a5" opacity="0.75"/>
+    <circle cx="53" cy="46" r="3" fill="#fca5a5" opacity="0.75"/>
+    ${extraFront || `<path d="M35 49q5 4 10 0" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/>`}
+  </svg>`;
+}
+
 function animalsHtml(topic) {
   const cards = (topic.items || []).map((item) => {
     const media = item.image
-      ? `<img class="animal-img" src="${esc(item.image)}" alt="${esc(item.english)}" loading="lazy">`
-      : `<div class="animal-art">${animalSvg(item.id)}</div>`;
+      ? `<img class="animal-img" src="${esc(item.image)}?v=2" alt="${esc(item.english)}" loading="lazy">`
+      : `<div class="animal-cartoon-wrap">${animalCartoonSvg(item.id)}</div>`;
     return `
       <article class="animal-card"${refAttr(item.id)} data-find="${esc(findBits(item))}">
         ${media}
@@ -1645,14 +2226,19 @@ function groupsHtml(topic) {
     <section class="ref-group" data-ref-group>
       <h2 class="group-title">${esc(group.title)}</h2>
       <div class="letter-grid">
-        ${(group.items || []).map((item) => `
-          <article class="letter"${refAttr(item.form)} data-find="${esc(findBits(item))}">
-            <p class="letter-form" lang="mt">${esc(item.form)}</p>
-            ${item.sound ? `<p class="letter-sound">${esc(item.sound)}</p>` : ""}
+        ${(group.items || []).map((item) => {
+          const head = item.form || item.word || "";
+          const sub = item.sound || item.means || "";
+          return `
+          <article class="letter"${refAttr(head)} data-find="${esc(findBits(item))}">
+            ${item.image ? `<img class="letter-img" src="${esc(item.image)}" alt="${esc(item.means || head)}" loading="lazy">` : ""}
+            <p class="letter-form" lang="mt">${esc(head)}</p>
+            ${sub ? `<p class="letter-sound">${esc(sub)}</p>` : ""}
             ${item.example
               ? `<p class="letter-ex" lang="mt">${esc(item.example)} <span>${esc(item.gloss || "")}</span></p>`
               : (item.gloss ? `<p class="letter-ex"><span>${esc(item.gloss)}</span></p>` : "")}
-          </article>`).join("")}
+          </article>`;
+        }).join("")}
       </div>
     </section>`).join("");
   const notes = (topic.notes || []).map((note) => `<li>${esc(note)}</li>`).join("");
@@ -1730,7 +2316,7 @@ function filterReference(raw) {
     topics.hidden = true;
     hits.hidden = false;
     hits.innerHTML = matches.map((row) => `
-      <a class="hit" href="#/reference/${esc(row.topic)}/${esc(refSlug(row.title))}">
+      <a class="hit" href="#/reference/${esc(row.topic)}/${esc(row.anchor || refSlug(row.title))}">
         <span class="hit-title" lang="mt">${esc(row.title)}</span>
         <span class="hit-detail">${esc(row.detail)}</span>
         <span class="hit-topic">${esc(row.topicTitle)}</span>
@@ -1763,6 +2349,7 @@ function render(options = {}) {
       <p class="lede">Open this app through a local server or a hosted link. Opening the file directly blocks the lesson files.</p>`);
   } else if (state.route.view === "progress") html = progressHtml();
   else if (state.route.view === "settings") html = settingsHtml();
+  else if (state.route.view === "mistakes") html = mistakesHtml();
   else if (state.route.view === "reference") html = referenceHtml();
   else if (state.route.view === "lesson") html = lessonHtml();
   else html = homeHtml();
@@ -1816,6 +2403,28 @@ function pickOption(index) {
   document.querySelector(".form-note")?.remove();
 }
 
+function mistakesHtml() {
+  const q = state.quiz;
+  if (!q || !q.items.length) {
+    return shell(`
+      <p class="kicker">Mistake Vault</p>
+      <h1 class="page-title">All caught up!</h1>
+      <p class="lede">You have no missed questions waiting for review. Keep practicing lessons to earn XP.</p>
+      <a class="btn btn-primary" href="#/">Back to Dashboard</a>`);
+  }
+  if (q.finished) {
+    return shell(`
+      <p class="kicker">Mistake Vault · Complete</p>
+      <h1 class="page-title">Prosit!</h1>
+      <p class="lede">You cleared ${q.correct} of ${q.items.length} items and earned <strong>+${q.xpEarned || 0} XP</strong>.</p>
+      <a class="btn btn-primary" href="#/">Back to Dashboard</a>`);
+  }
+  return shell(`
+    <p class="kicker">Mistake Vault · 2× XP</p>
+    <h1 class="page-title">Clear your mistakes</h1>
+    ${quizBlock()}`);
+}
+
 function checkChoice() {
   const quiz = state.quiz;
   if (!quiz || quiz.checked || quiz.finished) return;
@@ -1830,7 +2439,18 @@ function checkChoice() {
   quiz.checked = true;
   quiz.outcome = right ? "right" : "wrong";
   quiz.note = "";
-  if (right) quiz.correct += 1;
+  if (right) {
+    quiz.correct += 1;
+    quiz.combo = (quiz.combo || 0) + 1;
+    const bonus = quiz.combo >= 5 ? 5 : quiz.combo >= 3 ? 2 : 0;
+    const pts = (item.isMistakeReview ? 10 : 5) + bonus;
+    quiz.xpEarned = (quiz.xpEarned || 0) + pts;
+    awardXp(pts);
+    if (item.isMistakeReview) clearMistake(item);
+  } else {
+    quiz.combo = 0;
+    if (!item.isMistakeReview) recordMistake(item);
+  }
   render({ focus: "[data-action='next']" });
 }
 
@@ -1849,7 +2469,18 @@ function checkText(raw) {
   quiz.given = value;
   quiz.outcome = right ? "right" : "wrong";
   quiz.note = "";
-  if (right) quiz.correct += 1;
+  if (right) {
+    quiz.correct += 1;
+    quiz.combo = (quiz.combo || 0) + 1;
+    const bonus = quiz.combo >= 5 ? 5 : quiz.combo >= 3 ? 2 : 0;
+    const pts = (item.isMistakeReview ? 10 : 5) + bonus;
+    quiz.xpEarned = (quiz.xpEarned || 0) + pts;
+    awardXp(pts);
+    if (item.isMistakeReview) clearMistake(item);
+  } else {
+    quiz.combo = 0;
+    if (!item.isMistakeReview) recordMistake(item);
+  }
   render({ focus: "[data-action='next']" });
 }
 
@@ -1867,6 +2498,13 @@ function nextItem() {
     const total = quiz.items.length;
     quiz.percent = total ? Math.round((quiz.correct / total) * 100) : 0;
     quiz.stars = starsFor(quiz.percent);
+    if (quiz.section === "mistakes") {
+      render({ focus: ".page-title", scroll: true });
+      return;
+    }
+    const completionXp = quiz.percent === 100 ? 25 : 15;
+    quiz.xpEarned = (quiz.xpEarned || 0) + completionXp;
+    awardXp(completionXp);
     quiz.saved = saveResult(state.lesson.lesson_id, quiz.section, quiz.percent);
     quiz.record = { mode: cloudConfig() ? (state.account ? "saving" : "ask") : "off", error: "" };
     render({ focus: ".result-score", scroll: true });
@@ -1880,6 +2518,7 @@ function rateCard(learning) {
   const card = state.deck[state.cardIndex];
   if (!card) return;
   setWeak(state.lesson.lesson_id, card.maltese, learning);
+  awardXp(2);
   state.cardIndex += 1;
   state.flipped = false;
   if (state.cardIndex >= state.deck.length) markCardsReviewed(state.lesson.lesson_id);
@@ -1956,6 +2595,11 @@ function onClick(event) {
     render();
     return;
   }
+  if (action === "preview-reopen") {
+    state.preview = { index: 0, flipped: false, completed: false, dismissed: false };
+    render();
+    return;
+  }
   if (action === "letter-info") {
     toggleLetterPopover(el.dataset.letter, el);
     return;
@@ -1996,6 +2640,22 @@ function onClick(event) {
     if (input) {
       input.value += el.dataset.key || "";
       input.focus();
+    }
+    return;
+  }
+  if (action === "answer-key") {
+    const input = document.getElementById("answer");
+    if (input) {
+      const ch = el.dataset.key || "";
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      input.value = input.value.slice(0, start) + ch + input.value.slice(end);
+      input.focus();
+      input.setSelectionRange(start + ch.length, start + ch.length);
+      if (state.quiz?.note) {
+        state.quiz.note = "";
+        document.querySelector(".form-note")?.remove();
+      }
     }
     return;
   }
@@ -2494,7 +3154,7 @@ async function boot() {
     const [indexResponse, configResponse, referenceResponse] = await Promise.all([
       fetch("data/index.json", { cache: "no-store" }),
       fetch("data/config.json"),
-      fetch("data/reference.json", { cache: "no-store" }),
+      fetch("data/reference.json?v=19", { cache: "no-store" }),
     ]);
     if (!indexResponse.ok) throw new Error("index");
     state.index = await indexResponse.json();
@@ -2511,7 +3171,8 @@ async function boot() {
     if (!Array.isArray(state.index.lessons)) throw new Error("index");
     state.loading = false;
     await syncRoute();
-  } catch {
+  } catch (err) {
+    console.error("Luzzu boot error:", err && err.stack ? err.stack : err);
     state.loading = false;
     state.bootError = "lessons";
     render();
@@ -2605,7 +3266,35 @@ function toggleLetterPopover(letter, triggerEl) {
 }
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeLetterPopover();
+  if (event.key === "Escape") {
+    closeLetterPopover();
+    return;
+  }
+  const tag = event.target?.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (state.route.view !== "lesson") return;
+
+  if (state.section === "cards" && event.key === " ") {
+    event.preventDefault();
+    flipCard();
+    return;
+  }
+  const q = state.quiz;
+  if (!q || q.finished) return;
+  const item = q.items[q.index];
+  if (item?.kind === "choice" && !q.checked && ["1", "2", "3", "4"].includes(event.key)) {
+    const idx = Number(event.key) - 1;
+    if (idx < (item.options || []).length) {
+      event.preventDefault();
+      pickOption(idx);
+    }
+    return;
+  }
+  if (event.key === "Enter" && item?.kind === "choice") {
+    event.preventDefault();
+    if (q.checked) nextItem();
+    else checkChoice();
+  }
 });
 
 document.addEventListener("click", (event) => {
