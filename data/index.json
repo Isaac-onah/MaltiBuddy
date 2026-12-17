@@ -33,7 +33,13 @@
     {
       "id": 6,
       "file": "lesson-6.json",
-      "title": "Lesson 6: Opens later",
+      "title": "Lesson 6: Dun Karm u l-Lokalitajiet",
+      "status": "active"
+    },
+    {
+      "id": 7,
+      "file": "lesson-7.json",
+      "title": "Lesson 7: Opens later",
       "status": "coming_soon"
     }
   ]
