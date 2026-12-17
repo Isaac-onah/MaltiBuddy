@@ -21,7 +21,13 @@
     {
       "id": 4,
       "file": "lesson-4.json",
-      "title": "Lesson 4: Opens later",
+      "title": "Lesson 4: Il-Pronomi",
+      "status": "active"
+    },
+    {
+      "id": 5,
+      "file": "lesson-5.json",
+      "title": "Lesson 5: Opens later",
       "status": "coming_soon"
     }
   ]
