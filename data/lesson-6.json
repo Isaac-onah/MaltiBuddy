@@ -1,0 +1,183 @@
+{
+  "lesson_id": 6,
+  "title": "Lesson 6: Dun Karm u l-Lokalitajiet",
+  "status": "active",
+  "guide": {
+    "sections": [
+      {
+        "title": "L-Innu Malti (Maltese National Hymn)",
+        "summary": "Written by Dun Karm Psaila, the National Poet of Malta.",
+        "headers": ["Maltese", "English"],
+        "rows": [
+          ["Lil din l-art ħelwa, l-Omm li tatna isimha,", "This sweet land, the Mother that gave us her name,"],
+          ["Ħares, Mulej, kif dejjem Int ħarist:", "Protect (her), Lord, as always You protected (her):"],
+          ["Ftakar li lilha bil-oħla dawl libbist.", "Remember that her (You) clothed with the sweetest light."],
+          ["Agħti, kbir Alla, id-dehen lil min jaħkimha,", "Give, great God, discernment to (those) who rule her,"],
+          ["Rodd il-ħniena lis-sid, saħħa 'l-ħaddiem:", "Return mercy to the owner, health to the worker:"],
+          ["Seddaq il-għaqda fil-Maltin u s-sliem.", "Render righteous the unity in the Maltese and the peace."]
+        ]
+      },
+      {
+        "title": "Ħal & Definite Article in Village Names",
+        "summary": "Ħal comes from raħal (village). Never use a dash unless Ħal assimilates with the first letter of the village name (except Ħal Lija and Ħal Luqa).",
+        "headers": ["Rule", "Examples"],
+        "rows": [
+          ["Ħal (no dash)", "Ħal Balzan, Ħal Qormi, Ħal Għaxaq, Ħal Kirkop, Ħal Lija, Ħal Luqa, Ħal Safi, Ħal Tarxien"],
+          ["Ħal assimilated (with dash)", "Ħad-Dingli, Ħaż-Żabbar, Ħaż-Żebbuġ"],
+          ["Keep the definite article", "Il-Birgu, Il-Qala, In-Nadur, Ix-Xewkija, Il-Belt Valletta, L-Imdina, Tas-Sliema"]
+        ]
+      },
+      {
+        "title": "The Maltese Archipelago — Cultural Facts",
+        "headers": ["Topic", "Details"],
+        "rows": [
+          ["Islands", "Malta (c. 245 sq. km), Għawdex (Gozo, c. 67 sq. km), Kemmuna (Comino), Kemmunett, Filfla, Il-Gżejjer ta' San Pawl"],
+          ["National Poet", "Dun Karm Psaila (born 18 Oct 1871 in Ħaż-Żebbuġ, died 1961)"],
+          ["National Bird", "Blue Rock Thrush (il-Merill)"],
+          ["National Plant", "Maltese Centaury (Widnet il-Baħar)"]
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    { "maltese": "persunaġġ", "english": "personality / public figure" },
+    { "maltese": "poeta", "english": "poet" },
+    { "maltese": "poeżija", "english": "poem" },
+    { "maltese": "qassis", "english": "priest" },
+    { "maltese": "baħħar", "english": "sailor" },
+    { "maltese": "bidwija", "english": "farmer (feminine)", "accept_english": ["farmer"] },
+    { "maltese": "dizzjunarju", "english": "dictionary" },
+    { "maltese": "L-Innu Malti", "english": "the Maltese National Hymn", "accept_english": ["Maltese National Hymn", "National Anthem"] },
+    { "maltese": "raħal", "english": "village" },
+    { "maltese": "belt", "english": "city / town", "accept_english": ["city", "town"] },
+    { "maltese": "gżira", "english": "island" },
+    { "maltese": "barrani", "english": "foreigner (masculine)", "accept_english": ["foreigner"] },
+    { "maltese": "barranija", "english": "foreigner (feminine)", "accept_english": ["foreigner"] },
+    { "maltese": "Inti mnejn int?", "english": "Where are you from?", "accept_maltese": ["Int mnejn int?"] },
+    { "maltese": "Hemm noqgħod.", "english": "I live there." },
+    { "maltese": "Tant ieħor.", "english": "Likewise / Same here.", "accept_english": ["likewise", "same here"] },
+    { "maltese": "Għandek żball.", "english": "You are mistaken.", "accept_english": ["you're wrong", "you are wrong"] },
+    { "maltese": "Proset tassew.", "english": "Well done indeed." }
+  ],
+  "multiple_choice": [
+    {
+      "question": "Fejn twieled Dun Karm Psaila?",
+      "options": ["Ħaż-Żebbuġ", "Il-Belt Valletta", "L-Imdina", "Il-Mellieħa"],
+      "answer": "Ħaż-Żebbuġ"
+    },
+    {
+      "question": "X'kienet il-professjoni ta' Dun Karm?",
+      "options": ["Qassis, għalliem, librar u poeta", "Baħħar u bidwi", "Tabib u speċjalista", "Xufier"],
+      "answer": "Qassis, għalliem, librar u poeta"
+    },
+    {
+      "question": "Which village name is written correctly according to the Ħal assimilation rule?",
+      "options": ["Ħad-Dingli", "Ħal-Dingli", "Ħad Dingli", "Ħal-Qormi"],
+      "answer": "Ħad-Dingli"
+    },
+    {
+      "question": "Which village name keeps Ħal separate (no dash)?",
+      "options": ["Ħal Lija", "Ħal-Lija", "Ħaż-Żabbar", "Ħad-Dingli"],
+      "answer": "Ħal Lija"
+    },
+    {
+      "question": "What is the capital city of Gozo?",
+      "options": ["Ir-Rabat, Għawdex", "Il-Belt Valletta", "Għajnsielem", "Ix-Xewkija"],
+      "answer": "Ir-Rabat, Għawdex"
+    },
+    {
+      "question": "What is the national bird of Malta?",
+      "options": ["Blue Rock Thrush", "Maltese Centaury", "Flamingo", "Eagle"],
+      "answer": "Blue Rock Thrush"
+    }
+  ],
+  "fill_in_blank": [
+    {
+      "sentence": "Dun Karm huwa l-Poeta ___ ta' Malta.",
+      "hint": "National",
+      "answer": "Nazzjonali"
+    },
+    {
+      "sentence": "Huwa kiteb l-___ Malti.",
+      "hint": "Hymn / Anthem",
+      "answer": "Innu"
+    },
+    {
+      "sentence": "Inti ___ int? (Where are you from?)",
+      "hint": "from where",
+      "answer": "mnejn"
+    },
+    {
+      "sentence": "Jien ___ -Mellieħa. (I am from Mellieħa.)",
+      "hint": "from the (mill)",
+      "answer": "mill",
+      "answers": ["mill", "mill-"]
+    },
+    {
+      "sentence": "Jiena mhux Malti. Jiena ___. (foreigner, masc.)",
+      "hint": "foreigner",
+      "answer": "barrani"
+    },
+    {
+      "sentence": "Proset, kemm taf ___ bil-Malti.",
+      "hint": "to speak",
+      "answer": "titkellem"
+    }
+  ],
+  "comprehension": [
+    {
+      "title": "Persunaġġ: Dun Karm",
+      "text": "Dun Karm Psaila twieled fit-18 ta' Ottubru, 1871. Huwa kien minn Ħaż-Żebbuġ. Missieru kien jismu Filippu u kien baħħar. Ommu kien jisimha Lunzjata u kienet bidwija. Dun Karm laħaq qassis fl-1894. Kien ukoll għalliem u assistant librar. Kien ukoll poeta tajjeb ħafna. Fil-bidu kien jikteb poeżiji bit-Taljan, iżda wara beda jikteb bil-Malti. L-ewwel poeżija tiegħu bil-Malti kien jisimha Quddiem Xbieha tal-Madonna. Dun Karm huwa l-Poeta Nazzjonali ta' Malta. Huwa kiteb l-Innu Malti. Miet fl-1961 u ndifen fiċ-ċimiterju ta' Ħaż-Żebbuġ.",
+      "questions": [
+        {
+          "question": "B'liema lingwa kien jikteb fil-bidu Dun Karm?",
+          "options": ["Bit-Taljan", "Bl-Ingliż", "Bil-Franċiż", "Bil-Għarbi"],
+          "answer": "Bit-Taljan"
+        },
+        {
+          "question": "X'kien jisimha l-ewwel poeżija tiegħu bil-Malti?",
+          "options": ["Quddiem Xbieha tal-Madonna", "L-Innu Malti", "Il-Ħajja Raħlija", "Id-Dizzjunarju"],
+          "answer": "Quddiem Xbieha tal-Madonna"
+        }
+      ]
+    },
+    {
+      "title": "Djalogu 1: Int minn fejn int?",
+      "text": "Kelliem 1: Ħelow. Inti mnejn int?\nKelliem 2: Ħelow. Jien mill-Mellieħa. U inti mnejn inti?\nKelliem 1: Jien mix-Xewkija.\nKelliem 2: Inti Għawdxi mela?\nKelliem 1: Iva, hemm noqgħod.\nKelliem 2: Għandi pjaċir.\nKelliem 1: Tant ieħor.",
+      "questions": [
+        {
+          "question": "Minn fejn hu Kelliem 1?",
+          "options": ["Mix-Xewkija (Għawdex)", "Mill-Mellieħa", "Mill-Belt", "Minn Ħaż-Żebbuġ"],
+          "answer": "Mix-Xewkija (Għawdex)"
+        }
+      ]
+    },
+    {
+      "title": "Djalogu 2: Jien m'iniex minn hemm",
+      "text": "Kelliem 1: Bonġu. Inti Għawdxi?\nKelliem 2: Le ta, għandek żball. Aktarx qed tibdilni ma' ħaddieħor. Jiena mill-Belt.\nKelliem 1: Skużani, ħsibtek ħaddieħor.\nKelliem 2: Inti mnejn inti?\nKelliem 1: Jiena mhux Malti. Jiena barrani.\nKelliem 2: Proset, kemm taf titkellem bil-Malti.\nKelliem 1: Iva, qed nitgħallmu.\nKelliem 2: Prosit tassew.",
+      "questions": [
+        {
+          "question": "Minn fejn hu Kelliem 2?",
+          "options": ["Mill-Belt", "Minn Għawdex", "Mix-Xewkija", "Barrani"],
+          "answer": "Mill-Belt"
+        }
+      ]
+    }
+  ],
+  "revision": [
+    {
+      "from_lesson": 5,
+      "type": "mcq",
+      "question": "Which suffix means “my” on a noun ending in a consonant (like ras → rasi)?",
+      "options": ["-i", "-ek", "-u", "-ha"],
+      "answer": "-i"
+    },
+    {
+      "from_lesson": 4,
+      "type": "fib",
+      "sentence": "___ il-ħabiba ta' Jessica. (not close to you, feminine)",
+      "hint": "that (feminine)",
+      "answer": "Dik"
+    }
+  ]
+}
