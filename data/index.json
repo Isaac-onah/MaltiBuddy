@@ -39,7 +39,13 @@
     {
       "id": 7,
       "file": "lesson-7.json",
-      "title": "Lesson 7: Opens later",
+      "title": "Lesson 7: Dati, Festi u Staġuni",
+      "status": "active"
+    },
+    {
+      "id": 8,
+      "file": "lesson-8.json",
+      "title": "Lesson 8: Opens later",
       "status": "coming_soon"
     }
   ]

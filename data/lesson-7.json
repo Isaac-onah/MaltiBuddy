@@ -1,0 +1,179 @@
+{
+  "lesson_id": 7,
+  "title": "Lesson 7: Dati, Festi u Staġuni",
+  "status": "active",
+  "guide": {
+    "sections": [
+      {
+        "title": "Writing Full Dates in Maltese",
+        "summary": "Write: Day (with definite article) + day number + ta' + Month + Year. Days and months start with a capital letter; seasons start with a lowercase letter. Example: It-Tnejn, 3 ta' Jannar, 2014.",
+        "headers": ["Question", "Meaning"],
+        "rows": [
+          ["X'inhi d-data llum?", "What is the date today?"],
+          ["Illum x'inhu?", "What is today?"]
+        ]
+      },
+      {
+        "title": "Kalendarju: Festi u Okkażjonijiet (Feasts & Occasions)",
+        "headers": ["Date", "Maltese", "English"],
+        "rows": [
+          ["L-10 ta' Frar", "San Pawl", "St. Paul"],
+          ["Il-31 ta' Marzu", "Jum il-Ħelsien", "Freedom Day"],
+          ["L-1 ta' Mejju", "Jum il-Ħaddiem", "Worker's Day"],
+          ["Is-7 ta' Ġunju", "Sette Giugno", "Sette Giugno"],
+          ["Id-29 ta' Ġunju", "L-Imnarja", "Saint Peter & Saint Paul"],
+          ["Il-15 ta' Awwissu", "Santa Marija", "St. Mary"],
+          ["It-8 ta' Settembru", "Jum il-Vitorja", "Victory's Day"],
+          ["Il-21 ta' Settembru", "Jum l-Indipendenza", "Independence Day"],
+          ["Il-11 ta' Novembru", "San Martin", "St. Martin"],
+          ["It-8 ta' Diċembru", "Il-Kunċizzjoni", "Immaculate Conception"],
+          ["It-13 ta' Diċembru", "Jum ir-Repubblika", "Republic Day"],
+          ["Il-25 ta' Diċembru", "Il-Milied", "Christmas Day"]
+        ]
+      },
+      {
+        "title": "Il-Vaganzi Nazzjonali (The 5 National Holidays)",
+        "headers": ["Holiday", "Historical Meaning"],
+        "rows": [
+          ["Freedom Day (31 Mar)", "Remembrance of the day the British armed services left our islands."],
+          ["Sette Giugno (7 Jun)", "Remembrance of the day the Maltese people stood up for their rights."],
+          ["Victory Day (8 Sep)", "Remembrance of the Great Siege, when the Maltese and the Knights of St. John won against the Turks."],
+          ["Independence Day (21 Sep)", "Remembrance of the day we became a sovereign country."],
+          ["Republic Day (13 Dec)", "Remembrance of the day the Maltese started ruling themselves."]
+        ]
+      },
+      {
+        "title": "Il-ġranet, Ix-xhur u L-istaġuni (Days, Months & Seasons)",
+        "headers": ["Season (lowercase)", "Dates", "English"],
+        "rows": [
+          ["ir-rebbiegħa", "mill-21 ta' Marzu sal-20 ta' Ġunju", "spring"],
+          ["is-sajf", "mill-21 ta' Ġunju sal-20 ta' Settembru", "summer"],
+          ["il-ħarifa", "mill-21 ta' Settembru sal-20 ta' Diċembru", "autumn"],
+          ["ix-xitwa", "mill-21 ta' Diċembru sal-20 ta' Marzu", "winter"]
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    { "maltese": "It-Tnejn", "english": "Monday" },
+    { "maltese": "It-Tlieta", "english": "Tuesday" },
+    { "maltese": "L-Erbgħa", "english": "Wednesday" },
+    { "maltese": "Il-Ħamis", "english": "Thursday" },
+    { "maltese": "Il-Ġimgħa", "english": "Friday" },
+    { "maltese": "Is-Sibt", "english": "Saturday" },
+    { "maltese": "Il-Ħadd", "english": "Sunday" },
+    { "maltese": "ir-rebbiegħa", "english": "spring" },
+    { "maltese": "is-sajf", "english": "summer" },
+    { "maltese": "il-ħarifa", "english": "autumn" },
+    { "maltese": "ix-xitwa", "english": "winter" },
+    { "maltese": "Jum il-Ħelsien", "english": "Freedom Day" },
+    { "maltese": "Jum il-Ħaddiem", "english": "Worker's Day" },
+    { "maltese": "Jum il-Vitorja", "english": "Victory's Day" },
+    { "maltese": "Jum l-Indipendenza", "english": "Independence Day" },
+    { "maltese": "Jum ir-Repubblika", "english": "Republic Day" },
+    { "maltese": "Il-Milied", "english": "Christmas Day" },
+    { "maltese": "X'inhi d-data llum?", "english": "What is the date today?" },
+    { "maltese": "Illum x'inhu?", "english": "What is today?" }
+  ],
+  "multiple_choice": [
+    {
+      "question": "When is Jum il-Ħelsien (Freedom Day)?",
+      "options": ["Il-31 ta' Marzu", "Is-7 ta' Ġunju", "It-8 ta' Settembru", "Il-21 ta' Settembru"],
+      "answer": "Il-31 ta' Marzu"
+    },
+    {
+      "question": "When is Jum ir-Repubblika (Republic Day)?",
+      "options": ["It-13 ta' Diċembru", "Il-25 ta' Diċembru", "Il-21 ta' Settembru", "L-1 ta' Mejju"],
+      "answer": "It-13 ta' Diċembru"
+    },
+    {
+      "question": "Which season runs mill-21 ta' Ġunju sal-20 ta' Settembru?",
+      "options": ["is-sajf", "ir-rebbiegħa", "il-ħarifa", "ix-xitwa"],
+      "answer": "is-sajf"
+    },
+    {
+      "question": "Which season runs mill-21 ta' Diċembru sal-20 ta' Marzu?",
+      "options": ["ix-xitwa", "is-sajf", "il-ħarifa", "ir-rebbiegħa"],
+      "answer": "ix-xitwa"
+    },
+    {
+      "question": "Which month is the shortest month of the year (L-iqsar xahar tas-sena)?",
+      "options": ["Frar", "Jannar", "April", "Awwissu"],
+      "answer": "Frar"
+    },
+    {
+      "question": "Which month starts with 'a' and ends with 'u'?",
+      "options": ["Awwissu", "April", "Ottubru", "Marzu"],
+      "answer": "Awwissu"
+    }
+  ],
+  "fill_in_blank": [
+    {
+      "sentence": "The first month of the year: ___",
+      "hint": "January",
+      "answer": "Jannar"
+    },
+    {
+      "sentence": "The month when Jesus was born: ___",
+      "hint": "December",
+      "answer": "Diċembru"
+    },
+    {
+      "sentence": "The shortest month of the year: ___",
+      "hint": "February",
+      "answer": "Frar"
+    },
+    {
+      "sentence": "Fool's day (Jum Ġifa) is the first day of ___.",
+      "hint": "April",
+      "answer": "April"
+    },
+    {
+      "sentence": "___ d-data llum? (What is the date today?)",
+      "hint": "What is (X'inhi)",
+      "answer": "X'inhi"
+    },
+    {
+      "sentence": "It-Tnejn, 3 ___ Jannar, 2014.",
+      "hint": "particle 'of'",
+      "answer": "ta'"
+    }
+  ],
+  "comprehension": {
+    "title": "Il-Vaganzi Nazzjonali ta' Malta",
+    "text": "Malta għandha ħames vaganzi nazzjonali importanti. Fil-31 ta' Marzu niċċelebraw Jum il-Ħelsien, meta l-forzi armati Ingliżi telqu minn pajjiżna. Fis-7 ta' Ġunju niċċelebraw Sette Giugno, meta l-poplu Malti qam għad-drittijiet tiegħu. Fit-8 ta' Settembru huwa Jum il-Vitorja, tifkira tal-Assedju l-Kbir. Fil-21 ta' Settembru huwa Jum l-Indipendenza, u fit-13 ta' Diċembru huwa Jum ir-Repubblika.",
+    "questions": [
+      {
+        "question": "Kemm-il vaganza nazzjonali għandha Malta?",
+        "options": ["Ħamsa (5)", "Tlieta (3)", "Sebgħa (7)", "Tnax (12)"],
+        "answer": "Ħamsa (5)"
+      },
+      {
+        "question": "Liema festa tfakkar l-Assedju l-Kbir (the Great Siege)?",
+        "options": ["Jum il-Vitorja", "Jum il-Ħelsien", "Jum l-Indipendenza", "Sette Giugno"],
+        "answer": "Jum il-Vitorja"
+      },
+      {
+        "question": "X'niċċelebraw fil-21 ta' Settembru?",
+        "options": ["Jum l-Indipendenza", "Jum ir-Repubblika", "Jum il-Ħaddiem", "Il-Milied"],
+        "answer": "Jum l-Indipendenza"
+      }
+    ]
+  },
+  "revision": [
+    {
+      "from_lesson": 6,
+      "type": "mcq",
+      "question": "Who wrote L-Innu Malti?",
+      "options": ["Dun Karm Psaila", "Felix", "Marija", "Pietru"],
+      "answer": "Dun Karm Psaila"
+    },
+    {
+      "from_lesson": 5,
+      "type": "fib",
+      "sentence": "Jiena ___ kelb jismu Niko. (I have)",
+      "hint": "I have",
+      "answer": "għandi"
+    }
+  ]
+}
