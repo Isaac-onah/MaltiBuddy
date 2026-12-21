@@ -3324,3 +3324,44 @@ h1, h2, h3, h4 { margin: 0; }
   border-radius: 10px;
   background: #ffffff;
 }
+
+@media (min-width: 860px) {
+  .ref-links,
+  .animal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .set-pace-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* === Reference Topic Card Icons === */
+.ref-link-top {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.25rem;
+}
+
+.ref-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.dash-ref-item .ref-card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.ref-card-icon.is-crimson { background: #fef2f2; color: #cf142b; }
+.ref-card-icon.is-azure   { background: #e0f2fe; color: #0369a1; }
+.ref-card-icon.is-emerald { background: #d1fae5; color: #047857; }
+.ref-card-icon.is-ochre   { background: #fef3c7; color: #b45309; }
+.ref-card-icon.is-indigo  { background: #e0e7ff; color: #4338ca; }
+.ref-card-icon.is-rose    { background: #ffe4e6; color: #be123c; }
