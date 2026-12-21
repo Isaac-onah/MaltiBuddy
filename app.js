@@ -548,6 +548,8 @@ function startSection(section) {
   }
   if (section === "cards") {
     state.deck = buildDeck(state.lesson.vocabulary || [], state.lesson.lesson_id);
+    state.deckKnown = 0;
+    state.deckLearning = 0;
     state.quiz = null;
     return;
   }
@@ -1449,45 +1451,60 @@ function progressVisualsHtml(store, metas) {
 function scoreBlock(id, entry, meta) {
   const title = meta?.title || `Lesson ${id}`;
   const { kicker, heading } = splitTitle(title, id);
+  const num = String(id).padStart(2, "0");
   const rows = [];
   if (entry.cardsSeenAt || entry.weak?.length) {
     const left = entry.weak?.length || 0;
     const seen = entry.cardsSeenAt ? ` · ${formatDate(entry.cardsSeenAt)}` : "";
     const detail = left
       ? `${learningLabel(left)}${seen}`
-      : `Every word marked known · ${formatDate(entry.cardsSeenAt)}`;
-    rows.push(scoreRow("Cards", detail, "", ""));
+      : `All known · ${formatDate(entry.cardsSeenAt)}`;
+    const badge = left
+      ? `<span class="score-pill is-ochre">${left} left</span>`
+      : `<span class="score-pill is-emerald">Reviewed</span>`;
+    rows.push(scoreRow("Cards", detail, "", badge));
   }
   ["mcq", "blanks", "reading", "translate", "revision"].forEach((key) => {
     const row = entry.sections?.[key];
     if (!row) return;
     const tries = row.attempts === 1 ? "1 try" : `${row.attempts} tries`;
-    const last = row.lastPercent !== row.bestPercent ? ` · last try ${row.lastPercent}%` : "";
+    const last = row.lastPercent !== row.bestPercent ? ` · last ${row.lastPercent}%` : "";
+    const pct = row.bestPercent || 0;
+    const tone = pct >= 100 ? "is-emerald" : pct >= 80 ? "is-azure" : pct >= 60 ? "is-ochre" : "is-crimson";
+    const badge = `<span class="score-pill ${tone}">${pct}%</span>`;
     rows.push(scoreRow(
       SECTION_LABEL[key],
-      `${tries} · best ${formatDate(row.bestAt)}${last}`,
+      `${tries} · ${formatDate(row.bestAt)}${last}`,
       starsHtml(row.bestStars),
-      `${row.bestPercent}%`,
+      badge,
     ));
   });
   return `
     <section class="score-block">
-      <p class="kicker">${esc(kicker)}</p>
-      <h2>${esc(heading)}</h2>
+      <div class="score-block-head">
+        <div class="score-block-id">
+          <span class="score-num">${esc(num)}</span>
+          <div>
+            <p class="kicker">${esc(kicker)}</p>
+            <h2 class="score-block-title">${esc(heading)}</h2>
+          </div>
+        </div>
+        <a class="score-open-link" href="#/lesson/${esc(id)}/cards">Open ${icon("arrowRight", 13)}</a>
+      </div>
       <ul class="score-list">${rows.join("")}</ul>
     </section>`;
 }
 
-function scoreRow(name, detail, stars, percent) {
+function scoreRow(name, detail, stars, badge) {
   return `
-    <li>
-      <div>
+    <li class="score-item">
+      <div class="score-item-info">
         <p class="score-name">${esc(name)}</p>
         <p class="meta">${esc(detail)}</p>
       </div>
       <div class="score-fig">
         ${stars}
-        ${percent ? `<span class="score-pct">${esc(percent)}</span>` : ""}
+        ${badge}
       </div>
     </li>`;
 }
@@ -1621,43 +1638,76 @@ function cardsBlock() {
     const left = loadStore().lessons[String(state.lesson.lesson_id)]?.weak?.length || 0;
     return `
       ${faceControl()}
-      <p class="kicker" id="card-status" tabindex="-1">Cards</p>
-      <h2 class="end-title">That is the set.</h2>
-      <p class="lede end-copy">${esc(endCopy(left))}</p>
-      <button type="button" class="btn btn-primary" data-action="retry">Go through again</button>`;
+      <div class="dash-card card-done-box">
+        <p class="kicker" id="card-status" tabindex="-1">Deck complete</p>
+        <h2 class="end-title">Prosit! You finished the set.</h2>
+        <p class="lede end-copy">${esc(endCopy(left))}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#/lesson/${state.lesson.lesson_id}/mcq">Continue to Choices ${icon("arrowRight", 15)}</a>
+          <button type="button" class="btn" data-action="retry">Practice cards again</button>
+        </div>
+      </div>`;
   }
 
   const card = deck[state.cardIndex];
   const weak = new Set(loadStore().lessons[String(state.lesson.lesson_id)]?.weak || []);
   const malteseFirst = state.faceFirst !== "en";
   const front = malteseFirst
-    ? { label: "Maltese", text: card.maltese, lang: "mt", image: card.image || "" }
-    : { label: "English", text: card.english, lang: "en", image: card.image || "" };
+    ? { label: "Maltese · Step 1: Recall", text: card.maltese, lang: "mt", image: card.image || "", foot: "Tap card to reveal" }
+    : { label: "English · Step 1: Recall", text: card.english, lang: "en", image: card.image || "", foot: "Tap card to reveal" };
   const back = malteseFirst
-    ? { label: "English", text: card.english, lang: "en", image: "" }
-    : { label: "Maltese", text: card.maltese, lang: "mt", image: "" };
+    ? { label: "English · Step 2: Check", text: card.english, lang: "en", image: "", foot: "Rate yourself below" }
+    : { label: "Maltese · Step 2: Check", text: card.maltese, lang: "mt", image: "", foot: "Rate yourself below" };
+
+  const doneCount = state.cardIndex;
+  const knownCount = state.deckKnown || 0;
+  const learningCount = state.deckLearning || 0;
+  const remainingCount = deck.length - doneCount;
+  const pct = Math.round((doneCount / deck.length) * 100);
 
   return `
-    ${faceControl()}
-    <div class="q-top">
-      <p class="kicker" id="card-status" tabindex="-1">${state.cardIndex + 1} of ${deck.length}</p>
-      ${weak.has(card.maltese) ? '<p class="aside is-revision">Review</p>' : ""}
+    <div class="card-topbar">
+      ${faceControl()}
+      <div class="card-pills">
+        <span class="card-pill is-known">${knownCount} mastered</span>
+        <span class="card-pill is-learning">${learningCount} practice</span>
+        <span class="card-pill">${remainingCount} left</span>
+      </div>
     </div>
-    <div class="scene">
+    <div class="card-progress-wrap">
+      <div class="q-top">
+        <p class="kicker" id="card-status" tabindex="-1">Card ${state.cardIndex + 1} of ${deck.length}</p>
+        ${weak.has(card.maltese) ? '<p class="aside is-revision">Review word</p>' : '<p class="aside">Tap card or press Space</p>'}
+      </div>
+      <div class="dash-bar"><span style="width:${pct}%"></span></div>
+    </div>
+    <div class="scene card-deck-stack${state.cardDealing ? " is-dealing-in" : ""}">
       <button type="button" class="flip${state.flipped ? " is-flipped" : ""}" data-action="flip" aria-pressed="${state.flipped ? "true" : "false"}">
         ${faceHtml(front, "front", state.flipped)}
         ${faceHtml(back, "back", !state.flipped)}
       </button>
     </div>
     ${letterSoundBarHtml(card.maltese)}
-    <div class="actions pair dock">
-      <button type="button" class="btn" data-action="still">Still learning</button>
-      <button type="button" class="btn btn-primary" data-action="knew">Knew it</button>
+    <div class="card-dock dock${state.flipped ? " is-revealed" : ""}">
+      <div class="card-step-1">
+        <button type="button" class="btn btn-primary card-reveal-btn" data-action="flip">
+          ${icon("rotate", 16)}<span>Reveal Answer</span><kbd class="kbd-hint">Space</kbd>
+        </button>
+      </div>
+      <div class="card-step-2 pair">
+        <button type="button" class="btn card-btn-practice" data-action="still">
+          <strong>Need practice</strong><span>Show again later</span>
+        </button>
+        <button type="button" class="btn card-btn-known" data-action="knew">
+          <strong>Got it! +2 XP</strong><span>Mark as mastered</span>
+        </button>
+      </div>
     </div>`;
 }
 
 function faceHtml(side, place, hidden) {
   const content = side.lang === "mt" ? highlightMalteseChars(side.text) : esc(side.text);
+  const letter = String(side.text || "").trim().charAt(0).toUpperCase();
   const photo = side.image
     ? `<img class="card-photo" src="${esc(side.image)}" alt="" loading="lazy">`
     : "";
@@ -1666,17 +1716,18 @@ function faceHtml(side, place, hidden) {
     : "";
   return `
     <span class="face ${place}" ${hidden ? 'aria-hidden="true"' : ""}>
+      ${letter ? `<span class="card-watermark" aria-hidden="true">${esc(letter)}</span>` : ""}
       <span class="face-label">${esc(side.label)}</span>
       ${photo}
       <span class="word" lang="${side.lang}">${content}</span>
       ${phonetic}
-      <span class="face-foot">Turn</span>
+      <span class="face-foot">${esc(side.foot || "Turn")}</span>
     </span>`;
 }
 
 function letterSoundBarHtml(malteseText) {
   const letters = extractTrickyLetters(malteseText);
-  if (!letters.length) return "";
+  if (!letters.length) return `<div class="letter-sound-bar is-empty" aria-hidden="true"></div>`;
   const buttons = letters.map((letter) =>
     `<button type="button" class="letter-pill" data-action="letter-info" data-letter="${esc(letter)}" aria-expanded="false">${esc(letter)}</button>`
   ).join("");
@@ -2044,23 +2095,53 @@ function referenceHtml() {
     <h1>${esc(topic.title)}</h1>
     <p class="lede">${esc(topic.lead || "")}</p>
     ${findField()}
-    <div data-ref-body>${referenceBody(topic)}</div>
+    <div data-ref-body data-topic="${esc(topic.id)}">${referenceBody(topic)}</div>
     <p class="find-empty" data-ref-empty hidden>Nothing on this page matches.</p>
     <p class="colophon">Lessons 1, 2, and 3 follow the class notes.</p>`, true);
 }
 
+const TOPIC_CAT = {
+  alphabet: "Script", vowels: "Script", consonants: "Script",
+  prepositions: "Grammar", particles: "Grammar",
+  days: "Essentials", months: "Essentials", numbers: "Essentials", conversation: "Essentials",
+  animals: "Vocabulary", food: "Vocabulary", health: "Vocabulary", colors: "Vocabulary", body: "Vocabulary", house: "Vocabulary",
+  places: "Malta", directions: "Malta", nationalities: "People", family: "People", professions: "People",
+};
+
+function topicItemCount(topic) {
+  if (topic.id === "family") return 19;
+  if (Array.isArray(topic.letters)) return topic.letters.length;
+  if (Array.isArray(topic.items)) return topic.items.length;
+  if (Array.isArray(topic.groups)) {
+    return topic.groups.reduce((sum, g) => sum + (g.items?.length || 0), 0);
+  }
+  return 0;
+}
+
 function topicCards() {
-  return (state.reference?.topics || []).map((topic) => `
-    <a class="ref-link" href="#/reference/${esc(topic.id)}">
-      <div class="ref-link-top">
-        ${topicIconHtml(topic.id, 19)}
+  return (state.reference?.topics || []).map((topic) => {
+    const [, tone] = TOPIC_META[topic.id] || ["bookOpen", "crimson"];
+    const letter = String(topic.title || "R").trim().charAt(0).toUpperCase();
+    const cat = TOPIC_CAT[topic.id] || "Reference";
+    const count = topicItemCount(topic);
+    return `
+      <a class="ref-link is-${tone}" href="#/reference/${esc(topic.id)}">
+        <span class="ref-glow" aria-hidden="true"></span>
+        <span class="ref-watermark" aria-hidden="true">${esc(letter)}</span>
+        <span class="ref-cat">${esc(cat)}</span>
         <span class="ref-link-title">${esc(topic.title)}</span>
-      </div>
-      <span class="meta">${esc(topic.blurb || "")}</span>
-    </a>`).join("");
+        <span class="meta">${esc(topic.blurb || "")}</span>
+        <span class="ref-card-foot">
+          <span class="ref-count-pill">${count} items</span>
+          <span class="ref-arrow" aria-hidden="true">${icon("arrowRight", 14)}</span>
+        </span>
+      </a>`;
+  }).join("");
 }
 
 function referenceBody(topic) {
+  if (topic.id === "family") return familyTreeHtml(topic);
+  if (topic.id === "colors") return colorsHtml(topic);
   if (topic.kind === "alphabet") return alphabetHtml(topic);
   if (topic.kind === "cards") return vowelHtml(topic);
   if (topic.kind === "groups") return groupsHtml(topic);
@@ -2071,6 +2152,120 @@ function referenceBody(topic) {
   if (topic.kind === "gallery") return galleryHtml(topic);
   if (topic.kind === "forms") return declensionHtml(topic);
   return "";
+}
+
+function familyTreeHtml() {
+  const node = (word, means, img, ex = "", highlight = false) => `
+    <article class="ftree-node${highlight ? " is-you" : ""}" data-find="${esc([word, means, ex].join(" "))}">
+      <img class="ftree-avatar" src="assets/ref/${esc(img)}.jpg?v=2" alt="${esc(means)}" loading="lazy">
+      <p class="ftree-word" lang="mt">${esc(word)}</p>
+      <p class="meta">${esc(means)}</p>
+      ${ex ? exampleLinesHtml(ex, "") : ""}
+    </article>`;
+
+  return `
+    <div class="ftree">
+      <p class="kicker ftree-gen-label">Generation 1 · Il-Bużnanniet (Great-Grandparents)</p>
+      <div class="ftree-row ftree-couple">
+        ${node("bużnannu", "great-grandfather", "fam-buznannu")}
+        <span class="ftree-link" aria-hidden="true"></span>
+        ${node("bużnanna", "great-grandmother", "fam-buznanna")}
+      </div>
+
+      <div class="ftree-stem" aria-hidden="true"></div>
+
+      <p class="kicker ftree-gen-label">Generation 2 · In-Nanniet (Grandparents)</p>
+      <div class="ftree-row ftree-couple">
+        ${node("nannu", "grandfather", "fam-nannu", "nannuwi — my grandfather")}
+        <span class="ftree-link" aria-hidden="true"></span>
+        ${node("nanna", "grandmother", "fam-nanna", "nanniti — my grandmother")}
+      </div>
+
+      <div class="ftree-stem" aria-hidden="true"></div>
+
+      <p class="kicker ftree-gen-label">Generation 3 · Il-Ġenituri u z-Zijiet</p>
+      <div class="ftree-branches">
+        <div class="ftree-branch">
+          <p class="ftree-branch-title">Parents (Il-Ġenituri)</p>
+          <div class="ftree-row ftree-couple">
+            ${node("missier", "father", "fam-missier", "missieri — my father")}
+            <span class="ftree-link" aria-hidden="true"></span>
+            ${node("omm", "mother", "fam-omm", "ommi — my mother")}
+          </div>
+          <div class="ftree-stem" aria-hidden="true"></div>
+          <p class="ftree-branch-title">You, Spouse &amp; Siblings</p>
+          <div class="ftree-row">
+            ${node("jien", "me", "fam-jien", "il-familja tiegħi — my family", true)}
+            ${node("mara", "wife", "fam-mara", "marti — my wife")}
+            ${node("raġel", "husband", "fam-ragel", "żewġi — my husband")}
+            ${node("ħu", "brother", "fam-hu", "ħija — my brother")}
+            ${node("oħt", "sister", "fam-oht", "oħti — my sister")}
+          </div>
+          <div class="ftree-stem" aria-hidden="true"></div>
+          <p class="ftree-branch-title">Children &amp; Nieces/Nephews</p>
+          <div class="ftree-row">
+            ${node("iben", "son", "fam-iben", "ibni — my son")}
+            ${node("bint", "daughter", "fam-bint", "binti — my daughter")}
+            ${node("neputi", "nephew", "fam-neputi")}
+            ${node("neputija", "niece", "fam-neputija")}
+          </div>
+        </div>
+
+        <div class="ftree-branch">
+          <p class="ftree-branch-title">Uncle &amp; Aunt (Iz-Zijiet)</p>
+          <div class="ftree-row ftree-couple">
+            ${node("ziju", "uncle", "fam-ziju", "iz-ziju — the uncle")}
+            <span class="ftree-link" aria-hidden="true"></span>
+            ${node("zija", "aunt", "fam-zija", "iz-zija — the aunt")}
+          </div>
+          <div class="ftree-stem" aria-hidden="true"></div>
+          <p class="ftree-branch-title">Cousins (Il-Kuġini)</p>
+          <div class="ftree-row">
+            ${node("kuġin", "male cousin", "fam-kugin", "il-kuġin tiegħi — my cousin")}
+            ${node("kuġina", "female cousin", "fam-kugina", "il-kuġina tiegħi — my cousin")}
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function colorBrushSvg(hex) {
+  const fill = hex || "#cf142b";
+  return `<svg class="color-brush-svg" viewBox="0 0 96 96" aria-hidden="true">
+    <path d="M20 56c0-17 14-30 31-30 16 0 28 11 28 24 0 8-6 14-14 14h-6c-4 0-7 3-7 7 0 4-3 7-7 7-14 0-25-9-25-22z" fill="#fef3c7" stroke="#1e293b" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="34" cy="46" r="5" fill="${esc(fill)}" stroke="#1e293b" stroke-width="1.8"/>
+    <circle cx="48" cy="38" r="5" fill="${esc(fill)}" stroke="#1e293b" stroke-width="1.8" opacity="0.82"/>
+    <circle cx="62" cy="44" r="5" fill="${esc(fill)}" stroke="#1e293b" stroke-width="1.8" opacity="0.64"/>
+    <circle cx="38" cy="61" r="4.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+    <path d="M56 58 79 23c1.5-2 4.5-1 4.5 1.5L65 63z" fill="#b45309" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M52 63c3-6 8-7 13-3-1 6-6 10-13 10 1-3 0-5 0-7z" fill="${esc(fill)}" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+function colorsHtml(topic) {
+  const [l1, l2, l3] = topic.cols || ["Masculine", "Feminine", "Plural"];
+  const cards = (topic.items || []).map((item) => {
+    const rawHex = item.hex || "#cf142b";
+    const isLight = rawHex.toLowerCase() === "#ffffff" || rawHex.toLowerCase() === "#facc15";
+    const blobHex = rawHex.toLowerCase() === "#ffffff" ? "#cbd5e1" : rawHex;
+    const accentText = isLight ? "#374151" : rawHex;
+    return `
+      <article class="color-card"${refAttr(item.id)} data-find="${esc(findBits(item))}" style="--c-blob:${esc(blobHex)};--c-ink:${esc(accentText)};">
+        <div class="color-blob" aria-hidden="true"></div>
+        <div class="color-art">${colorBrushSvg(rawHex)}</div>
+        <h2 class="color-card-title">${esc(item.title)}</h2>
+        <dl class="color-forms">
+          <div class="animal-row"><dt>${esc(l1)}</dt><dd lang="mt">${esc(item.c1)}</dd></div>
+          <div class="animal-row"><dt>${esc(l2)}</dt><dd lang="mt">${esc(item.c2)}</dd></div>
+          <div class="animal-row"><dt>${esc(l3)}</dt><dd lang="mt">${esc(item.c3)}</dd></div>
+        </dl>
+        <div class="color-pill-foot">
+          <span class="color-pill-label" lang="mt">${esc(item.c1)}</span>
+          <span class="color-pill-dot" style="background:${esc(blobHex)}" aria-hidden="true"></span>
+        </div>
+      </article>`;
+  }).join("");
+  return `<div class="animal-grid">${cards}</div>`;
 }
 
 function declensionHtml(topic) {
@@ -2268,6 +2463,23 @@ function vowelHtml(topic) {
     </article>`).join("")}</div>`;
 }
 
+function exampleLinesHtml(example, gloss) {
+  if (!example && !gloss) return "";
+  let mt = example || "";
+  let en = gloss || "";
+  if (mt.includes(" — ") && !en) {
+    const parts = mt.split(" — ");
+    mt = parts[0].trim();
+    en = parts.slice(1).join(" — ").trim();
+  }
+  if (!en) return `<p class="letter-ex" lang="mt">${esc(mt)}</p>`;
+  return `
+    <div class="ex-block">
+      ${mt ? `<span class="ex-line ex-mt" lang="mt"><span class="ex-tag">MT</span>${esc(mt)}</span>` : ""}
+      <span class="ex-line ex-en" lang="en"><span class="ex-tag is-en">EN</span>${esc(en)}</span>
+    </div>`;
+}
+
 function groupsHtml(topic) {
   const groups = (topic.groups || []).map((group) => `
     <section class="ref-group" data-ref-group>
@@ -2281,9 +2493,7 @@ function groupsHtml(topic) {
             ${item.image ? `<img class="letter-img" src="${esc(item.image)}" alt="${esc(item.means || head)}" loading="lazy">` : ""}
             <p class="letter-form" lang="mt">${esc(head)}</p>
             ${sub ? `<p class="letter-sound">${esc(sub)}</p>` : ""}
-            ${item.example
-              ? `<p class="letter-ex" lang="mt">${esc(item.example)} <span>${esc(item.gloss || "")}</span></p>`
-              : (item.gloss ? `<p class="letter-ex"><span>${esc(item.gloss)}</span></p>` : "")}
+            ${exampleLinesHtml(item.example, item.gloss)}
           </article>`;
         }).join("")}
       </div>
@@ -2427,6 +2637,7 @@ function flipCard() {
   const faces = flip.querySelectorAll(".face");
   setFaceHidden(faces[0], state.flipped);
   setFaceHidden(faces[1], !state.flipped);
+  document.querySelector(".card-dock")?.classList.toggle("is-revealed", state.flipped);
 }
 
 function setFaceHidden(face, hidden) {
@@ -2562,14 +2773,26 @@ function nextItem() {
 }
 
 function rateCard(learning) {
+  if (state.cardAnimating) return;
   const card = state.deck[state.cardIndex];
   if (!card) return;
-  setWeak(state.lesson.lesson_id, card.maltese, learning);
-  awardXp(2);
-  state.cardIndex += 1;
-  state.flipped = false;
-  if (state.cardIndex >= state.deck.length) markCardsReviewed(state.lesson.lesson_id);
-  render({ focus: "#card-status" });
+  state.cardAnimating = true;
+  const deckEl = document.querySelector(".card-deck-stack");
+  if (deckEl) deckEl.classList.add(learning ? "is-sending-left" : "is-sending-back");
+
+  window.setTimeout(() => {
+    setWeak(state.lesson.lesson_id, card.maltese, learning);
+    if (learning) state.deckLearning = (state.deckLearning || 0) + 1;
+    else state.deckKnown = (state.deckKnown || 0) + 1;
+    awardXp(2);
+    state.cardIndex += 1;
+    state.flipped = false;
+    state.cardAnimating = false;
+    state.cardDealing = true;
+    if (state.cardIndex >= state.deck.length) markCardsReviewed(state.lesson.lesson_id);
+    render({ focus: "#card-status" });
+    state.cardDealing = false;
+  }, 210);
 }
 
 function cleanName(value) {
@@ -3027,19 +3250,32 @@ async function createRecord(form, source) {
 
 function consentFields(error) {
   return `
-    <p>If you want a record under your name, we store your first name, last name, email, and lesson scores. We use them only to keep track of your scores and to draw your progress. We do not use them for marketing, and we do not pass them on.</p>
-    <p>You can delete the record later. Deleting copies it to the archive and removes it from the active list. Nothing is stored unless you tick the notice and choose save.</p>
-    <label class="field-label" for="first-name">First name</label>
-    <input id="first-name" name="first_name" class="answer-input" maxlength="80" autocomplete="given-name" required>
-    <label class="field-label" for="last-name">Last name</label>
-    <input id="last-name" name="last_name" class="answer-input" maxlength="80" autocomplete="family-name" required>
-    <label class="field-label" for="record-email">Email</label>
-    <input id="record-email" name="email" class="answer-input" type="email" maxlength="120" autocomplete="email" required>
+    <div class="record-notice">
+      <span class="record-shield" aria-hidden="true">${icon("shield", 18)}</span>
+      <div>
+        <p>We store your name, email, and lesson scores <strong>only</strong> to track your progress and draw your chart — never for marketing or third parties.</p>
+        <p class="meta">You can delete your record anytime (it moves to the archive and leaves the active list). Nothing is saved unless you tick the box below.</p>
+      </div>
+    </div>
+    <div class="record-row-2">
+      <div class="record-field">
+        <label class="field-label" for="first-name">First name</label>
+        <input id="first-name" name="first_name" class="record-input" placeholder="e.g. Marija" maxlength="80" autocomplete="given-name" required>
+      </div>
+      <div class="record-field">
+        <label class="field-label" for="last-name">Last name</label>
+        <input id="last-name" name="last_name" class="record-input" placeholder="e.g. Borg" maxlength="80" autocomplete="family-name" required>
+      </div>
+    </div>
+    <div class="record-field">
+      <label class="field-label" for="record-email">Email</label>
+      <input id="record-email" name="email" class="record-input" type="email" placeholder="you@example.com" maxlength="120" autocomplete="email" required>
+    </div>
     <label class="consent">
       <input name="gdpr" type="checkbox" value="yes">
       <span>I agree. Keep my name, email, and scores only to track my progress.</span>
     </label>
-    <p class="form-note" id="record-status" tabindex="-1">${esc(error || "")}</p>`;
+    ${error ? `<p class="form-note" id="record-status" tabindex="-1">${esc(error)}</p>` : '<p class="form-note" id="record-status" tabindex="-1" hidden></p>'}`;
 }
 
 function recordPanel() {
@@ -3201,7 +3437,7 @@ async function boot() {
     const [indexResponse, configResponse, referenceResponse] = await Promise.all([
       fetch("data/index.json", { cache: "no-store" }),
       fetch("data/config.json"),
-      fetch("data/reference.json?v=26", { cache: "no-store" }),
+      fetch("data/reference.json?v=35", { cache: "no-store" }),
     ]);
     if (!indexResponse.ok) throw new Error("index");
     state.index = await indexResponse.json();
