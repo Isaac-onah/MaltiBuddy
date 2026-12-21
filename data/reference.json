@@ -2811,37 +2811,37 @@
             {
               "word": "knisja",
               "means": "church",
-              "image": "assets/ref/dir-church.svg"
+              "image": "assets/ref/dir-church.jpg"
             },
             {
               "word": "skola",
               "means": "school",
-              "image": "assets/ref/dir-school.svg"
+              "image": "assets/ref/dir-school.jpg"
             },
             {
               "word": "ħanut",
               "means": "shop",
-              "image": "assets/ref/dir-shop.svg"
+              "image": "assets/ref/dir-shop.jpg"
             },
             {
               "word": "pjazza",
               "means": "square / piazza",
-              "image": "assets/ref/dir-square.svg"
+              "image": "assets/ref/dir-square.jpg"
             },
             {
               "word": "baħar",
               "means": "sea",
-              "image": "assets/ref/dir-sea.svg"
+              "image": "assets/ref/dir-sea.jpg"
             },
             {
               "word": "isptar",
               "means": "hospital",
-              "image": "assets/ref/dir-hospital.svg"
+              "image": "assets/ref/dir-hospital.jpg"
             },
             {
               "word": "librerija",
               "means": "library",
-              "image": "assets/ref/dir-library.svg"
+              "image": "assets/ref/dir-library.jpg"
             }
           ]
         }
