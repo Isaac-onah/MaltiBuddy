@@ -2586,7 +2586,7 @@
           "c1": "għajn",
           "c2": "għajnejn",
           "c3": "għajnejn",
-          "image": "assets/ref/body-eye.svg"
+          "image": "assets/ref/body-eye.jpg"
         },
         {
           "id": "hand",
@@ -2594,7 +2594,7 @@
           "c1": "id",
           "c2": "idejn",
           "c3": "idejn",
-          "image": "assets/ref/body-hand.svg"
+          "image": "assets/ref/body-hand.jpg"
         },
         {
           "id": "ear",
@@ -2602,7 +2602,7 @@
           "c1": "widna",
           "c2": "widnejn",
           "c3": "widnejn",
-          "image": "assets/ref/body-ear.svg"
+          "image": "assets/ref/body-ear.jpg"
         },
         {
           "id": "foot",
@@ -2610,7 +2610,7 @@
           "c1": "sieq",
           "c2": "saqajn",
           "c3": "saqajn",
-          "image": "assets/ref/body-foot.svg"
+          "image": "assets/ref/body-foot.jpg"
         },
         {
           "id": "head",
@@ -2618,7 +2618,7 @@
           "c1": "ras",
           "c2": "—",
           "c3": "rjus",
-          "image": "assets/ref/body-head.svg"
+          "image": "assets/ref/body-head.jpg"
         },
         {
           "id": "face",
@@ -2626,7 +2626,7 @@
           "c1": "wiċċ",
           "c2": "—",
           "c3": "uċuħ",
-          "image": "assets/ref/body-face.svg"
+          "image": "assets/ref/body-face.jpg"
         },
         {
           "id": "back",
@@ -2634,7 +2634,7 @@
           "c1": "dahar",
           "c2": "—",
           "c3": "dħur",
-          "image": "assets/ref/body-back.svg"
+          "image": "assets/ref/body-back.jpg"
         },
         {
           "id": "mouth",
@@ -2642,7 +2642,7 @@
           "c1": "ħalq",
           "c2": "—",
           "c3": "ħluq",
-          "image": "assets/ref/body-mouth.svg"
+          "image": "assets/ref/body-mouth.jpg"
         },
         {
           "id": "nose",
@@ -2650,7 +2650,7 @@
           "c1": "imnieħer",
           "c2": "—",
           "c3": "mnieħer",
-          "image": "assets/ref/body-nose.svg"
+          "image": "assets/ref/body-nose.jpg"
         },
         {
           "id": "finger",
@@ -2658,7 +2658,7 @@
           "c1": "saba'",
           "c2": "—",
           "c3": "swaba'",
-          "image": "assets/ref/body-finger.svg"
+          "image": "assets/ref/body-finger.jpg"
         }
       ]
     },
@@ -2943,7 +2943,7 @@
           "c1": "tabib",
           "c2": "tabiba",
           "c3": "tobba",
-          "image": "assets/ref/prof-doctor.svg"
+          "image": "assets/ref/prof-doctor.jpg"
         },
         {
           "id": "teacher",
@@ -2951,7 +2951,7 @@
           "c1": "għalliem",
           "c2": "għalliema",
           "c3": "għalliema",
-          "image": "assets/ref/prof-teacher.svg"
+          "image": "assets/ref/prof-teacher.jpg"
         },
         {
           "id": "lawyer",
@@ -2959,7 +2959,7 @@
           "c1": "avukat",
           "c2": "avukata",
           "c3": "avukati",
-          "image": "assets/ref/prof-lawyer.svg"
+          "image": "assets/ref/prof-lawyer.jpg"
         },
         {
           "id": "nurse",
@@ -2967,7 +2967,7 @@
           "c1": "infermier",
           "c2": "infermiera",
           "c3": "infermiera",
-          "image": "assets/ref/prof-nurse.svg"
+          "image": "assets/ref/prof-nurse.jpg"
         },
         {
           "id": "driver",
@@ -2975,7 +2975,7 @@
           "c1": "xufier",
           "c2": "xufiera",
           "c3": "xufiera",
-          "image": "assets/ref/prof-driver.svg"
+          "image": "assets/ref/prof-driver.jpg"
         },
         {
           "id": "sailor",
@@ -2983,7 +2983,7 @@
           "c1": "baħħar",
           "c2": "baħħara",
           "c3": "baħħara",
-          "image": "assets/mascots/ganni.jpg"
+          "image": "assets/ref/prof-sailor.jpg"
         },
         {
           "id": "farmer",
@@ -2991,7 +2991,7 @@
           "c1": "bidwi",
           "c2": "bidwija",
           "c3": "bdiewa",
-          "image": "assets/ref/prof-farmer.svg"
+          "image": "assets/ref/prof-farmer.jpg"
         },
         {
           "id": "librarian",
@@ -2999,7 +2999,7 @@
           "c1": "librar",
           "c2": "librara",
           "c3": "librara",
-          "image": "assets/ref/prof-librarian.svg"
+          "image": "assets/ref/prof-librarian.jpg"
         },
         {
           "id": "police",
@@ -3007,7 +3007,7 @@
           "c1": "pulizija",
           "c2": "pulizija",
           "c3": "pulizija",
-          "image": "assets/ref/prof-police.svg"
+          "image": "assets/ref/prof-police.jpg"
         }
       ]
     }

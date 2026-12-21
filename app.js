@@ -3154,7 +3154,7 @@ async function boot() {
     const [indexResponse, configResponse, referenceResponse] = await Promise.all([
       fetch("data/index.json", { cache: "no-store" }),
       fetch("data/config.json"),
-      fetch("data/reference.json?v=19", { cache: "no-store" }),
+      fetch("data/reference.json?v=22", { cache: "no-store" }),
     ]);
     if (!indexResponse.ok) throw new Error("index");
     state.index = await indexResponse.json();
