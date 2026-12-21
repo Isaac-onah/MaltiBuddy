@@ -2675,27 +2675,27 @@
             {
               "word": "kċina",
               "means": "kitchen (f.)",
-              "image": "assets/ref/house-kitchen.svg"
+              "image": "assets/ref/house-kitchen.webp"
             },
             {
               "word": "kamra tas-sodda",
               "means": "bedroom (f.)",
-              "image": "assets/ref/house-bedroom.svg"
+              "image": "assets/ref/house-bedroom.webp"
             },
             {
               "word": "kamra tal-banju",
               "means": "bathroom (f.)",
-              "image": "assets/ref/house-bathroom.svg"
+              "image": "assets/ref/house-bathroom.webp"
             },
             {
               "word": "salott",
               "means": "living room (m.)",
-              "image": "assets/ref/house-living.svg"
+              "image": "assets/ref/house-living.webp"
             },
             {
               "word": "ġnien",
               "means": "garden (m.)",
-              "image": "assets/ref/house-garden.svg"
+              "image": "assets/ref/house-garden.webp"
             }
           ]
         },
@@ -2705,32 +2705,32 @@
             {
               "word": "mejda",
               "means": "table (f.) · pl. imwejjed",
-              "image": "assets/ref/house-table.svg"
+              "image": "assets/ref/house-table.webp"
             },
             {
               "word": "siġġu",
               "means": "chair (m.) · pl. siġġijiet",
-              "image": "assets/ref/house-chair.svg"
+              "image": "assets/ref/house-chair.webp"
             },
             {
               "word": "sodda",
               "means": "bed (f.) · pl. sodod",
-              "image": "assets/ref/house-bed.svg"
+              "image": "assets/ref/house-bed-crop.jpg"
             },
             {
               "word": "bieb",
               "means": "door (m.) · pl. bibien",
-              "image": "assets/ref/house-door.svg"
+              "image": "assets/ref/house-door-crop.jpg"
             },
             {
               "word": "tieqa",
               "means": "window (f.) · pl. twieqi",
-              "image": "assets/ref/house-window.svg"
+              "image": "assets/ref/house-window.webp"
             },
             {
               "word": "ktieb",
               "means": "book (m.) · pl. kotba",
-              "image": "assets/ref/house-book.svg"
+              "image": "assets/ref/house-book.jpg"
             }
           ]
         },
@@ -2741,25 +2741,25 @@
               "word": "fuq",
               "means": "on / above",
               "example": "fuq il-mejda — on the table",
-              "image": "assets/ref/house-on.svg"
+              "image": "assets/ref/house-on.jpg"
             },
             {
               "word": "taħt",
               "means": "under",
               "example": "taħt is-siġġu — under the chair",
-              "image": "assets/ref/house-under.svg"
+              "image": "assets/ref/house-under.jpg"
             },
             {
               "word": "ġo",
               "means": "inside",
               "example": "ġol-kaxxa — inside the box",
-              "image": "assets/ref/house-in.svg"
+              "image": "assets/ref/house-in.jpg"
             },
             {
               "word": "ħdejn",
               "means": "next to / near",
               "example": "ħdejn il-bieb — next to the door",
-              "image": "assets/ref/house-next.svg"
+              "image": "assets/ref/house-next-crop.jpg"
             }
           ]
         }
@@ -2779,29 +2779,29 @@
               "word": "xellug",
               "means": "left",
               "example": "dur fuq ix-xellug — turn left",
-              "image": "assets/ref/dir-left.svg"
+              "image": "assets/ref/dir-left.jpg"
             },
             {
               "word": "lemin",
               "means": "right",
               "example": "dur fuq il-lemin — turn right",
-              "image": "assets/ref/dir-right.svg"
+              "image": "assets/ref/dir-right.jpg"
             },
             {
               "word": "dritt",
               "means": "straight ahead",
               "example": "ibqa' sejjer dritt — keep going straight",
-              "image": "assets/ref/dir-straight.svg"
+              "image": "assets/ref/dir-straight.jpg"
             },
             {
               "word": "quddiem",
               "means": "in front of",
-              "image": "assets/ref/dir-front.svg"
+              "image": "assets/ref/dir-front.jpg"
             },
             {
               "word": "wara",
               "means": "behind",
-              "image": "assets/ref/dir-behind.svg"
+              "image": "assets/ref/dir-behind.jpg"
             }
           ]
         },
