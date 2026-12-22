@@ -712,6 +712,7 @@ const ICONS = {
   lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
   arrowRight: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+  arrowUp: '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',
   chevronRight: '<path d="m9 6 6 6-6 6"/>',
   x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',
@@ -807,10 +808,18 @@ function dashLeftNavHtml(activeView) {
     `<a href="${href}"${activeView === view ? ' aria-current="page"' : ""}>${icon(ico, 17)}<span>${label}</span></a>`;
   return `
     <aside class="dash-nav" aria-label="Main navigation">
-      <a class="dash-brand" href="#/">
-        <span class="dash-logo" aria-hidden="true">${icon("sailboat", 18)}</span>
-        <span class="dash-brand-name">Luzzu</span>
-      </a>
+      <div class="dash-brand-row">
+        <a class="dash-brand" href="#/">
+          <span class="dash-logo" aria-hidden="true">${icon("sailboat", 18)}</span>
+          <span class="dash-brand-name">Luzzu</span>
+        </a>
+        <div class="mobile-top-actions">
+          <a class="btn btn-primary dash-cta-mobile" href="${quickHref}">${icon("zap", 15)}<span>Practice</span></a>
+          <a class="mobile-profile-btn" href="#/settings"${activeView === "settings" ? ' aria-current="page"' : ""} aria-label="Profile and settings">
+            ${icon(currentEmblem(), 17)}
+          </a>
+        </div>
+      </div>
       <a class="btn btn-primary dash-cta" href="${quickHref}">${icon("zap", 16)}<span>Quick practice</span></a>
       <p class="nav-label">Menu</p>
       <nav class="dash-menu">
@@ -818,6 +827,7 @@ function dashLeftNavHtml(activeView) {
         ${item(quickHref, "lesson", "book", "Lessons")}
         ${item("#/reference", "reference", "bookOpen", "Reference")}
         ${item("#/progress", "progress", "chart", "Progress")}
+        <a class="mobile-only-nav" href="#/settings"${activeView === "settings" ? ' aria-current="page"' : ""}>${icon("user", 17)}<span>Profile</span></a>
       </nav>
       <div class="dash-nav-foot">
         <a class="nav-profile" href="#/settings"${activeView === "settings" ? ' aria-current="page"' : ""}>
@@ -1029,7 +1039,10 @@ function shell(main) {
       ${dashLeftNavHtml(view)}
       <main class="dash-main">${main}</main>
       ${dashRightSidebarHtml()}
-    </div>`;
+    </div>
+    <button type="button" id="scroll-top-btn" class="scroll-top-btn" data-action="scroll-top" aria-label="Scroll to top" hidden>
+      ${icon("arrowUp", 18)}
+    </button>`;
 }
 
 function navHtml() {
@@ -1691,7 +1704,7 @@ function cardsBlock() {
     <div class="card-dock dock${state.flipped ? " is-revealed" : ""}">
       <div class="card-step-1">
         <button type="button" class="btn btn-primary card-reveal-btn" data-action="flip">
-          ${icon("rotate", 16)}<span>Reveal Answer</span><kbd class="kbd-hint">Space</kbd>
+          ${icon("rotate", 16)}<span>Reveal Answer</span>
         </button>
       </div>
       <div class="card-step-2 pair">
@@ -2109,7 +2122,7 @@ const TOPIC_CAT = {
 };
 
 function topicItemCount(topic) {
-  if (topic.id === "family") return 19;
+  if (topic.id === "family") return 23;
   if (Array.isArray(topic.letters)) return topic.letters.length;
   if (Array.isArray(topic.items)) return topic.items.length;
   if (Array.isArray(topic.groups)) {
@@ -2155,77 +2168,278 @@ function referenceBody(topic) {
 }
 
 function familyTreeHtml() {
-  const node = (word, means, img, ex = "", highlight = false) => `
-    <article class="ftree-node${highlight ? " is-you" : ""}" data-find="${esc([word, means, ex].join(" "))}">
-      <img class="ftree-avatar" src="assets/ref/${esc(img)}.jpg?v=2" alt="${esc(means)}" loading="lazy">
-      <p class="ftree-word" lang="mt">${esc(word)}</p>
-      <p class="meta">${esc(means)}</p>
-      ${ex ? exampleLinesHtml(ex, "") : ""}
-    </article>`;
+  const W = 900;
+  const H = 1044;
+
+  // Exact card definitions matching the 5-Generation Kinship & Lineage Diagram
+  const cards = [
+    // Generation 1 — Great-Grandparents (y=24, h=130)
+    { gen: 1, x: 326, y: 24, w: 104, h: 130, word: "Bużnannu", means: "Great-Grandfather", img: "fam-buznannu", poss: "" },
+    { gen: 1, x: 470, y: 24, w: 104, h: 130, word: "Bużnanna", means: "Great-Grandmother", img: "fam-buznanna", poss: "" },
+
+    // Generation 2 — Grandparents & In-Laws (y=230, h=130)
+    { gen: 2, x: 328, y: 230, w: 100, h: 130, word: "Nannu", means: "Grandfather", img: "fam-nannu", poss: "nannuwi — my grandfather" },
+    { gen: 2, x: 466, y: 230, w: 100, h: 130, word: "Nanna", means: "Grandmother", img: "fam-nanna", poss: "nanniti — my grandmother" },
+    { gen: 2, x: 626, y: 230, w: 100, h: 130, word: "Kunjat", means: "Father-in-Law", img: "fam-kunjat", poss: "" },
+    { gen: 2, x: 764, y: 230, w: 100, h: 130, word: "Kunjata", means: "Mother-in-Law", img: "fam-kunjata", poss: "" },
+
+    // Generation 3 — Parents, Uncles & Aunts (y=436, h=130)
+    { gen: 3, x: 166, y: 436, w: 92, h: 130, word: "Missier", means: "Father", img: "fam-missier", poss: "missieri — my father" },
+    { gen: 3, x: 288, y: 436, w: 92, h: 130, word: "Omm", means: "Mother", img: "fam-omm", poss: "ommi — my mother" },
+    { gen: 3, x: 414, y: 436, w: 92, h: 130, word: "Kunjata", means: "Sister-in-Law", img: "fam-sil", poss: "" },
+    { gen: 3, x: 536, y: 436, w: 92, h: 130, word: "Ziju", means: "Uncle", img: "fam-ziju", poss: "iz-ziju — the uncle" },
+    { gen: 3, x: 662, y: 436, w: 92, h: 130, word: "Zija", means: "Aunt", img: "fam-zija", poss: "iz-zija — the aunt" },
+    { gen: 3, x: 784, y: 436, w: 92, h: 130, word: "Kunjat", means: "Brother-in-Law", img: "fam-bil", poss: "" },
+
+    // Generation 4 — Me, Siblings, Spouse & Cousins (y=644, h=130)
+    { gen: 4, x: 30, y: 644, w: 96, h: 130, word: "Jien", means: "Me", img: "fam-jien", poss: "il-familja tiegħi — my family", you: true },
+    { gen: 4, x: 146, y: 644, w: 96, h: 130, word: "Ħu", means: "Brother", img: "fam-hu", poss: "ħija — my brother" },
+    { gen: 4, x: 262, y: 644, w: 96, h: 130, word: "Oħt", means: "Sister", img: "fam-oht", poss: "oħti — my sister" },
+    { gen: 4, x: 378, y: 644, w: 96, h: 130, word: "Raġel", means: "Husband", img: "fam-ragel", poss: "żewġi — my husband" },
+    { gen: 4, x: 506, y: 644, w: 96, h: 130, word: "Mara", means: "Wife", img: "fam-mara", poss: "marti — my wife" },
+    { gen: 4, x: 656, y: 644, w: 96, h: 130, word: "Kuġina", means: "Cousin (F)", img: "fam-kugina", poss: "il-kuġina tiegħi" },
+    { gen: 4, x: 776, y: 644, w: 96, h: 130, word: "Kuġin", means: "Cousin (M)", img: "fam-kugin", poss: "il-kuġin tiegħi" },
+
+    // Generation 5 — Children, Niece & Nephew (y=854, h=130)
+    { gen: 5, x: 276, y: 854, w: 96, h: 130, word: "Iben", means: "Son", img: "fam-iben", poss: "ibni — my son" },
+    { gen: 5, x: 388, y: 854, w: 96, h: 130, word: "Bint", means: "Daughter", img: "fam-bint", poss: "binti — my daughter" },
+    { gen: 5, x: 524, y: 854, w: 96, h: 130, word: "Neputija", means: "Niece", img: "fam-neputija", poss: "" },
+    { gen: 5, x: 636, y: 854, w: 96, h: 130, word: "Neputi", means: "Nephew", img: "fam-neputi", poss: "" },
+  ];
+
+  const unionSvg = (x1, x2, y, color) => {
+    const mx = (x1 + x2) / 2;
+    return `
+      <g stroke="${color}" stroke-width="2" fill="none" stroke-linecap="round">
+        <line x1="${x1}" y1="${y}" x2="${mx - 8.5}" y2="${y}"/>
+        <circle cx="${mx - 4}" cy="${y}" r="4.6"/>
+        <circle cx="${mx + 4}" cy="${y}" r="4.6"/>
+        <line x1="${mx + 8.5}" y1="${y}" x2="${x2}" y2="${y}"/>
+      </g>`;
+  };
+
+  const chartSvg = `
+    <svg class="ftree-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <!-- 5 Horizontal Pastel Generation Bands -->
+      <rect x="10" y="8" width="880" height="162" rx="16" fill="#bdd8ec"/>
+      <rect x="10" y="214" width="880" height="162" rx="16" fill="#b7ddd7"/>
+      <rect x="10" y="420" width="880" height="162" rx="16" fill="#bedbb9"/>
+      <rect x="10" y="626" width="880" height="166" rx="16" fill="#ebd399"/>
+      <rect x="10" y="836" width="880" height="196" rx="16" fill="#f0c4b1"/>
+
+      <!-- Left-Aligned Generation Labels -->
+      <g class="ftree-svg-label" fill="#111827">
+        <text x="30" y="76" font-weight="800" font-size="14.5">GENERATION 1:</text>
+        <text x="30" y="96" font-weight="800" font-size="14.5">GREAT-GRANDPARENTS</text>
+        <text x="30" y="116" font-weight="600" font-size="12" fill="#334155">Il-Bużnanniet</text>
+
+        <text x="30" y="282" font-weight="800" font-size="14.5">GENERATION 2:</text>
+        <text x="30" y="302" font-weight="800" font-size="14.5">GRANDPARENTS &amp; IN-LAWS</text>
+        <text x="30" y="322" font-weight="600" font-size="12" fill="#334155">In-Nanniet u l-Kunjati</text>
+
+        <text x="26" y="468" font-weight="800" font-size="13.5">GENERATION 3:</text>
+        <text x="26" y="487" font-weight="800" font-size="13.5">PARENTS,</text>
+        <text x="26" y="506" font-weight="800" font-size="13.5">UNCLES</text>
+        <text x="26" y="525" font-weight="800" font-size="13.5">&amp; AUNTS</text>
+        <text x="26" y="544" font-weight="600" font-size="11.5" fill="#334155">Il-Ġenituri</text>
+
+        <text x="30" y="900" font-weight="800" font-size="14">GENERATION 5:</text>
+        <text x="30" y="920" font-weight="800" font-size="14">CHILDREN,</text>
+        <text x="30" y="940" font-weight="800" font-size="14">NIECE &amp; NEPHEW</text>
+        <text x="30" y="960" font-weight="600" font-size="12" fill="#334155">It-Tfal u n-Neputijiet</text>
+      </g>
+
+      <!-- Marital Union Rings -->
+      ${unionSvg(430, 470, 86, "#4d6b80")}
+      ${unionSvg(428, 466, 292, "#466e6a")}
+      ${unionSvg(726, 764, 292, "#466e6a")}
+      ${unionSvg(258, 288, 498, "#4c6e49")}
+      ${unionSvg(506, 536, 498, "#4c6e49")}
+      ${unionSvg(754, 784, 498, "#4c6e49")}
+      ${unionSvg(474, 506, 706, "#856a3b")}
+
+      <!-- Lines of Descent & Sibling Brackets -->
+      <!-- Gen 1 (450,91) -> Gen 2 Nannu (378,230) -->
+      <path d="M 450 91 L 450 180 Q 450 190 440 190 L 388 190 Q 378 190 378 200 L 378 230"
+            fill="none" stroke="#4d6b80" stroke-width="2.2" stroke-linecap="round"/>
+
+      <!-- Gen 2 Nannu=Nanna (447,297) -> Gen 3 Omm (334), Ziju (582), Zija (708) -->
+      <g fill="none" stroke="#466e6a" stroke-width="2.2" stroke-linecap="round">
+        <path d="M 447 297 L 447 398"/>
+        <path d="M 334 436 L 334 406 Q 334 398 342 398 L 700 398 Q 708 398 708 406 L 708 436"/>
+        <path d="M 582 398 L 582 436"/>
+      </g>
+
+      <!-- Gen 2 Kunjat=Kunjata (745,297) -> Gen 3 Kunjat / Brother-in-Law (830,436) -->
+      <path d="M 745 297 L 745 390 Q 745 398 753 398 L 822 398 Q 830 398 830 406 L 830 436"
+            fill="none" stroke="#466e6a" stroke-width="2.2" stroke-linecap="round"/>
+
+      <!-- Gen 3 Missier=Omm (273,503) -> Gen 4 Jien (78), Hu (194), Oht (310), Ragel (426) -->
+      <g fill="none" stroke="#7d673c" stroke-width="2.2" stroke-linecap="round">
+        <path d="M 273 503 L 273 604"/>
+        <path d="M 78 644 L 78 612 Q 78 604 86 604 L 418 604 Q 426 604 426 612 L 426 644"/>
+        <path d="M 194 604 L 194 644"/>
+        <path d="M 310 604 L 310 644"/>
+      </g>
+
+      <!-- Gen 3 Zija=Kunjat (769,503) -> Gen 4 Kugina (704), Kugin (824) -->
+      <g fill="none" stroke="#7d673c" stroke-width="2.2" stroke-linecap="round">
+        <path d="M 769 503 L 769 604"/>
+        <path d="M 704 644 L 704 612 Q 704 604 712 604 L 816 604 Q 824 604 824 612 L 824 644"/>
+      </g>
+
+      <!-- Gen 4 Ragel=Mara (490,711) -> Gen 5 Iben (324), Bint (436), Neputija (572), Neputi (684) -->
+      <g fill="none" stroke="#965d48" stroke-width="2.2" stroke-linecap="round">
+        <path d="M 490 711 L 490 814"/>
+        <path d="M 324 854 L 324 822 Q 324 814 332 814 L 676 814 Q 684 814 684 822 L 684 854"/>
+        <path d="M 436 814 L 436 854"/>
+        <path d="M 572 814 L 572 854"/>
+      </g>
+
+      <!-- Gen 5 Bottom Group Brackets & Captions -->
+      <g fill="none" stroke="#965d48" stroke-width="1.8" stroke-linecap="round">
+        <path d="M 276 992 Q 276 1000 284 1000 L 476 1000 Q 484 1000 484 992"/>
+        <path d="M 524 992 Q 524 1000 532 1000 L 724 1000 Q 732 1000 732 992"/>
+      </g>
+      <g class="ftree-svg-label" fill="#3b261e" text-anchor="middle" font-weight="700" font-size="12.5">
+        <text x="380" y="1018">Children · It-Tfal</text>
+        <text x="628" y="1018">Niece &amp; Nephew · In-Neputijiet</text>
+      </g>
+    </svg>`;
+
+  const desktopCards = cards.map((c) => {
+    const style = `left:${(c.x / W * 100).toFixed(3)}%;top:${(c.y / H * 100).toFixed(3)}%;width:${(c.w / W * 100).toFixed(3)}%;height:${(c.h / H * 100).toFixed(3)}%;`;
+    const find = esc([c.word, c.means, c.poss].filter(Boolean).join(" "));
+    const tip = c.poss ? ` title="${esc(c.poss)}"` : "";
+    return `
+      <article class="ftree-card is-gen-${c.gen}${c.you ? " is-you" : ""}" style="${style}" data-find="${find}"${tip}>
+        <img class="ftree-pic" src="assets/ref/${esc(c.img)}.jpg?v=4" alt="${esc(c.means)}" loading="lazy">
+        <p class="ftree-card-mt" lang="mt">${esc(c.word)}</p>
+        <p class="ftree-card-en">${esc(c.means)}</p>
+      </article>`;
+  }).join("");
+
+  // Mobile-optimized stacked kinship view using the exact same framed cards, rings & brackets
+  const mRings = `<span class="ftree-m-rings" aria-hidden="true">
+    <svg viewBox="0 0 30 16" width="26" height="14">
+      <line x1="0" y1="8" x2="7" y2="8" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="11.5" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="18.5" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <line x1="23" y1="8" x2="30" y2="8" stroke="currentColor" stroke-width="1.8"/>
+    </svg>
+  </span>`;
+
+  const mCard = (c) => {
+    const find = esc([c.word, c.means, c.poss].filter(Boolean).join(" "));
+    const tip = c.poss ? ` title="${esc(c.poss)}"` : "";
+    return `
+      <article class="ftree-m-card is-gen-${c.gen}${c.you ? " is-you" : ""}" data-find="${find}"${tip}>
+        <img class="ftree-m-pic" src="assets/ref/${esc(c.img)}.jpg?v=4" alt="${esc(c.means)}" loading="lazy">
+        <p class="ftree-m-mt" lang="mt">${esc(c.word)}</p>
+        <p class="ftree-m-en">${esc(c.means)}</p>
+      </article>`;
+  };
+
+  const mPair = (a, b) => `<div class="ftree-m-pair">${mCard(a)}${mRings}${mCard(b)}</div>`;
+  const mBracket = (label, list, bottomLabel = "") => `
+    <div class="ftree-m-group">
+      ${label ? `<span class="ftree-m-tag">${esc(label)}</span>` : ""}
+      <div class="ftree-m-bracket-row">${list.map(mCard).join("")}</div>
+      ${bottomLabel ? `<span class="ftree-m-bottom-brace">${esc(bottomLabel)}</span>` : ""}
+    </div>`;
+
+  const mDescent = (color) => `
+    <div class="ftree-m-descent" aria-hidden="true">
+      <svg viewBox="0 0 80 24" width="80" height="24">
+        <path d="M 40 0 L 40 12 M 16 24 L 16 16 Q 16 12 20 12 L 60 12 Q 64 12 64 16 L 64 24"
+              fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>`;
+
+  const mStem = (color) => `
+    <div class="ftree-m-descent" aria-hidden="true">
+      <svg viewBox="0 0 40 22" width="40" height="22">
+        <line x1="20" y1="0" x2="20" y2="22" stroke="${color}" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>`;
+
+  const mBand = (num, title, mt, cls, inner) => `
+    <section class="ftree-m-band ${cls}">
+      <div class="ftree-m-head">
+        <span class="ftree-m-num">Generation ${num}: ${esc(title)}</span>
+        <span class="ftree-m-sub" lang="mt">${esc(mt)}</span>
+      </div>
+      <div class="ftree-m-body">${inner}</div>
+    </section>`;
+
+  const mobileHtml = `
+    <div class="ftree-mobile-view">
+      ${mBand(1, "Great-Grandparents", "Il-Bużnanniet", "is-gen-1", mPair(cards[0], cards[1]))}
+      ${mStem("#4d6b80")}
+      ${mBand(2, "Grandparents & In-Laws", "In-Nanniet u l-Kunjati", "is-gen-2",
+        mPair(cards[2], cards[3]) + mPair(cards[4], cards[5])
+      )}
+      ${mDescent("#466e6a")}
+      ${mBand(3, "Parents, Uncles & Aunts", "Il-Ġenituri u z-Zijiet", "is-gen-3",
+        mPair(cards[6], cards[7]) + mPair(cards[8], cards[9]) + mPair(cards[10], cards[11])
+      )}
+      ${mDescent("#7d673c")}
+      ${mBand(4, "Me, Siblings, Spouse & Cousins", "Jien, Ħuti u l-Kuġini", "is-gen-4",
+        mBracket("Me & Siblings", [cards[12], cards[13], cards[14]]) +
+        mPair(cards[15], cards[16]) +
+        mBracket("Cousins", [cards[17], cards[18]])
+      )}
+      ${mDescent("#965d48")}
+      ${mBand(5, "Children, Niece & Nephew", "It-Tfal u n-Neputijiet", "is-gen-5",
+        mBracket("", [cards[19], cards[20]], "Children · It-Tfal") +
+        mBracket("", [cards[21], cards[22]], "Niece & Nephew · In-Neputijiet")
+      )}
+    </div>`;
 
   return `
-    <div class="ftree">
-      <p class="kicker ftree-gen-label">Generation 1 · Il-Bużnanniet (Great-Grandparents)</p>
-      <div class="ftree-row ftree-couple">
-        ${node("bużnannu", "great-grandfather", "fam-buznannu")}
-        <span class="ftree-link" aria-hidden="true"></span>
-        ${node("bużnanna", "great-grandmother", "fam-buznanna")}
-      </div>
-
-      <div class="ftree-stem" aria-hidden="true"></div>
-
-      <p class="kicker ftree-gen-label">Generation 2 · In-Nanniet (Grandparents)</p>
-      <div class="ftree-row ftree-couple">
-        ${node("nannu", "grandfather", "fam-nannu", "nannuwi — my grandfather")}
-        <span class="ftree-link" aria-hidden="true"></span>
-        ${node("nanna", "grandmother", "fam-nanna", "nanniti — my grandmother")}
-      </div>
-
-      <div class="ftree-stem" aria-hidden="true"></div>
-
-      <p class="kicker ftree-gen-label">Generation 3 · Il-Ġenituri u z-Zijiet</p>
-      <div class="ftree-branches">
-        <div class="ftree-branch">
-          <p class="ftree-branch-title">Parents (Il-Ġenituri)</p>
-          <div class="ftree-row ftree-couple">
-            ${node("missier", "father", "fam-missier", "missieri — my father")}
-            <span class="ftree-link" aria-hidden="true"></span>
-            ${node("omm", "mother", "fam-omm", "ommi — my mother")}
-          </div>
-          <div class="ftree-stem" aria-hidden="true"></div>
-          <p class="ftree-branch-title">You, Spouse &amp; Siblings</p>
-          <div class="ftree-row">
-            ${node("jien", "me", "fam-jien", "il-familja tiegħi — my family", true)}
-            ${node("mara", "wife", "fam-mara", "marti — my wife")}
-            ${node("raġel", "husband", "fam-ragel", "żewġi — my husband")}
-            ${node("ħu", "brother", "fam-hu", "ħija — my brother")}
-            ${node("oħt", "sister", "fam-oht", "oħti — my sister")}
-          </div>
-          <div class="ftree-stem" aria-hidden="true"></div>
-          <p class="ftree-branch-title">Children &amp; Nieces/Nephews</p>
-          <div class="ftree-row">
-            ${node("iben", "son", "fam-iben", "ibni — my son")}
-            ${node("bint", "daughter", "fam-bint", "binti — my daughter")}
-            ${node("neputi", "nephew", "fam-neputi")}
-            ${node("neputija", "niece", "fam-neputija")}
-          </div>
+    <div class="ftree-sheet" data-mobile-view="stacked">
+      <header class="ftree-header">
+        <h2 class="ftree-title">Family Relationships Diagram</h2>
+        <p class="ftree-subtitle"><span lang="mt">Siġra tal-Familja</span> · A Five-Generation Kinship &amp; Lineage Chart</p>
+        <div class="ftree-legend" aria-label="Diagram legend">
+          <span class="ftree-legend-item">
+            <svg viewBox="0 0 28 14" width="24" height="12" aria-hidden="true">
+              <line x1="0" y1="7" x2="6" y2="7" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="10.5" cy="7" r="3.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="17.5" cy="7" r="3.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <line x1="22" y1="7" x2="28" y2="7" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+            Marital Union (=)
+          </span>
+          <span class="ftree-legend-sep" aria-hidden="true"></span>
+          <span class="ftree-legend-item">
+            <svg viewBox="0 0 10 14" width="9" height="12" aria-hidden="true">
+              <line x1="5" y1="1" x2="5" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            Line of Descent
+          </span>
+          <span class="ftree-legend-sep" aria-hidden="true"></span>
+          <span class="ftree-legend-item">
+            <svg viewBox="0 0 22 12" width="19" height="11" aria-hidden="true">
+              <path d="M2 10V4h18v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Sibling Bracket
+          </span>
         </div>
+        <div class="ftree-mode-bar" role="group" aria-label="Mobile view layout">
+          <button type="button" class="ftree-mode-btn is-active" data-action="ftree-mode" data-mode="stacked" aria-pressed="true">Mobile Fit</button>
+          <button type="button" class="ftree-mode-btn" data-action="ftree-mode" data-mode="chart" aria-pressed="false">Full Chart</button>
+        </div>
+      </header>
 
-        <div class="ftree-branch">
-          <p class="ftree-branch-title">Uncle &amp; Aunt (Iz-Zijiet)</p>
-          <div class="ftree-row ftree-couple">
-            ${node("ziju", "uncle", "fam-ziju", "iz-ziju — the uncle")}
-            <span class="ftree-link" aria-hidden="true"></span>
-            ${node("zija", "aunt", "fam-zija", "iz-zija — the aunt")}
-          </div>
-          <div class="ftree-stem" aria-hidden="true"></div>
-          <p class="ftree-branch-title">Cousins (Il-Kuġini)</p>
-          <div class="ftree-row">
-            ${node("kuġin", "male cousin", "fam-kugin", "il-kuġin tiegħi — my cousin")}
-            ${node("kuġina", "female cousin", "fam-kugina", "il-kuġina tiegħi — my cousin")}
-          </div>
+      <div class="ftree-chart-scroll">
+        <div class="ftree-canvas" role="region" aria-label="Five-generation Maltese family relationships diagram">
+          ${chartSvg}
+          <div class="ftree-cards-layer">${desktopCards}</div>
         </div>
       </div>
+
+      ${mobileHtml}
     </div>`;
 }
 
@@ -2844,6 +3058,19 @@ function onClick(event) {
     flipCard();
     return;
   }
+  if (action === "ftree-mode") {
+    const mode = el.dataset.mode === "chart" ? "chart" : "stacked";
+    const sheet = el.closest(".ftree-sheet");
+    if (sheet) {
+      sheet.dataset.mobileView = mode;
+      sheet.querySelectorAll("[data-action='ftree-mode']").forEach((btn) => {
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+    return;
+  }
   if (action === "preview-flip") {
     state.preview.flipped = !state.preview.flipped;
     render({ focus: "[data-action='preview-flip']" });
@@ -2868,6 +3095,11 @@ function onClick(event) {
   if (action === "preview-reopen") {
     state.preview = { index: 0, flipped: false, completed: false, dismissed: false };
     render();
+    return;
+  }
+  if (action === "scroll-top") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    document.querySelector(".dash-main")?.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
   if (action === "letter-info") {
@@ -3337,8 +3569,7 @@ function recordStatusHtml() {
 }
 
 function progressRecordForm() {
-  const hasScores = Object.values(loadStore().lessons || {}).some((entry) => Object.keys(entry.sections || {}).length);
-  if (!cloudConfig() || state.account || state.deleteState === "done" || !hasScores) return "";
+  if (!cloudConfig() || state.account || state.deleteState === "done") return "";
   const error = typeof state.deleteState === "string" && !["idle", "saving"].includes(state.deleteState)
     ? state.deleteState
     : "";
@@ -3496,6 +3727,17 @@ window.addEventListener("hashchange", () => {
   closeLetterPopover();
   if (state.index) void syncRoute();
 });
+
+function syncScrollTopBtn() {
+  const btn = document.getElementById("scroll-top-btn");
+  if (!btn) return;
+  const mainEl = document.querySelector(".dash-main");
+  const y = Math.max(window.scrollY || 0, mainEl ? mainEl.scrollTop : 0);
+  btn.hidden = y < 240;
+}
+
+window.addEventListener("scroll", syncScrollTopBtn, { passive: true });
+document.addEventListener("scroll", syncScrollTopBtn, { passive: true, capture: true });
 
 let activeLetterTrigger = null;
 
