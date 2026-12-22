@@ -743,6 +743,7 @@ const ICONS = {
   compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/>',
   globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
   briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  flame: '<path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/>',
 };
 
 const TOPIC_META = {
@@ -804,17 +805,22 @@ function dashLeftNavHtml(activeView) {
   const displayName = account ? `${account.firstName || "Learner"} ${account.lastName || ""}`.trim() : "Guest learner";
   const subLine = account?.email || "Local profile";
   const quickHref = nextLessonHref();
-  const item = (href, view, ico, label) =>
-    `<a href="${href}"${activeView === view ? ' aria-current="page"' : ""}>${icon(ico, 17)}<span>${label}</span></a>`;
+  const g = loadGamify();
+  const item = (href, view, ico, label, shortLabel = "") =>
+    `<a href="${href}"${activeView === view ? ' aria-current="page"' : ""}>${icon(ico, 18)}${shortLabel ? `<span class="nav-lbl-full">${label}</span><span class="nav-lbl-short">${shortLabel}</span>` : `<span>${label}</span>`}</a>`;
   return `
     <aside class="dash-nav" aria-label="Main navigation">
       <div class="dash-brand-row">
         <a class="dash-brand" href="#/">
           <span class="dash-logo" aria-hidden="true">${icon("sailboat", 18)}</span>
           <span class="dash-brand-name">Luzzu</span>
+          <span class="mobile-brand-pill">MQF 1</span>
         </a>
         <div class="mobile-top-actions">
-          <a class="btn btn-primary dash-cta-mobile" href="${quickHref}">${icon("zap", 15)}<span>Practice</span></a>
+          <a class="mobile-streak-pill" href="#/progress" aria-label="${g.streak} day streak">
+            ${icon("flame", 14)}<span>${g.streak}</span>
+          </a>
+          <a class="btn btn-primary dash-cta-mobile" href="${quickHref}">${icon("zap", 14)}<span>Practice</span></a>
           <a class="mobile-profile-btn" href="#/settings"${activeView === "settings" ? ' aria-current="page"' : ""} aria-label="Profile and settings">
             ${icon(currentEmblem(), 17)}
           </a>
@@ -823,11 +829,11 @@ function dashLeftNavHtml(activeView) {
       <a class="btn btn-primary dash-cta" href="${quickHref}">${icon("zap", 16)}<span>Quick practice</span></a>
       <p class="nav-label">Menu</p>
       <nav class="dash-menu">
-        ${item("#/", "home", "home", "Dashboard")}
+        ${item("#/", "home", "home", "Dashboard", "Home")}
         ${item(quickHref, "lesson", "book", "Lessons")}
         ${item("#/reference", "reference", "bookOpen", "Reference")}
         ${item("#/progress", "progress", "chart", "Progress")}
-        <a class="mobile-only-nav" href="#/settings"${activeView === "settings" ? ' aria-current="page"' : ""}>${icon("user", 17)}<span>Profile</span></a>
+        <a class="mobile-only-nav" href="#/settings"${activeView === "settings" ? ' aria-current="page"' : ""}>${icon("user", 18)}<span>Profile</span></a>
       </nav>
       <div class="dash-nav-foot">
         <a class="nav-profile" href="#/settings"${activeView === "settings" ? ' aria-current="page"' : ""}>
