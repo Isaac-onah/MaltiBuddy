@@ -2509,6 +2509,7 @@ function declensionHtml(topic) {
           <div class="animal-row"><dt>${esc(l2)}</dt><dd lang="mt">${esc(item.c2)}</dd></div>
           <div class="animal-row"><dt>${esc(l3)}</dt><dd lang="mt">${esc(item.c3)}</dd></div>
         </dl>
+        ${item.note ? `<p class="form-note">${esc(item.note)}</p>` : ""}
       </article>`;
   }).join("");
   return `<div class="animal-grid">${cards}</div>`;
@@ -3674,7 +3675,7 @@ async function boot() {
     const [indexResponse, configResponse, referenceResponse] = await Promise.all([
       fetch("data/index.json", { cache: "no-store" }),
       fetch("data/config.json"),
-      fetch("data/reference.json?v=35", { cache: "no-store" }),
+      fetch("data/reference.json?v=36", { cache: "no-store" }),
     ]);
     if (!indexResponse.ok) throw new Error("index");
     state.index = await indexResponse.json();
