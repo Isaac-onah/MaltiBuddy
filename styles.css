@@ -5099,6 +5099,16 @@ input[type="search"]:focus,
   transform: translateY(-2px);
 }
 
+.form-note {
+  margin: 0.55rem 0 0;
+  padding: 0.35rem 0.55rem;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
 @media (max-width: 379px) {
   .mobile-brand-pill {
     display: none !important;

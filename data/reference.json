@@ -2571,13 +2571,13 @@
     {
       "id": "body",
       "title": "The Body",
-      "blurb": "Body parts and dual forms for pairs.",
+      "blurb": "Body parts, dual plurals, and possessives.",
       "kind": "forms",
-      "lead": "Parts of the body, highlighting the special dual form (-ejn / -ajn) used for pairs.",
+      "lead": "In Maltese, paired body parts (eyes, hands, ears, feet) use the dual ending (-ejn / -ajn) as their standard plural — even for 3 or more (e.g. erba' saqajn, four legs).",
       "cols": [
         "Singular",
-        "Dual (Pair)",
-        "Plural"
+        "Plural / Pair",
+        "My …"
       ],
       "items": [
         {
@@ -2585,7 +2585,8 @@
           "title": "Eye",
           "c1": "għajn",
           "c2": "għajnejn",
-          "c3": "għajnejn",
+          "c3": "għajni / għajnejja",
+          "note": "Dual (-ejn) acts as plural (e.g. tliet għajnejn)",
           "image": "assets/ref/body-eye.jpg"
         },
         {
@@ -2593,7 +2594,8 @@
           "title": "Hand / Arm",
           "c1": "id",
           "c2": "idejn",
-          "c3": "idejn",
+          "c3": "idi / idejja",
+          "note": "Dual (-ejn) acts as plural (arm: driegħ / dirgħajn)",
           "image": "assets/ref/body-hand.jpg"
         },
         {
@@ -2601,7 +2603,8 @@
           "title": "Ear",
           "c1": "widna",
           "c2": "widnejn",
-          "c3": "widnejn",
+          "c3": "widinti / widnejja",
+          "note": "Dual (-ejn) acts as plural",
           "image": "assets/ref/body-ear.jpg"
         },
         {
@@ -2609,39 +2612,44 @@
           "title": "Foot / Leg",
           "c1": "sieq",
           "c2": "saqajn",
-          "c3": "saqajn",
+          "c3": "sieqi / saqajja",
+          "note": "Dual (-ajn) acts as plural (e.g. erba' saqajn)",
           "image": "assets/ref/body-foot.jpg"
         },
         {
           "id": "head",
           "title": "Head",
           "c1": "ras",
-          "c2": "—",
-          "c3": "rjus",
+          "c2": "rjus",
+          "c3": "rasi",
+          "note": "Broken plural",
           "image": "assets/ref/body-head.jpg"
         },
         {
           "id": "face",
           "title": "Face",
           "c1": "wiċċ",
-          "c2": "—",
-          "c3": "uċuħ",
+          "c2": "uċuħ",
+          "c3": "wiċċi",
+          "note": "Broken plural",
           "image": "assets/ref/body-face.jpg"
         },
         {
           "id": "back",
           "title": "Back",
           "c1": "dahar",
-          "c2": "—",
-          "c3": "dħur",
+          "c2": "dhur",
+          "c3": "dahri",
+          "note": "Broken plural (plain h, not ħ)",
           "image": "assets/ref/body-back.jpg"
         },
         {
           "id": "mouth",
           "title": "Mouth",
           "c1": "ħalq",
-          "c2": "—",
-          "c3": "ħluq",
+          "c2": "ħluq",
+          "c3": "ħalqi",
+          "note": "Broken plural",
           "image": "assets/ref/body-mouth.jpg"
         },
         {
@@ -2649,15 +2657,17 @@
           "title": "Nose",
           "c1": "imnieħer",
           "c2": "—",
-          "c3": "mnieħer",
+          "c3": "imnieħri",
+          "note": "No standard plural used (nostrils: mnifsejn)",
           "image": "assets/ref/body-nose.jpg"
         },
         {
           "id": "finger",
           "title": "Finger",
           "c1": "saba'",
-          "c2": "—",
-          "c3": "swaba'",
+          "c2": "swaba'",
+          "c3": "subgħi",
+          "note": "Broken plural",
           "image": "assets/ref/body-finger.jpg"
         }
       ]
