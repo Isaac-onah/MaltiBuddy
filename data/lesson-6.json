@@ -370,5 +370,95 @@
       "hint": "that (feminine)",
       "answer": "Dik"
     }
-  ]
+  ],
+  "learn": {
+    "mascot": "klara",
+    "readTime": "4 min",
+    "welcome": "Meet Malta's National Poet, Dun Karm Psaila, and learn how Maltese town and village names work — especially the famous 'Ħal' prefix and how to say where you're from!",
+    "goals": [
+      "Ask and answer where someone is from (Inti mnejn int?)",
+      "Spell Maltese village names with Ħal, Ħaż-, Ħad-, and Ħal- correctly",
+      "Know key Maltese cultural facts and Dun Karm's life"
+    ],
+    "steps": [
+      {
+        "kicker": "Speaking · Origins",
+        "title": "Asking Where Someone Is From",
+        "body": "In everyday Maltese, 'minn fejn' often shortens into one natural word: mnejn! And 'minn + l-' becomes mill- before most towns (or mix-/mis-/mit- before sun letters).",
+        "phrases": [
+          {
+            "mt": "Inti mnejn int?",
+            "en": "Where are you from?",
+            "tip": "Casual, natural everyday form of 'Int minn fejn int?'"
+          },
+          {
+            "mt": "Jien mill-Mellieħa / mill-Belt",
+            "en": "I'm from Mellieħa / from Valletta",
+            "tip": "Valletta is lovingly called Il-Belt ('The City')."
+          },
+          {
+            "mt": "Jien mix-Xewkija",
+            "en": "I'm from Xewkija",
+            "tip": "minn + ix-Xewkija → mix-Xewkija (sun letter x!)."
+          },
+          {
+            "mt": "Prosit, kemm taf titkellem bil-Malti!",
+            "en": "Well done, you speak Maltese so well!",
+            "tip": "You will hear this a lot when locals hear you trying Maltese!"
+          }
+        ]
+      },
+      {
+        "kicker": "Grammar · Village Names",
+        "title": "The 'Ħal' Rule in Maltese Localities",
+        "body": "Many Maltese towns start with Ħal (from 'raħal' = village). Look closely at when it stays separate vs. joins with a hyphen:",
+        "patterns": [
+          {
+            "left": "Before sun letters (ċ, d, n, r, s, t, x, ż, z)",
+            "result": "Hyphen + assimilate!",
+            "note": "Ħaż-Żebbuġ, Ħad-Dingli, Ħas-Sajjied"
+          },
+          {
+            "left": "Before normal letters",
+            "result": "Keep Ħal separate (no dash)",
+            "note": "Ħal Qormi, Ħal Luqa, Ħal Tarxien, Ħal Balzan"
+          }
+        ],
+        "guideSectionIndices": [
+          1
+        ]
+      },
+      {
+        "kicker": "Culture · Malta & Dun Karm",
+        "title": "Dun Karm Psaila & The Maltese Islands",
+        "body": "Dun Karm Psaila (1871–1961) from Ħaż-Żebbuġ is Malta's National Poet and wrote L-Innu Malti (the National Anthem). Here are the cultural highlights tested in this lesson:",
+        "guideSectionIndices": [
+          0,
+          2
+        ]
+      }
+    ],
+    "warmup": [
+      {
+        "prompt": "Which village name is written correctly according to the Ħal rule?",
+        "options": [
+          "Ħal Żebbuġ",
+          "Ħaż-Żebbuġ",
+          "Ħal-Qormi"
+        ],
+        "answer": "Ħaż-Żebbuġ",
+        "explain": "Correct! 'Ż' is a sun consonant, so Ħal blends with a hyphen → Ħaż-Żebbuġ (while Ħal Qormi stays separate)."
+      },
+      {
+        "prompt": "What does 'Inti mnejn int?' mean?",
+        "options": [
+          "What is your name?",
+          "Where are you from?",
+          "How old are you?"
+        ],
+        "answer": "Where are you from?",
+        "explain": "Spot on! Mnejn is the natural contraction of minn fejn ('from where')."
+      }
+    ]
+  }
 }

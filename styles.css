@@ -5494,6 +5494,695 @@ input[type="search"]:focus,
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* === Interactive Learn Tab (Lessons 1-8) === */
+.tab.is-learn-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tab-done-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.learn-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.learn-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.learn-steps-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.learn-step-pill {
+  border: 0;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.learn-step-pill:hover {
+  background: #cbd5e1;
+  color: #0f172a;
+}
+
+.learn-step-pill.is-seen {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.learn-step-pill.is-active {
+  background: #0284c7;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+}
+
+.learn-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  gap: 2px;
+}
+
+.learn-mode-btn {
+  border: 0;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: transparent;
+  color: #475569;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.learn-mode-btn.is-active {
+  background: #ffffff;
+  color: #0369a1;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+}
+
+.learn-progress-bar {
+  height: 6px;
+}
+
+.learn-progress-bar span {
+  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+}
+
+.learn-stage,
+.learn-all-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.learn-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1.35rem 1.4rem;
+  box-shadow: 0 2px 14px rgba(17, 24, 39, 0.055);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.learn-hero-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%);
+}
+
+.learn-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.15rem;
+}
+
+.learn-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.learn-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.learn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.learn-pill.is-blue {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.learn-pill.is-green {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.learn-hero-title {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.65rem) !important;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  margin: 0.1rem 0 0 !important;
+}
+
+.learn-kicker {
+  margin: 0 !important;
+  color: #0369a1;
+}
+
+.learn-step-title {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.25rem !important;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #0f172a;
+  margin: -0.25rem 0 0 !important;
+}
+
+.learn-body {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #334155;
+  margin: 0;
+}
+
+.learn-goals-box {
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.04);
+}
+
+.learn-goals-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  margin: 0 0 0.55rem;
+}
+
+.learn-goals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.learn-goals li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  color: #1e293b;
+  line-height: 1.45;
+}
+
+.learn-goal-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Visual Pattern Formula Cards */
+.learn-patterns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.65rem;
+}
+
+.learn-pattern-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 14px;
+  background: #f8fafc;
+  border-left: 3px solid #0284c7;
+}
+
+.learn-pattern-left {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.learn-pattern-res {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.learn-pattern-note {
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.learn-ph {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #0369a1;
+}
+
+/* Real-Life Spoken Phrase Cards */
+.learn-phrases {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.learn-phrase-card {
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.learn-phrase-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.learn-phrase-mt {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.learn-phrase-en {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #0369a1;
+}
+
+.learn-phrase-tip {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin: 0.15rem 0 0;
+  line-height: 1.4;
+}
+
+/* Coach Tip Box */
+.learn-tip-box {
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  background: #fffbeb;
+  border-left: 3px solid #f59e0b;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.learn-tip-box strong {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #b45309;
+}
+
+.learn-tip-box p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #78350f;
+}
+
+.learn-table-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.2rem;
+}
+
+.learn-subhead {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.learn-places-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+/* Zero-Pressure Warm-Up Micro-Checks */
+.learn-warmup-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.learn-warmup-q {
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.learn-warmup-prompt {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.learn-warmup-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.learn-warmup-opt {
+  padding: 0.48rem 0.88rem;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.learn-warmup-opt:hover {
+  border-color: #0284c7;
+  color: #0369a1;
+  background: #f0f9ff;
+}
+
+.learn-warmup-opt.is-right {
+  border-color: #16a34a;
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.learn-warmup-opt.is-try {
+  border-color: #f59e0b;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.learn-warmup-opt.is-muted {
+  opacity: 0.52;
+}
+
+.learn-warmup-fb {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  padding: 0.5rem 0.72rem;
+  border-radius: 10px;
+}
+
+.learn-warmup-fb.is-right {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+.learn-warmup-fb.is-try {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+/* Ready-to-Practice Handoff Card */
+.learn-handoff {
+  background: linear-gradient(145deg, #ffffff 0%, #fef2f2 100%);
+}
+
+.learn-handoff-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.learn-xp-tag {
+  color: #15803d;
+}
+
+.learn-handoff-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.learn-quick-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.learn-jump-link {
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.07);
+  transition: color 0.14s ease, transform 0.14s ease;
+}
+
+.learn-jump-link:hover {
+  color: #0369a1;
+  transform: translateY(-1px);
+}
+
+.learn-dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .learn-card {
+    padding: 1.1rem 1rem;
+    border-radius: 18px;
+  }
+  .learn-hero-top,
+  .learn-handoff-top {
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+  }
+  .learn-badges,
+  .learn-handoff-actions,
+  .learn-quick-jumps {
+    justify-content: center;
+    align-items: center;
+  }
+  .learn-goals li {
+    text-align: left;
+  }
+  .learn-patterns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === Global Sign-Up Banner & Modal (All Screens) === */
+.signup-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin: 0 0 1.1rem;
+  padding: 0.72rem 0.95rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+  border-left: 3.5px solid #0284c7;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.055);
+}
+
+.signup-banner + .lesson-sticky {
+  margin-top: 0;
+  padding-top: 0.85rem;
+}
+
+.signup-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.signup-banner-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #dbeafe;
+  color: #0369a1;
+  flex-shrink: 0;
+}
+
+.signup-banner-text {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #1e293b;
+}
+
+.signup-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.signup-banner-btn {
+  min-height: 36px;
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.signup-banner-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.signup-banner-close:hover {
+  background: rgba(15, 23, 42, 0.07);
+  color: #0f172a;
+}
+
+.signup-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: wtFadeIn 0.14s ease;
+}
+
+.signup-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 1.4rem 1.5rem 1.5rem;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+}
+
+.signup-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.signup-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.signup-modal-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.signup-modal-lede {
+  margin: 0.35rem 0 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+@media (max-width: 640px) {
+  .signup-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    padding: 0.75rem 0.85rem;
+  }
+  .signup-banner-actions {
+    justify-content: flex-end;
+  }
+  .signup-modal {
+    padding: 1.15rem 1.1rem 1.25rem;
+    border-radius: 18px;
+  }
+}
+
 @media (max-width: 379px) {
   .mobile-brand-pill {
     display: none !important;

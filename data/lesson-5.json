@@ -523,5 +523,122 @@
       ],
       "answer": "inside"
     }
-  ]
+  ],
+  "learn": {
+    "mascot": "ganni",
+    "readTime": "4 min",
+    "welcome": "This lesson teaches one of Maltese's coolest superpowers: attached pronouns (pronomi mehmużin) — short endings that glue onto nouns, verbs, and prepositions — paired with health & body vocabulary.",
+    "goals": [
+      "Say 'I have / you have / he has' using għandi, għandek, għandu…",
+      "Attach possessive endings directly to body parts (rasi, wiċċek, sieqi, dahri)",
+      "Describe common symptoms and talk with a doctor or clinic"
+    ],
+    "steps": [
+      {
+        "kicker": "Grammar · 'To Have'",
+        "title": "Saying 'Have' with Għand- + Pronoun Endings",
+        "body": "Maltese doesn't use a regular verb for 'to have' — instead, it attaches pronoun endings onto the preposition għand (at/with):",
+        "patterns": [
+          {
+            "left": "Jien (I)",
+            "result": "għandi",
+            "note": "I have (Għandi kelb = I have a dog)"
+          },
+          {
+            "left": "Int (you sg.)",
+            "result": "għandek",
+            "note": "you have"
+          },
+          {
+            "left": "Hu / Hi",
+            "result": "għandu / għandha",
+            "note": "he has / she has"
+          },
+          {
+            "left": "Aħna / Intom / Huma",
+            "result": "għandna / għandkom / għandhom",
+            "note": "we / you (pl.) / they have"
+          }
+        ],
+        "guideSectionIndices": [
+          2
+        ]
+      },
+      {
+        "kicker": "Grammar · Body & Nouns",
+        "title": "Attaching Endings to Body Parts & Verbs",
+        "body": "Those exact same endings attach to body parts and close family nouns (-i = my, -ek = your, -u = his, -ha = her, -na = our, -kom = your pl., -hom = their):",
+        "patterns": [
+          {
+            "left": "wiċċ (face)",
+            "result": "wiċċi · wiċċek · wiċċu",
+            "note": "my face · your face · his face"
+          },
+          {
+            "left": "ras (head)",
+            "result": "rasi · rasek · rasu",
+            "note": "my head · your head · his head"
+          },
+          {
+            "left": "sieq / dahar / id",
+            "result": "sieqi · dahri · idi",
+            "note": "my leg/foot · my back · my hand"
+          }
+        ],
+        "guideSectionIndices": [
+          0,
+          1
+        ]
+      },
+      {
+        "kicker": "Speaking · Health & Care",
+        "title": "Talking About Pain & Health",
+        "body": "Useful expressions when you aren't feeling well or visiting a ċentru tas-saħħa (health centre):",
+        "phrases": [
+          {
+            "mt": "Weġġajt sieqi",
+            "en": "I hurt my leg / foot",
+            "tip": "Weġġajt = I hurt / injured."
+          },
+          {
+            "mt": "Għandi dahri juġagħni",
+            "en": "My back hurts",
+            "tip": "Literally 'I have my back hurting me'."
+          },
+          {
+            "mt": "Qiegħed / Qiegħda nħossni stordut(a)",
+            "en": "I feel dizzy",
+            "tip": "Add -a at the end for feminine (storduta)."
+          },
+          {
+            "mt": "Issa nġiblek it-tabib",
+            "en": "I'll call/bring the doctor for you now",
+            "tip": "Notice -lek ('for you') attached right onto nġib!"
+          }
+        ]
+      }
+    ],
+    "warmup": [
+      {
+        "prompt": "Complete: 'Aħna ___ l-fniek id-dar.' (We have rabbits at home.)",
+        "options": [
+          "għandi",
+          "għandna",
+          "għandhom"
+        ],
+        "answer": "għandna",
+        "explain": "Spot on! -na is always 'our / we' → Aħna għandna."
+      },
+      {
+        "prompt": "How do you say 'your face' (from wiċċ)?",
+        "options": [
+          "wiċċi",
+          "wiċċek",
+          "wiċċu"
+        ],
+        "answer": "wiċċek",
+        "explain": "Right! -i = my, -ek = your, -u = his."
+      }
+    ]
+  }
 }

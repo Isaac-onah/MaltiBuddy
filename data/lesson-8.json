@@ -468,5 +468,90 @@
       "hint": "from where",
       "answer": "mnejn"
     }
-  ]
+  ],
+  "learn": {
+    "mascot": "zuzu",
+    "readTime": "4 min",
+    "welcome": "Time to order pastizzi, ftira, and coffee like a local! In Lesson 8 you'll learn everyday café & kiosk Maltese alongside how masculine and feminine nouns work.",
+    "goals": [
+      "Order food and drinks politely at a pastizzerija, kiosk, or café",
+      "Tell masculine and feminine nouns apart (and match adjectives like sabiħ / sabiħa)",
+      "Spot irregular feminine pairs like żiemel → debba and raġel → mara"
+    ],
+    "steps": [
+      {
+        "kicker": "Speaking · Ordering Food",
+        "title": "Ordering at a Café, Kiosk, or Pastizzerija",
+        "body": "Use 'Jien nixtieq…' (I would like…) for polite café orders, or 'Irrid…' (I want…) at a busy pastizzi counter. Always finish with 'jekk jogħġbok' (please)!",
+        "phrases": [
+          {
+            "mt": "X'nagħmillek? / X'se tieħdu?",
+            "en": "What can I get you? / What will you have?",
+            "tip": "What the shopkeeper or waiter asks first."
+          },
+          {
+            "mt": "Jien nixtieq kafè iswed u żewġ pastizzi tal-piżelli",
+            "en": "I'd like a black coffee and two pea pastizzi",
+            "tip": "Pastizzi come in tal-irkotta (ricotta) or tal-piżelli (peas)."
+          },
+          {
+            "mt": "Tista' ġġibilna l-kont, jekk jogħġbok?",
+            "en": "Could you bring us the bill, please?",
+            "tip": "l-kont = the bill; żomm il-bqija = keep the change!"
+          }
+        ],
+        "guideSectionIndices": [
+          1
+        ]
+      },
+      {
+        "kicker": "Grammar · Noun Gender",
+        "title": "Masculine vs. Feminine Nouns (Il-Ġens tan-Nom)",
+        "body": "Every Maltese noun is either masculine or feminine, and adjectives must match it (dan il-kelb kbir vs. din il-qattusa bajda, plural sbieħ)!",
+        "patterns": [
+          {
+            "left": "Regular rule (+ -a)",
+            "result": "xadin → xadina · għasfur → għasfura",
+            "note": "Most masculine nouns become feminine by adding -a"
+          },
+          {
+            "left": "Drop -u, add -a",
+            "result": "papru → papra · nannu → nanna",
+            "note": "Masculine -u swaps cleanly to feminine -a"
+          },
+          {
+            "left": "Irregular pairs",
+            "result": "żiemel → debba · raġel → mara",
+            "note": "Completely different word for masculine vs. feminine!"
+          }
+        ],
+        "tip": "Watch the adjective ending in quizzes: 'sabiħ' (m. sg.), 'sabiħa' (f. sg.), 'sbieħ' (plural) — the adjective immediately tells you what gender and number noun belongs in the blank!",
+        "guideSectionIndices": [
+          0
+        ]
+      }
+    ],
+    "warmup": [
+      {
+        "prompt": "What is the feminine form of 'żiemel' (horse)?",
+        "options": [
+          "żiemla",
+          "debba",
+          "baqra"
+        ],
+        "answer": "debba",
+        "explain": "Spot on! Żiemel (stallion/horse) → debba (mare) is an irregular pair."
+      },
+      {
+        "prompt": "Which phrase politely asks for the bill at a café?",
+        "options": [
+          "X'se tieħdu?",
+          "Tista' ġġibilna l-kont?",
+          "Żomm il-bqija"
+        ],
+        "answer": "Tista' ġġibilna l-kont?",
+        "explain": "Prosit! Tista' ġġibilna l-kont? means 'Could you bring us the bill?'"
+      }
+    ]
+  }
 }

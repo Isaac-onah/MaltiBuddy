@@ -712,5 +712,132 @@
     ],
     "text_en": "David: Hello. I'm David. What's your name?\nMark: Hello. I'm Mark.\nDavid: Nice to meet you, Mark. Are you new at this school?\nMark: Yes, I'm English. We came to live here in Malta about a month ago. I can't speak Maltese very well yet.\nDavid: If you want, we can speak in English.\nMark: No, I prefer that we speak in Maltese. Where are you from?\nDavid: I'm from Mellieħa. Look, the bell rang! Tomorrow, shall we meet during break on this bench?\nMark: Yes, that sounds great to me. See you tomorrow.\nDavid: See you!"
   },
-  "revision": []
+  "revision": [],
+  "learn": {
+    "mascot": "ganni",
+    "readTime": "3 min",
+    "welcome": "Merħba! Before you jump into flashcards or quizzes, let's learn how to greet someone, introduce yourself, and recognize the special letters in the Maltese alphabet.",
+    "goals": [
+      "Greet people, introduce yourself, and say goodbye naturally",
+      "Know the 30 Maltese letters: 24 consonants and 6 vowels",
+      "Distinguish key Maltese sound pairs (ż vs z, ġ vs g, ċ, ħ, għ)"
+    ],
+    "steps": [
+      {
+        "kicker": "Speaking · First Conversation",
+        "title": "Saying Hello & Introducing Yourself",
+        "body": "In Maltese, you don't need a separate verb for 'am' in simple introductions — just put Jien (I) right before your name or nationality.",
+        "phrases": [
+          {
+            "mt": "Ħelow / Bonġu",
+            "en": "Hello / Good morning",
+            "tip": "Bonġu is used until noon; Ħelow works all day."
+          },
+          {
+            "mt": "Jien David. Int x'jismek?",
+            "en": "I'm David. What's your name?",
+            "tip": "X'jismek literally asks 'What is your name?'"
+          },
+          {
+            "mt": "Għandi pjaċir",
+            "en": "Nice to meet you",
+            "tip": "Literally 'I have pleasure' — the classic polite reply."
+          },
+          {
+            "mt": "Int minn fejn int?",
+            "en": "Where are you from?",
+            "tip": "Reply with Jien minn… (e.g., Jien mill-Mellieħa)."
+          },
+          {
+            "mt": "Narak għada!",
+            "en": "See you tomorrow!",
+            "tip": "Narak alone means 'See you!'"
+          }
+        ]
+      },
+      {
+        "kicker": "Script · The Alphabet",
+        "title": "The 30-Letter Maltese Alphabet",
+        "body": "Maltese uses the Latin script with a few uniquely Maltese letters — and there is no letter 'c' or 'y' on its own. Two letter pairs (ie and għ) each count as ONE single letter.",
+        "patterns": [
+          {
+            "left": "Total letters",
+            "result": "30 letters",
+            "note": "24 consonants + 6 vowels"
+          },
+          {
+            "left": "6 Vowels",
+            "result": "a, e, i, ie, o, u",
+            "note": "'ie' counts as 1 single vowel"
+          },
+          {
+            "left": "Special consonants",
+            "result": "ċ, ġ, għ, ħ, ż",
+            "note": "'għ' counts as 1 single consonant"
+          }
+        ],
+        "tip": "Watch out in quizzes: both 'ie' (long 'ee' sound) and 'għ' (silent, lengthens vowels) are written with two symbols, yet each counts as ONE letter in Maltese."
+      },
+      {
+        "kicker": "Sounds · Tricky Pairs",
+        "title": "Dotted vs. Plain Letters (ż/z, ġ/g, ċ, ħ)",
+        "body": "A single dot or bar completely changes the sound in Maltese. Practice spotting these pairs before trying the Blanks tab:",
+        "patterns": [
+          {
+            "left": "ż (buzzing 'z')",
+            "result": "żrinġ (frog)",
+            "note": "Like 'z' in zoo"
+          },
+          {
+            "left": "z (sharp 'ts')",
+            "result": "zokkor (sugar)",
+            "note": "Like 'ts' in pizza"
+          },
+          {
+            "left": "ġ (soft 'j')",
+            "result": "ġiraffa (giraffe)",
+            "note": "Like 'j' in jam"
+          },
+          {
+            "left": "g (hard 'g')",
+            "result": "gremxula (lizard)",
+            "note": "Like 'g' in go"
+          },
+          {
+            "left": "ċ (soft 'ch')",
+            "result": "ċavetta (key)",
+            "note": "Like 'ch' in church"
+          },
+          {
+            "left": "ħ (breathy 'h')",
+            "result": "ħobż (bread)",
+            "note": "Strong breathy 'h', never silent"
+          }
+        ],
+        "tip": "Plain 'h' in Maltese is usually silent (like in hemm — there), whereas barred 'ħ' is always pronounced clearly!"
+      }
+    ],
+    "warmup": [
+      {
+        "prompt": "How many letters are in the Maltese alphabet?",
+        "options": [
+          "26 (21 consonants + 5 vowels)",
+          "30 (24 consonants + 6 vowels)",
+          "28 (22 consonants + 6 vowels)"
+        ],
+        "answer": "30 (24 consonants + 6 vowels)",
+        "explain": "Prosit! Maltese has 30 letters — 24 consonants (including ċ, ġ, għ, ħ, ż) and 6 vowels (a, e, i, ie, o, u)."
+      },
+      {
+        "prompt": "Which letter makes the soft 'j' sound in ġiraffa (giraffe)?",
+        "options": [
+          "g",
+          "ġ",
+          "ż"
+        ],
+        "answer": "ġ",
+        "explain": "Spot on! Dotted ġ sounds like 'j' in jam, while plain g is hard like 'g' in go."
+      }
+    ]
+  }
 }
