@@ -997,5 +997,141 @@
       "hint": "female cousin",
       "answer": "kuġina"
     }
-  ]
+  ],
+  "learn": {
+    "mascot": "merill",
+    "readTime": "4 min",
+    "welcome": "Now let's connect your words into real sentences! This lesson introduces Maltese particles (prepositions like with, of, in, from) and shows how they fuse smoothly with 'the'.",
+    "goals": [
+      "Use the 10 everyday Maltese particles (ma', ta', minn, fi, bi, sa, ġo, lil, bħal, għal)",
+      "Fuse particles with the definite article (ma' + l- → mal-, ta' + l- → tal-)",
+      "Apply sun-consonant blending (fi + l- + xemx → fix-xemx)"
+    ],
+    "steps": [
+      {
+        "kicker": "Grammar · Linking Words",
+        "title": "What Are Maltese Particles (Il-Partiċelli)?",
+        "body": "Particles are short words that link words together to show place, ownership, time, or direction. You'll hear them in almost every Maltese sentence:",
+        "patterns": [
+          {
+            "left": "ma'",
+            "result": "with",
+            "note": "Ngħix ma' ommi (I live with my mother)"
+          },
+          {
+            "left": "ta'",
+            "result": "of / belonging to",
+            "note": "Dan il-mowbajl hu ta' Layla"
+          },
+          {
+            "left": "minn",
+            "result": "from",
+            "note": "Jien minn Malta"
+          },
+          {
+            "left": "fi / ġo",
+            "result": "in / inside",
+            "note": "Poġġi kollox ġo kaxxa (inside a box)"
+          },
+          {
+            "left": "bi",
+            "result": "with / by means of",
+            "note": "bil-Malti (in Maltese), bil-ħalib"
+          },
+          {
+            "left": "sa / għal / lil / bħal",
+            "result": "until / for / to / like",
+            "note": "Stenna sa ma tiġi (wait until she comes)"
+          }
+        ]
+      },
+      {
+        "kicker": "Grammar · Smart Contractions",
+        "title": "Fusing Particles with 'The' (l-)",
+        "body": "When a particle meets 'the' (l-), Maltese merges them into a single smooth word! Memorize these key combinations:",
+        "patterns": [
+          {
+            "left": "ma' + l-",
+            "result": "mal-",
+            "note": "with the (mal-ikel = with food)"
+          },
+          {
+            "left": "ta' + l-",
+            "result": "tal-",
+            "note": "of the (tal-familja = of the family)"
+          },
+          {
+            "left": "minn + l-",
+            "result": "mill-",
+            "note": "from the (mill-Mellieħa)"
+          },
+          {
+            "left": "fi + l-",
+            "result": "fil- / fl-",
+            "note": "in the (fil-librerija, fl-iskola)"
+          },
+          {
+            "left": "bi + l-",
+            "result": "bil- / bl-",
+            "note": "with the (bil-Malti, bl-Ingliż)"
+          },
+          {
+            "left": "għal + l- / lil + l-",
+            "result": "għall- / lill-",
+            "note": "for the / to the"
+          }
+        ],
+        "tip": "Sun-letter rule applies here too! When the fused particle meets a sun consonant (ċ, d, n, r, s, t, x, ż, z), the 'l' changes to match: fil- + xemx → fix-xemx, tad-dar, tar-raħal!"
+      },
+      {
+        "kicker": "Speaking · At the Library",
+        "title": "Useful Everyday Phrases from the Lesson",
+        "body": "These polite requests come up in shops, libraries, and everyday life across Malta:",
+        "phrases": [
+          {
+            "mt": "Tista' ssibli… jekk jogħġbok?",
+            "en": "Could you find me… please?",
+            "tip": "Tista' = can you?"
+          },
+          {
+            "mt": "Għandi bżonn…",
+            "en": "I need…",
+            "tip": "Literally 'I have need'."
+          },
+          {
+            "mt": "Kollox sew. Daqt miegħek.",
+            "en": "All good. I'll be right with you.",
+            "tip": "You'll hear this in every Maltese shop and café!"
+          },
+          {
+            "mt": "Mela le!",
+            "en": "Of course! / Sure!",
+            "tip": "Literally 'so why not?' — very friendly Maltese."
+          }
+        ]
+      }
+    ],
+    "warmup": [
+      {
+        "prompt": "What does ma' + l- fuse into?",
+        "options": [
+          "ma'l-",
+          "mal-",
+          "mil-"
+        ],
+        "answer": "mal-",
+        "explain": "Exactly! ma' + l- becomes mal- (e.g., mal-ikel — with food)."
+      },
+      {
+        "prompt": "How is fil- + xemx ('in the sun') written?",
+        "options": [
+          "fil-xemx",
+          "fix-xemx",
+          "fl-xemx"
+        ],
+        "answer": "fix-xemx",
+        "explain": "Spot on! Because 'x' is a sun consonant, fil- assimilates into fix- → fix-xemx."
+      }
+    ]
+  }
 }

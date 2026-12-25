@@ -630,5 +630,112 @@
       "english": "Mellieħa",
       "image": "assets/places/mellieha.png"
     }
-  ]
+  ],
+  "learn": {
+    "mascot": "zuzu",
+    "readTime": "4 min",
+    "welcome": "In Lesson 4 you'll master Maltese pronouns — both personal pronouns (I, you, he, she, they) and pointing words (this / that / these / those) — plus directions and iconic sights around Malta!",
+    "goals": [
+      "Replace names with the right Maltese personal pronoun (Jien, Int, Hu, Hi, Aħna, Intom, Huma)",
+      "Point to things near or far using dan/din/dawn and dak/dik/dawk",
+      "Ask for and follow simple bus & street directions"
+    ],
+    "steps": [
+      {
+        "kicker": "Grammar · Who?",
+        "title": "Personal Pronouns in Action",
+        "body": "Use personal pronouns to avoid repeating names. Remember: Maltese distinguishes masculine (Hu) and feminine (Hi) in the singular, while Huma works for all plurals.",
+        "patterns": [
+          {
+            "left": "Pietru (m. sg.)",
+            "result": "Hu / Huwa",
+            "note": "Pietru mar → Hu mar (He went)"
+          },
+          {
+            "left": "Marthese (f. sg.)",
+            "result": "Hi / Hija",
+            "note": "Marthese tħobb → Hi tħobb (She likes)"
+          },
+          {
+            "left": "Alex u Jerry (pl.)",
+            "result": "Huma",
+            "note": "They (any group of 2 or more)"
+          }
+        ],
+        "guideSectionIndices": [
+          0
+        ]
+      },
+      {
+        "kicker": "Grammar · Pointing",
+        "title": "This & That (Demonstrative Pronouns)",
+        "body": "Demonstratives change for two things: distance (close vs. far) and gender/number (masculine, feminine, or plural). Notice the pattern: '-n' = near, '-k' = far!",
+        "patterns": [
+          {
+            "left": "Close (near you)",
+            "result": "dan (m.) · din (f.) · dawn (pl.)",
+            "note": "dan it-tifel, din it-tifla, dawn it-tfal"
+          },
+          {
+            "left": "Far (over there)",
+            "result": "dak (m.) · dik (f.) · dawk (pl.)",
+            "note": "dak l-istejġ, dik il-kaxxa, dawk il-kotba"
+          }
+        ],
+        "tip": "Easy memory trick: words ending in -n (dan, din, dawn) mean Near; words ending in -k (dak, dik, dawk) mean further away!",
+        "guideSectionIndices": [
+          1
+        ]
+      },
+      {
+        "kicker": "Speaking · Getting Around",
+        "title": "Verbs, Directions & Places in Malta",
+        "body": "Practice these real-life travel phrases before reading Caroline's postcard from Gozo and the bus stop dialogue.",
+        "phrases": [
+          {
+            "mt": "Skużani, tista' tgħidli fejn qiegħda?",
+            "en": "Excuse me, can you tell me where I am?",
+            "tip": "Change qiegħda (f.) to qiegħed (m.) if a man is speaking."
+          },
+          {
+            "mt": "Aqsam it-triq u mur fuq dak l-istejġ",
+            "en": "Cross the street and go to that bus stop",
+            "tip": "Stejġ is the everyday Maltese word for bus stop."
+          },
+          {
+            "mt": "Ta' xejn! Il-ġurnata t-tajba.",
+            "en": "You're welcome! Have a good day.",
+            "tip": "Standard polite closing anywhere in Malta."
+          }
+        ],
+        "guideSectionIndices": [
+          2,
+          3
+        ],
+        "showPlaces": true
+      }
+    ],
+    "warmup": [
+      {
+        "prompt": "Which demonstrative fits '___ it-tifla tiegħi' (not close to you, feminine)?",
+        "options": [
+          "din",
+          "dik",
+          "dak"
+        ],
+        "answer": "dik",
+        "explain": "Correct! Feminine + far = dik (din is near, dak is masculine far)."
+      },
+      {
+        "prompt": "Which pronoun replaces 'Alex u Jerry'?",
+        "options": [
+          "Hu",
+          "Aħna",
+          "Huma"
+        ],
+        "answer": "Huma",
+        "explain": "Well done! Huma means 'they' for any group."
+      }
+    ]
+  }
 }

@@ -585,5 +585,111 @@
       "hint": "Missing letter. A frog.",
       "answer": "ż"
     }
-  ]
+  ],
+  "learn": {
+    "mascot": "klara",
+    "readTime": "3 min",
+    "welcome": "In this lesson you'll learn how to talk about your family in Maltese — and master one of the most important building blocks of the language: the definite article 'the' (il- / l-).",
+    "goals": [
+      "Name immediate and extended family members",
+      "Attach possessive endings directly to family words (ommi, missieri)",
+      "Choose the right form of 'the': l-, il-, or doubled sun consonants"
+    ],
+    "steps": [
+      {
+        "kicker": "Vocabulary · Family",
+        "title": "Your Family & Attached Possessives",
+        "body": "For close family members, Maltese attaches '-i' (my) right onto the end of the word — no separate 'my' needed! For extended family like aunts, uncles, and cousins, use 'tiegħi' after the noun.",
+        "patterns": [
+          {
+            "left": "omm (mother) + -i",
+            "result": "ommi",
+            "note": "my mother"
+          },
+          {
+            "left": "missier (father) + -i",
+            "result": "missieri",
+            "note": "my father"
+          },
+          {
+            "left": "ħu (brother) + -ja",
+            "result": "ħija",
+            "note": "my brother"
+          },
+          {
+            "left": "oħt (sister) + -i",
+            "result": "oħti",
+            "note": "my sister"
+          },
+          {
+            "left": "ziju / zija",
+            "result": "uncle / aunt",
+            "note": "Their children are kuġin (m.) / kuġina (f.)"
+          }
+        ],
+        "phrases": [
+          {
+            "mt": "Il-familja tiegħi",
+            "en": "My family",
+            "tip": "Literally 'the family of mine'."
+          },
+          {
+            "mt": "Jisimha Caroline",
+            "en": "Her name is Caroline",
+            "tip": "Use jismu for 'his name is' (e.g., kelb jismu Niko)."
+          },
+          {
+            "mt": "Għandi għaxar snin",
+            "en": "I am ten years old",
+            "tip": "Maltese says 'I have ten years' (għandi = I have)."
+          }
+        ]
+      },
+      {
+        "kicker": "Grammar · The Article 'The'",
+        "title": "How to Say 'The' (il-, l-, and Sun Letters)",
+        "body": "Maltese has ONE word for 'the', which changes shape smoothly to match the first letter of the noun that follows:",
+        "patterns": [
+          {
+            "left": "Before a vowel, għ, or h",
+            "result": "l-",
+            "note": "l-arblu, l-ilsien, l-għasfur"
+          },
+          {
+            "left": "Before normal (moon) letters",
+            "result": "il-",
+            "note": "il-qattusa, il-familja, il-kelb"
+          },
+          {
+            "left": "Before 9 Sun Consonants",
+            "result": "iċ-, id-, in-, ir-, is-, it-, ix-, iż-, iz-",
+            "note": "it-tifla, in-nanna, iz-ziju, is-sena"
+          }
+        ],
+        "tip": "The 9 sun consonants (konsonanti xemxin) are: ċ, d, n, r, s, t, x, ż, z. Whenever a noun starts with one of them, the 'l' in 'il-' transforms into that same letter (il- + tifla → it-tifla)!"
+      }
+    ],
+    "warmup": [
+      {
+        "prompt": "How do you say 'the girl' (tifla starts with sun consonant t)?",
+        "options": [
+          "il-tifla",
+          "it-tifla",
+          "l-tifla"
+        ],
+        "answer": "it-tifla",
+        "explain": "Nice! 't' is a sun consonant, so il- assimilates into it- → it-tifla."
+      },
+      {
+        "prompt": "How do you say 'my mother' in Maltese?",
+        "options": [
+          "ommi",
+          "il-ommi",
+          "omm tiegħi"
+        ],
+        "answer": "ommi",
+        "explain": "Right! Close family nouns take the possessive suffix -i directly with no article."
+      }
+    ]
+  }
 }

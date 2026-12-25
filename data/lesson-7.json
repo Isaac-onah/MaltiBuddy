@@ -382,5 +382,79 @@
       "hint": "I have",
       "answer": "għandi"
     }
-  ]
+  ],
+  "learn": {
+    "mascot": "merill",
+    "readTime": "4 min",
+    "welcome": "Let's master dates, days, months, seasons, and Malta's 5 official National Holidays so you can talk about birthdays, plans, and Maltese feasts with confidence.",
+    "goals": [
+      "Write and read full Maltese dates (e.g., It-Tnejn, 18 ta' Ottubru)",
+      "Name the 7 days, 12 months, and 4 seasons of Malta",
+      "Know Malta's 5 National Holidays and their dates"
+    ],
+    "steps": [
+      {
+        "kicker": "Calendar · Dates & Seasons",
+        "title": "Writing Dates & Knowing the 4 Seasons",
+        "body": "Notice how Maltese dates put the day first, then 'ta'' (of) before the month — and how the 4 seasons line up cleanly with the 21st of March, June, September, and December:",
+        "patterns": [
+          {
+            "left": "Date formula",
+            "result": "[number] ta' [Month]",
+            "note": "fit-18 ta' Ottubru (on 18 October)"
+          },
+          {
+            "left": "Ir-Rebbiegħa (Spring)",
+            "result": "21 Marzu – 20 Ġunju",
+            "note": "Shortest month of the year: Frar (February)"
+          },
+          {
+            "left": "Is-Sajf (Summer)",
+            "result": "21 Ġunju – 20 Settembru",
+            "note": "Month starting with A & ending in U: Awwissu"
+          },
+          {
+            "left": "Il-Ħarifa / Ix-Xitwa",
+            "result": "Autumn (21 Set) · Winter (21 Diċ)",
+            "note": "Diċembru = Christmas (Il-Milied)"
+          }
+        ],
+        "guideSectionIndices": [
+          0,
+          3
+        ]
+      },
+      {
+        "kicker": "Culture · Maltese Calendar",
+        "title": "Malta's 5 National Holidays & Feasts",
+        "body": "Malta celebrates 5 official National Holidays (Vaganzi Nazzjonali) every year — all 5 are favorites in class exercises:",
+        "guideSectionIndices": [
+          2,
+          1
+        ]
+      }
+    ],
+    "warmup": [
+      {
+        "prompt": "Which month is 'l-iqsar xahar tas-sena' (the shortest month of the year)?",
+        "options": [
+          "Jannar",
+          "Frar",
+          "April"
+        ],
+        "answer": "Frar",
+        "explain": "Prosit! Frar (February) is the shortest month."
+      },
+      {
+        "prompt": "When is Jum il-Ħelsien (Freedom Day)?",
+        "options": [
+          "31 ta' Marzu",
+          "21 ta' Settembru",
+          "13 ta' Diċembru"
+        ],
+        "answer": "31 ta' Marzu",
+        "explain": "Spot on! 31 March is Freedom Day (Jum il-Ħelsien)."
+      }
+    ]
+  }
 }

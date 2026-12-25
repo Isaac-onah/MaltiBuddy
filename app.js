@@ -3,7 +3,7 @@
 const STORAGE_KEY = "mh.progress.v2";
 
 const SECTIONS = [
-  { id: "guide", label: "Study Guide" },
+  { id: "guide", label: "Learn" },
   { id: "cards", label: "Cards" },
   { id: "mcq", label: "Choices" },
   { id: "blanks", label: "Blanks" },
@@ -13,7 +13,7 @@ const SECTIONS = [
 ];
 
 const SECTION_LABEL = {
-  guide: "Study Guide",
+  guide: "Learn",
   cards: "Cards",
   mcq: "Choices",
   blanks: "Blanks",
@@ -23,7 +23,7 @@ const SECTION_LABEL = {
 };
 
 const NOTES = {
-  guide: "Grammar, verbs, expressions, and places from this lesson.",
+  guide: "",
   cards: "Turn the card, then mark it.",
   mcq: "Choose one, then check it.",
   blanks: "Capitals do not matter. ħ and ġ still do.",
@@ -41,6 +41,12 @@ const state = {
   reference: null,
   glossary: {},
   readingEn: {},
+  learnStep: 0,
+  learnMode: "steps",
+  warmupPicked: {},
+  learnXpToast: false,
+  signupOpen: false,
+  signupDismissed: false,
   config: { leaderboardUrl: "", supabaseUrl: "", supabaseAnonKey: "" },
   account: null,
   remoteScores: null,
@@ -189,9 +195,20 @@ function lessonEntry(store, lessonId) {
 
 function hasProgress(entry) {
   if (!entry) return false;
-  if (entry.cardsSeenAt) return true;
+  if (entry.learnDone || entry.cardsSeenAt) return true;
   if (Array.isArray(entry.weak) && entry.weak.length) return true;
   return Object.keys(entry.sections || {}).length > 0;
+}
+
+function markLearnDone(lessonId) {
+  const store = loadStore();
+  const entry = lessonEntry(store, lessonId);
+  const firstTime = !entry.learnDone;
+  entry.learnDone = true;
+  entry.learnAt = new Date().toISOString();
+  writeStore(store);
+  if (firstTime) awardXp(10);
+  return firstTime;
 }
 
 function setWeak(lessonId, word, learning) {
@@ -324,7 +341,7 @@ function buildDeck(vocab, lessonId) {
 
 function allowedSections(lesson) {
   const ids = ["cards", "mcq", "blanks", "reading", "translate"];
-  if (lesson.guide || (Array.isArray(lesson.places) && lesson.places.length)) ids.unshift("guide");
+  if (lesson.learn || lesson.guide || (Array.isArray(lesson.places) && lesson.places.length)) ids.unshift("guide");
   if (Array.isArray(lesson.revision) && lesson.revision.length) ids.push("revision");
   return ids;
 }
@@ -508,7 +525,7 @@ function parseHash() {
     return {
       view: "lesson",
       lessonId: Number(parts[1]),
-      section: parts[2] || "cards",
+      section: parts[2] || "guide",
       needsCanonical: !parts[2],
     };
   }
@@ -539,6 +556,10 @@ function startSection(section) {
   state.section = section;
   state.flipped = false;
   state.cardIndex = 0;
+  if (section === "guide") {
+    state.learnStep = 0;
+    state.learnXpToast = false;
+  }
   if (state.lesson?.lesson_id) {
     try {
       localStorage.setItem("ilmalti.lastVisited", JSON.stringify({
@@ -591,7 +612,7 @@ async function ensureLesson(id) {
     state.lessonError = "";
     return;
   }
-  const response = await fetch(`data/${meta.file}`, { cache: "no-store" });
+  const response = await fetch(`data/${meta.file}?v=2`, { cache: "no-store" });
   if (!response.ok) {
     state.lesson = null;
     state.lessonError = "file";
@@ -795,11 +816,11 @@ function currentEmblem() {
 
 function nextLessonHref() {
   const active = (state.index?.lessons || []).filter((l) => l.status === "active");
-  if (!active.length) return "#/lesson/1/cards";
+  if (!active.length) return "#/lesson/1/guide";
   const store = loadStore().lessons || {};
   const target = active.find((l) => lessonProgressPercent(store[String(l.id)]) < 100) || active[0];
-  const pct = lessonProgressPercent(store[String(target.id)]);
-  const tab = pct === 0 && Number(target.id) >= 4 ? "guide" : "cards";
+  const entry = store[String(target.id)];
+  const tab = !entry?.learnDone ? "guide" : "cards";
   return `#/lesson/${target.id}/${tab}`;
 }
 
@@ -1032,6 +1053,7 @@ function settingsHtml() {
             <p class="meta">${esc(email)}</p>
           </div>
           <div class="set-actions-col">
+            ${!account && cloudConfig() ? `<button type="button" class="btn btn-primary" data-action="open-signup">${icon("user", 16)}<span>Sign up to track progress</span></button>` : ""}
             <a class="btn" href="#/progress">${icon("chart", 16)}<span>View progress charts</span></a>
             <button type="button" class="btn" data-action="export-json">${icon("download", 16)}<span>Export progress (JSON)</span></button>
             <button type="button" class="btn set-danger-btn" data-action="reset-local">${icon("rotate", 16)}<span>Reset course progress</span></button>
@@ -1041,14 +1063,60 @@ function settingsHtml() {
     </div>`);
 }
 
+function signupBannerHtml() {
+  if (!cloudConfig() || state.account || state.deleteState === "done" || state.signupDismissed) return "";
+  return `
+    <div class="signup-banner" role="region" aria-label="Sign up to track progress">
+      <div class="signup-banner-left">
+        <span class="signup-banner-ico" aria-hidden="true">${icon("shield", 17)}</span>
+        <p class="signup-banner-text">If you want to keep track of your progress throughout the course of your learning, sign up.</p>
+      </div>
+      <div class="signup-banner-actions">
+        <button type="button" class="btn btn-primary signup-banner-btn" data-action="open-signup">Sign up</button>
+        <button type="button" class="signup-banner-close" data-action="dismiss-signup" aria-label="Dismiss notice">${icon("x", 15)}</button>
+      </div>
+    </div>`;
+}
+
+function signupModalHtml() {
+  if (!state.signupOpen || !cloudConfig() || state.account) return "";
+  const error = typeof state.deleteState === "string" && !["idle", "saving", "done"].includes(state.deleteState)
+    ? state.deleteState
+    : "";
+  const body = state.deleteState === "saving"
+    ? `<p class="meta" id="record-status">Creating your account…</p>`
+    : `<form data-action="record-progress" autocomplete="on">
+        ${consentFields(error)}
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" data-record-save disabled>Sign up</button>
+          <button class="btn" type="button" data-action="close-signup">Maybe later</button>
+        </div>
+      </form>`;
+  return `
+    <div class="signup-modal-backdrop" data-action="close-signup-backdrop" role="dialog" aria-modal="true" aria-labelledby="signup-modal-title">
+      <div class="signup-modal">
+        <div class="signup-modal-head">
+          <div>
+            <p class="kicker">Track your progress</p>
+            <h2 id="signup-modal-title" class="record-title">Sign up for Luzzu</h2>
+          </div>
+          <button type="button" class="signup-modal-close" data-action="close-signup" aria-label="Close sign up">${icon("x", 18)}</button>
+        </div>
+        <p class="signup-modal-lede">If you want to keep track of your progress throughout the course of your learning, sign up.</p>
+        ${body}
+      </div>
+    </div>`;
+}
+
 function shell(main) {
   const view = state.route.view || "home";
   return `
     <div class="dash-frame">
       ${dashLeftNavHtml(view)}
-      <main class="dash-main">${main}</main>
+      <main class="dash-main">${signupBannerHtml()}${main}</main>
       ${dashRightSidebarHtml()}
     </div>
+    ${signupModalHtml()}
     <button type="button" id="scroll-top-btn" class="scroll-top-btn" data-action="scroll-top" aria-label="Scroll to top" hidden>
       ${icon("arrowUp", 18)}
     </button>`;
@@ -1102,13 +1170,13 @@ function homeHtml() {
     const isDone = pct === 100;
     const isCurrent = lesson.id === firstCurrentId;
     const tone = `luzzu-tone-${(lesson.id - 1) % 4}`;
-    const startTab = pct === 0 && Number(lesson.id) >= 4 ? "guide" : "cards";
+    const startTab = !entry?.learnDone ? "guide" : "cards";
 
     let cardClass = `dash-card ${tone}`;
-    let statusLabel = pct > 0 ? "In progress" : "Ready";
+    let statusLabel = pct > 0 ? "In progress" : (entry?.learnDone ? "Lesson read" : "Ready");
     let statusClass = "is-ready";
     let badgeClass = "is-ready";
-    let actionHtml = `<span class="dash-foot-link">${pct > 0 ? "Continue" : "Open"} ${icon("arrowRight", 14)}</span>`;
+    let actionHtml = `<span class="dash-foot-link">${pct > 0 || entry?.learnDone ? "Continue" : "Learn"} ${icon("arrowRight", 14)}</span>`;
 
     if (isDone) {
       cardClass = "dash-card is-done";
@@ -1121,7 +1189,7 @@ function homeHtml() {
       statusLabel = "Up next";
       statusClass = "is-current";
       badgeClass = "is-current";
-      actionHtml = `<span class="dash-start-pill">Start ${icon("arrowRight", 14)}</span>`;
+      actionHtml = `<span class="dash-start-pill">${entry?.learnDone ? "Practice" : "Start learning"} ${icon("arrowRight", 14)}</span>`;
     }
 
     return `
@@ -1583,15 +1651,20 @@ function missingLesson() {
 function tabsHtml() {
   const id = state.lesson.lesson_id;
   const allowed = allowedSections(state.lesson);
+  const entry = loadStore().lessons?.[String(id)];
   const tabs = SECTIONS.filter((section) => allowed.includes(section.id)).map((section) => {
     const current = section.id === state.section ? ' aria-current="page"' : "";
-    return `<a class="tab" href="#/lesson/${id}/${section.id}"${current}>${section.label}</a>`;
+    const doneDot = section.id === "guide" && entry?.learnDone
+      ? `<span class="tab-done-check" aria-label="Completed">${icon("check", 12)}</span>`
+      : "";
+    return `<a class="tab${section.id === "guide" ? " is-learn-tab" : ""}" href="#/lesson/${id}/${section.id}"${current}><span>${section.label}</span>${doneDot}</a>`;
   }).join("");
-  return `<nav class="tabs" aria-label="Practice">${tabs}</nav>`;
+  return `<nav class="tabs" aria-label="Lesson sections">${tabs}</nav>`;
 }
 
 function sectionNoteHtml() {
-  return state.quiz?.finished ? "" : `<p class="section-note">${esc(NOTES[state.section] || "")}</p>`;
+  const note = NOTES[state.section] || "";
+  return (state.quiz?.finished || !note) ? "" : `<p class="section-note">${esc(note)}</p>`;
 }
 
 function practiceBlock() {
@@ -1600,42 +1673,249 @@ function practiceBlock() {
   return quizBlock();
 }
 
-function guideBlock() {
-  const guide = state.lesson.guide || {};
-  const places = state.lesson.places || [];
-  const sectionsHtml = (guide.sections || []).map((sec) => {
-    const rowsHtml = (sec.rows || []).map((row) => `
-      <tr>
-        ${row.map((cell, i) => `<td${i === 0 ? ' lang="mt" class="guide-lead-cell"' : ""}>${esc(cell)}</td>`).join("")}
-      </tr>`).join("");
-    const headHtml = sec.headers
-      ? `<thead><tr>${sec.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
-      : "";
-    return `
-      <section class="dash-card guide-section">
-        <h2 class="dash-card-title">${esc(sec.title)}</h2>
-        ${sec.summary ? `<p class="meta">${esc(sec.summary)}</p>` : ""}
-        ${sec.rows ? `<div class="guide-table-wrap"><table class="guide-table">${headHtml}<tbody>${rowsHtml}</tbody></table></div>` : ""}
-      </section>`;
-  }).join("");
+function guideTableHtml(sec) {
+  if (!sec) return "";
+  const rowsHtml = (sec.rows || []).map((row) => `
+    <tr>
+      ${row.map((cell, i) => `<td${i === 0 ? ' lang="mt" class="guide-lead-cell"' : ""}>${esc(cell)}</td>`).join("")}
+    </tr>`).join("");
+  const headHtml = sec.headers
+    ? `<thead><tr>${sec.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>`
+    : "";
+  return `
+    <div class="learn-table-block">
+      <h3 class="learn-subhead">${esc(sec.title)}</h3>
+      ${sec.summary ? `<p class="meta">${esc(sec.summary)}</p>` : ""}
+      ${sec.rows ? `<div class="guide-table-wrap"><table class="guide-table">${headHtml}<tbody>${rowsHtml}</tbody></table></div>` : ""}
+    </div>`;
+}
 
-  const placesHtml = places.length
-    ? `<section class="guide-places-wrap">
-        <h2 class="section-title" style="margin:1.25rem 0 0.75rem;">Postijiet ta' interess f'pajjiżna</h2>
+function guideBlock() {
+  const lesson = state.lesson;
+  const id = lesson.lesson_id;
+  const learn = lesson.learn || null;
+  const guide = lesson.guide || {};
+  const places = lesson.places || [];
+  const entry = loadStore().lessons?.[String(id)];
+  const isDone = Boolean(entry?.learnDone);
+
+  if (!learn) {
+    // Fallback for any future lesson with only legacy guide tables
+    const sectionsHtml = (guide.sections || []).map((sec) => `<section class="dash-card guide-section">${guideTableHtml(sec)}</section>`).join("");
+    return `<div class="guide-stack">${sectionsHtml}</div>`;
+  }
+
+  const renderPlaces = () => places.length
+    ? `<div class="learn-places-block">
+        <h3 class="learn-subhead" lang="mt">Postijiet ta' interess f'pajjiżna</h3>
         <div class="place-grid">
           ${places.map((pl) => `
             <article class="place-card">
               <img class="place-img" src="${esc(pl.image)}" alt="${esc(pl.name)}" loading="lazy">
               <div class="place-body">
-                <h3 class="place-name" lang="mt">${esc(pl.name)}</h3>
+                <h4 class="place-name" lang="mt">${esc(pl.name)}</h4>
                 ${pl.english ? `<p class="meta">${esc(pl.english)}</p>` : ""}
               </div>
             </article>`).join("")}
         </div>
-      </section>`
+      </div>`
     : "";
 
-  return `<div class="guide-stack">${sectionsHtml}${placesHtml}</div>`;
+  const welcomeSlideHtml = () => {
+    const { heading } = splitTitle(lesson.title, id);
+    const goalsHtml = (learn.goals || []).map((g) => `
+      <li><span class="learn-goal-ico" aria-hidden="true">${icon("check", 13)}</span><span>${esc(g)}</span></li>`).join("");
+    return `
+      <section class="learn-card learn-hero-card">
+        <div class="learn-hero-top">
+          <div class="learn-hero-copy">
+            <div class="learn-badges">
+              <span class="learn-pill is-blue">${icon("bookOpen", 13)} Lesson ${id} Walkthrough</span>
+              ${learn.readTime ? `<span class="learn-pill">${esc(learn.readTime)} read</span>` : ""}
+              ${isDone ? `<span class="learn-pill is-green">${icon("check", 12)} Completed</span>` : ""}
+            </div>
+            <h2 class="learn-hero-title">${esc(heading)}</h2>
+            <p class="learn-body">${esc(learn.welcome || "")}</p>
+          </div>
+          ${mascotHtml(learn.mascot || "ganni", "is-lg")}
+        </div>
+        ${goalsHtml ? `
+          <div class="learn-goals-box">
+            <p class="learn-goals-label">What you'll learn in this lesson</p>
+            <ul class="learn-goals">${goalsHtml}</ul>
+          </div>` : ""}
+      </section>`;
+  };
+
+  const teachSlideHtml = (step) => {
+    const patternsHtml = (step.patterns || []).length
+      ? `<div class="learn-patterns">
+          ${step.patterns.map((p) => {
+            const ph = state.showPhonetics ? `<span class="learn-ph">${esc(toPhonetic(p.result))}</span>` : "";
+            return `
+              <div class="learn-pattern-card">
+                <span class="learn-pattern-left">${esc(p.left)}</span>
+                <strong class="learn-pattern-res" lang="mt">${esc(p.result)}</strong>
+                ${ph}
+                ${p.note ? `<span class="learn-pattern-note">${esc(p.note)}</span>` : ""}
+              </div>`;
+          }).join("")}
+        </div>`
+      : "";
+
+    const phrasesHtml = (step.phrases || []).length
+      ? `<div class="learn-phrases">
+          ${step.phrases.map((ph) => {
+            const phon = state.showPhonetics ? `<span class="learn-ph">${esc(toPhonetic(ph.mt))}</span>` : "";
+            return `
+              <div class="learn-phrase-card">
+                <div class="learn-phrase-main">
+                  <strong class="learn-phrase-mt" lang="mt">${esc(ph.mt)}</strong>
+                  ${phon}
+                  <span class="learn-phrase-en">${esc(ph.en)}</span>
+                </div>
+                ${ph.tip ? `<p class="learn-phrase-tip">${esc(ph.tip)}</p>` : ""}
+              </div>`;
+          }).join("")}
+        </div>`
+      : "";
+
+    const tablesHtml = (step.guideSectionIndices || [])
+      .map((idx) => guideTableHtml((guide.sections || [])[idx]))
+      .join("");
+
+    const tipHtml = step.tip
+      ? `<div class="learn-tip-box"><strong>Coach Tip</strong><p>${esc(step.tip)}</p></div>`
+      : "";
+
+    return `
+      <section class="learn-card">
+        ${step.kicker ? `<p class="kicker learn-kicker">${esc(step.kicker)}</p>` : ""}
+        <h2 class="learn-step-title">${esc(step.title)}</h2>
+        ${step.body ? `<p class="learn-body">${esc(step.body)}</p>` : ""}
+        ${patternsHtml}
+        ${phrasesHtml}
+        ${tipHtml}
+        ${tablesHtml}
+        ${step.showPlaces ? renderPlaces() : ""}
+      </section>`;
+  };
+
+  const warmupSlideHtml = () => {
+    const warmups = learn.warmup || [];
+    const qsHtml = warmups.map((q, qi) => {
+      const qKey = `${id}:${qi}`;
+      const picked = state.warmupPicked[qKey];
+      const answered = picked != null;
+      const isRight = answered && picked === q.answer;
+      const opts = (q.options || []).map((opt) => {
+        let cls = "learn-warmup-opt";
+        if (answered) {
+          if (opt === q.answer) cls += " is-right";
+          else if (opt === picked) cls += " is-try";
+          else cls += " is-muted";
+        }
+        return `<button type="button" class="${cls}" data-action="learn-warmup" data-wkey="${esc(qKey)}" data-opt="${esc(opt)}">${esc(opt)}</button>`;
+      }).join("");
+      const fb = answered
+        ? `<p class="learn-warmup-fb ${isRight ? "is-right" : "is-try"}">${isRight ? esc(q.explain) : `Close! The answer is <strong>${esc(q.answer)}</strong>. ${esc(q.explain)}`}</p>`
+        : "";
+      return `
+        <div class="learn-warmup-q">
+          <p class="learn-warmup-prompt">${qi + 1}. ${esc(q.prompt)}</p>
+          <div class="learn-warmup-opts">${opts}</div>
+          ${fb}
+        </div>`;
+    }).join("");
+
+    return `
+      <section class="learn-card">
+        <p class="kicker learn-kicker">Zero-Pressure Warm-Up</p>
+        <h2 class="learn-step-title">Quick Check Before You Practice</h2>
+        <p class="learn-body">Try these two quick taps — unscored, just to lock in what you just learned.</p>
+        <div class="learn-warmup-list">${qsHtml}</div>
+      </section>
+      <section class="learn-card learn-handoff">
+        <div class="learn-handoff-top">
+          ${mascotHtml("klara", "is-md")}
+          <div>
+            <p class="kicker">Prosit! Lesson complete</p>
+            <h2 class="learn-step-title">Ready to practice Lesson ${id}?</h2>
+            <p class="learn-body">Start with Flashcards to lock in the vocabulary, then breeze through Choices, Blanks, Reading, and Translation.${state.learnXpToast ? ' <strong class="learn-xp-tag">+10 XP earned!</strong>' : ""}</p>
+          </div>
+        </div>
+        <div class="learn-handoff-actions">
+          <button type="button" class="btn btn-primary" data-action="learn-finish" data-next="#/lesson/${id}/cards">
+            <span>${isDone ? "Practice with Cards" : "Mark Learned (+10 XP) & Start Cards"}</span> ${icon("arrowRight", 15)}
+          </button>
+          <div class="learn-quick-jumps">
+            <a class="learn-jump-link" href="#/lesson/${id}/mcq">Choices</a>
+            <a class="learn-jump-link" href="#/lesson/${id}/blanks">Blanks</a>
+            <a class="learn-jump-link" href="#/lesson/${id}/reading">Reading</a>
+            <a class="learn-jump-link" href="#/lesson/${id}/translate">Translation</a>
+          </div>
+        </div>
+      </section>`;
+  };
+
+  const slides = [
+    { label: "Intro", html: welcomeSlideHtml() },
+    ...(learn.steps || []).map((s, i) => ({ label: `Part ${i + 1}`, html: teachSlideHtml(s) })),
+    { label: "Warm-Up", html: warmupSlideHtml() },
+  ];
+
+  const isAllMode = state.learnMode === "all";
+  const stepIdx = Math.max(0, Math.min(slides.length - 1, state.learnStep || 0));
+  const pct = Math.round(((stepIdx + 1) / slides.length) * 100);
+
+  const modeSwitch = `
+    <div class="learn-mode-switch" role="group" aria-label="Lesson view mode">
+      <button type="button" class="learn-mode-btn${!isAllMode ? " is-active" : ""}" data-action="learn-mode" data-mode="steps" aria-pressed="${!isAllMode ? "true" : "false"}">Step-by-step</button>
+      <button type="button" class="learn-mode-btn${isAllMode ? " is-active" : ""}" data-action="learn-mode" data-mode="all" aria-pressed="${isAllMode ? "true" : "false"}">Full lesson</button>
+    </div>`;
+
+  if (isAllMode) {
+    return `
+      <div class="learn-wrap">
+        <div class="learn-topbar">
+          <p class="kicker" style="margin:0;">Full Lesson · ${slides.length} parts</p>
+          ${modeSwitch}
+        </div>
+        <div class="learn-all-stack">
+          ${slides.map((s) => s.html).join("")}
+        </div>
+      </div>`;
+  }
+
+  const dots = slides.map((s, i) => `
+    <button type="button" class="learn-step-pill${i === stepIdx ? " is-active" : ""}${i < stepIdx ? " is-seen" : ""}" data-action="learn-goto" data-step="${i}" aria-current="${i === stepIdx ? "step" : "false"}">
+      ${esc(s.label)}
+    </button>`).join("");
+
+  const isFirst = stepIdx === 0;
+  const isLast = stepIdx === slides.length - 1;
+
+  const navDock = isLast
+    ? `<div class="learn-dock dock">
+        <button type="button" class="btn" data-action="learn-prev">← Back</button>
+      </div>`
+    : `<div class="learn-dock dock">
+        ${isFirst ? `<span></span>` : `<button type="button" class="btn" data-action="learn-prev">← Back</button>`}
+        <button type="button" class="btn btn-primary" data-action="learn-next" data-total="${slides.length}">
+          <span>${isFirst ? "Start Lesson" : "Next"}</span> ${icon("arrowRight", 15)}
+        </button>
+      </div>`;
+
+  return `
+    <div class="learn-wrap">
+      <div class="learn-topbar">
+        <div class="learn-steps-nav" role="tablist" aria-label="Lesson steps">${dots}</div>
+        ${modeSwitch}
+      </div>
+      <div class="dash-bar learn-progress-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
+      <div class="learn-stage">${slides[stepIdx].html}</div>
+      ${navDock}
+    </div>`;
 }
 
 function faceControl() {
@@ -3280,6 +3560,71 @@ function onClick(event) {
     flipCard();
     return;
   }
+  if (action === "open-signup") {
+    state.signupOpen = true;
+    if (state.deleteState === "done") state.deleteState = "idle";
+    render({ focus: "#first-name" });
+    return;
+  }
+  if (action === "close-signup") {
+    state.signupOpen = false;
+    render();
+    return;
+  }
+  if (action === "close-signup-backdrop") {
+    if (event.target === el) {
+      state.signupOpen = false;
+      render();
+    }
+    return;
+  }
+  if (action === "dismiss-signup") {
+    state.signupDismissed = true;
+    render();
+    return;
+  }
+  if (action === "learn-next") {
+    const total = Number(el.dataset.total) || 1;
+    state.learnStep = Math.min(total - 1, (state.learnStep || 0) + 1);
+    if (state.learnStep === total - 1 && state.lesson?.lesson_id) {
+      state.learnXpToast = markLearnDone(state.lesson.lesson_id);
+    }
+    state.resetMainScroll = true;
+    render();
+    return;
+  }
+  if (action === "learn-prev") {
+    state.learnStep = Math.max(0, (state.learnStep || 0) - 1);
+    state.resetMainScroll = true;
+    render();
+    return;
+  }
+  if (action === "learn-goto") {
+    state.learnStep = Number(el.dataset.step) || 0;
+    state.resetMainScroll = true;
+    render();
+    return;
+  }
+  if (action === "learn-mode") {
+    state.learnMode = el.dataset.mode === "all" ? "all" : "steps";
+    render();
+    return;
+  }
+  if (action === "learn-warmup") {
+    const wkey = el.dataset.wkey;
+    const opt = el.dataset.opt;
+    if (wkey && opt != null) {
+      state.warmupPicked[wkey] = opt;
+      render();
+    }
+    return;
+  }
+  if (action === "learn-finish") {
+    if (state.lesson?.lesson_id) markLearnDone(state.lesson.lesson_id);
+    const nextHref = el.dataset.next || `#/lesson/${state.lesson?.lesson_id || 1}/cards`;
+    location.hash = nextHref;
+    return;
+  }
   if (action === "toggle-bubble") {
     const key = el.dataset.key;
     if (key) {
@@ -3520,6 +3865,11 @@ function onSubmit(event) {
 }
 
 function onKeydown(event) {
+  if (event.key === "Escape" && state.signupOpen) {
+    state.signupOpen = false;
+    render();
+    return;
+  }
   if (event.metaKey || event.ctrlKey || event.altKey) return;
   const typing = event.target.closest("input, textarea");
   const quiz = state.quiz;
@@ -3725,6 +4075,7 @@ async function createRecord(form, source) {
     }
     state.remoteScores = null;
     state.deleteState = "idle";
+    state.signupOpen = false;
     if (source === "result" && state.quiz) state.quiz.record = { mode: "saved", error: "" };
   } catch (error) {
     if (!state.account) state.account = null;
@@ -3824,7 +4175,7 @@ function recordStatusHtml() {
 }
 
 function progressRecordForm() {
-  if (!cloudConfig() || state.account || state.deleteState === "done") return "";
+  if (!cloudConfig() || state.account || state.deleteState === "done" || state.signupOpen) return "";
   const error = typeof state.deleteState === "string" && !["idle", "saving"].includes(state.deleteState)
     ? state.deleteState
     : "";
@@ -3834,11 +4185,12 @@ function progressRecordForm() {
   return `
     <section class="record">
       <form data-action="record-progress" autocomplete="on">
-        <p class="kicker">Optional record</p>
-        <h2 class="record-title">Keep a record of these scores?</h2>
+        <p class="kicker">Track your progress</p>
+        <h2 class="record-title">Sign up to save your progress</h2>
+        <p class="signup-modal-lede">If you want to keep track of your progress throughout the course of your learning, sign up.</p>
         ${consentFields(error)}
         <div class="actions">
-          <button class="btn btn-primary" type="submit" data-record-save disabled>Save my record</button>
+          <button class="btn btn-primary" type="submit" data-record-save disabled>Sign up</button>
         </div>
       </form>
     </section>`;
