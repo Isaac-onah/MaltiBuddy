@@ -744,6 +744,7 @@ const ICONS = {
   globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
   briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
   flame: '<path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/>',
+  keyboard: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h.01M12 13h.01M16 13h.01M7 16h10"/>',
 };
 
 const TOPIC_META = {
@@ -1915,12 +1916,26 @@ function sentenceHtml(sentence, filled) {
   const parts = String(sentence).split("___");
   const gap = filled
     ? `<span class="gap is-filled">${esc(filled)}</span>`
-    : `<span class="gap"><span class="sr">blank</span></span>`;
+    : `<span class="gap" data-live-gap><span class="sr">blank</span></span>`;
   return `<p class="sentence" id="prompt" tabindex="-1" lang="mt">${parts.map((part) => esc(part)).join(gap)}</p>`;
 }
 
+function syncLiveGap(raw) {
+  const gap = document.querySelector("[data-live-gap]");
+  if (!gap) return;
+  const text = String(raw || "").trim();
+  if (text) {
+    gap.textContent = text;
+    gap.classList.add("is-typing");
+  } else {
+    gap.innerHTML = '<span class="sr">blank</span>';
+    gap.classList.remove("is-typing");
+  }
+}
+
 function textHtml(item, quiz) {
-  const prompt = item.sentence
+  const isBlank = Boolean(item.sentence);
+  const prompt = isBlank
     ? `${sentenceHtml(item.sentence, quiz.checked ? item.displayAnswer : "")}${item.hint ? `<p class="hint">Hint · ${esc(item.hint)}</p>` : ""}`
     : `<p class="prompt" id="prompt" tabindex="-1" lang="${item.promptLang || "en"}">${esc(item.prompt)}</p>`;
 
@@ -1934,15 +1949,28 @@ function textHtml(item, quiz) {
     response = `<div class="feedback ${right ? "is-right" : "is-wrong"}" role="status" tabindex="-1">${body}</div>
       <div class="actions dock"><button type="button" class="btn btn-primary" data-action="next">${last ? "See result" : "Next"}</button></div>`;
   } else {
-    const malteseKeys = (item.lang || "mt") === "mt"
-      ? `<div class="exercise-keys" role="group" aria-label="Insert Maltese character">
-          ${["ċ", "ġ", "għ", "ħ", "ż"].map((k) => `<button type="button" class="letter-pill" data-action="answer-key" data-key="${k}">${k}</button>`).join("")}
+    const isMaltese = (item.lang || "mt") === "mt";
+    const fieldHeading = isBlank
+      ? "Type the missing word"
+      : (isMaltese ? "Type your answer in Maltese" : "Type your answer in English");
+    const placeholder = isBlank
+      ? (isMaltese ? "Type the missing Maltese word…" : "Type the missing word…")
+      : (isMaltese ? "Type your Maltese answer…" : "Type your English answer…");
+    const malteseKeys = isMaltese
+      ? `<div class="kbd-helper" role="group" aria-label="Maltese keyboard helper">
+          <div class="kbd-helper-head">
+            <span class="kbd-helper-title">${icon("keyboard", 14)} Maltese keyboard helper</span>
+            <span class="kbd-helper-sub">Tap a key to insert a letter if your keyboard doesn't have it</span>
+          </div>
+          <div class="kbd-helper-keys">
+            ${["ċ", "ġ", "ħ", "ż", "à", "è"].map((k) => `<button type="button" class="kbd-key" data-action="answer-key" data-key="${k}" aria-label="Insert letter ${k}">${k}</button>`).join("")}
+          </div>
         </div>`
       : "";
     response = `
-      <form data-action="check-text" autocomplete="off">
-        <label class="field-label" for="answer">Your answer</label>
-        <input id="answer" name="answer" class="answer-input" lang="${item.lang || "mt"}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="80">
+      <form class="answer-form" data-action="check-text" autocomplete="off">
+        <label class="field-label answer-field-label" for="answer">${icon("keyboard", 14)} <span>${fieldHeading}</span></label>
+        <input id="answer" name="answer" class="answer-input" placeholder="${esc(placeholder)}" lang="${item.lang || "mt"}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="80">
         ${malteseKeys}
         ${quiz.note ? `<p class="form-note">${esc(quiz.note)}</p>` : ""}
         <div class="actions dock"><button type="button" class="btn btn-primary" onclick="this.form.requestSubmit()">Check</button></div>
@@ -2509,7 +2537,7 @@ function declensionHtml(topic) {
           <div class="animal-row"><dt>${esc(l2)}</dt><dd lang="mt">${esc(item.c2)}</dd></div>
           <div class="animal-row"><dt>${esc(l3)}</dt><dd lang="mt">${esc(item.c3)}</dd></div>
         </dl>
-        ${item.note ? `<p class="form-note">${esc(item.note)}</p>` : ""}
+        ${item.note ? `<p class="ref-form-note">${esc(item.note)}</p>` : ""}
       </article>`;
   }).join("");
   return `<div class="animal-grid">${cards}</div>`;
@@ -3161,6 +3189,10 @@ function onClick(event) {
       input.value = input.value.slice(0, start) + ch + input.value.slice(end);
       input.focus();
       input.setSelectionRange(start + ch.length, start + ch.length);
+      syncLiveGap(input.value);
+      input.classList.remove("is-inserted");
+      void input.offsetWidth;
+      input.classList.add("is-inserted");
       if (state.quiz?.note) {
         state.quiz.note = "";
         document.querySelector(".form-note")?.remove();
@@ -3700,6 +3732,11 @@ async function boot() {
   }
 }
 
+document.addEventListener("mousedown", (event) => {
+  if (event.target.closest("[data-action='answer-key']")) {
+    event.preventDefault();
+  }
+});
 document.addEventListener("click", onClick);
 document.addEventListener("submit", onSubmit);
 document.addEventListener("keydown", onKeydown);
@@ -3712,6 +3749,10 @@ document.addEventListener("input", (event) => {
   if (event.target.name === "gdpr") {
     const button = event.target.form?.querySelector("[data-record-save]");
     if (button) button.disabled = !event.target.checked;
+    return;
+  }
+  if (event.target.id === "answer") {
+    syncLiveGap(event.target.value);
     return;
   }
   if (event.target.id === "ref-find") {
