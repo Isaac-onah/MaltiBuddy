@@ -514,6 +514,13 @@ function parseHash() {
   if (parts[0] === "progress") return { view: "progress" };
   if (parts[0] === "settings") return { view: "settings" };
   if (parts[0] === "mistakes") return { view: "mistakes" };
+  if (parts[0] === "play") {
+    return {
+      view: "play",
+      level: /^\d+$/.test(parts[1] || "") ? Number(parts[1]) : 0,
+      stage: /^\d+$/.test(parts[2] || "") ? Number(parts[2]) : 0,
+    };
+  }
   if (parts[0] === "reference") {
     return {
       view: "reference",
@@ -632,10 +639,24 @@ async function syncRoute() {
     return;
   }
   const token = ++routeToken;
-  const key = `${route.view}:${route.lessonId || ""}:${route.section || ""}:${route.topic || ""}:${route.anchor || ""}`;
+  const key = `${route.view}:${route.lessonId || ""}:${route.section || ""}:${route.topic || ""}:${route.anchor || ""}:${route.level || ""}:${route.stage || ""}`;
   const changed = key !== state.routeKey;
   state.routeKey = key;
   state.route = route;
+
+  if (route.view === "play") {
+    await window.LuzzuGames?.ensureLoaded();
+    if (token !== routeToken) return;
+    if (route.level && route.stage && changed) {
+      window.LuzzuGames?.startStage(route.level, route.stage);
+    }
+    if (changed) {
+      window.scrollTo(0, 0);
+      state.resetMainScroll = true;
+    }
+    render();
+    return;
+  }
 
   if (route.view === "lesson") {
     const cached = lessonCache.has(route.lessonId);
@@ -697,6 +718,12 @@ async function syncRoute() {
 function setTitle() {
   if (state.route.view === "progress") {
     document.title = "Progress · Luzzu";
+    return;
+  }
+  if (state.route.view === "play") {
+    document.title = state.route.level
+      ? `Level ${state.route.level} Stage ${state.route.stage} · Play · Luzzu`
+      : "Play · Luzzu";
     return;
   }
   if (state.route.view === "settings") {
@@ -768,6 +795,7 @@ const ICONS = {
   briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
   flame: '<path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/>',
   keyboard: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h.01M12 13h.01M16 13h.01M7 16h10"/>',
+  gamepad: '<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/>',
 };
 
 const TOPIC_META = {
@@ -855,9 +883,9 @@ function dashLeftNavHtml(activeView) {
       <nav class="dash-menu">
         ${item("#/", "home", "home", "Dashboard", "Home")}
         ${item(quickHref, "lesson", "book", "Lessons")}
+        ${item("#/play", "play", "gamepad", "Play")}
         ${item("#/reference", "reference", "bookOpen", "Reference")}
         ${item("#/progress", "progress", "chart", "Progress")}
-        <a class="mobile-only-nav" href="#/settings"${activeView === "settings" ? ' aria-current="page"' : ""}>${icon("user", 18)}<span>Profile</span></a>
       </nav>
       <div class="dash-nav-foot">
         <a class="nav-profile" href="#/settings"${activeView === "settings" ? ' aria-current="page"' : ""}>
@@ -1223,6 +1251,20 @@ function homeHtml() {
       </a>`
     : "";
 
+  const gameSum = window.LuzzuGames?.summary ? window.LuzzuGames.summary() : { cleared: 0, totalStages: 48, next: { level: 1, stage: 1, title: "First Greetings" } };
+  const playBanner = `
+    <a class="play-banner" href="#/play">
+      <div class="play-banner-left">
+        ${mascotHtml("zuzu", "is-sm")}
+        <div>
+          <span class="play-banner-kicker">${icon("gamepad", 13)} Island Arcade · 16 Levels (48 Stages)</span>
+          <strong>Play Maltese Games · Level ${gameSum.next.level} Stage ${gameSum.next.stage}</strong>
+          <p class="meta">Chat sentence builders, drag-and-cancel pairs, body anatomy labeling &amp; Malta place matches · ${gameSum.cleared}/${gameSum.totalStages} cleared</p>
+        </div>
+      </div>
+      <span class="play-banner-cta">Play Now ${icon("arrowRight", 14)}</span>
+    </a>`;
+
   return shell(`
     <div class="page-head">
       <div>
@@ -1238,6 +1280,7 @@ function homeHtml() {
       <div class="dash-hero">${previewWidgetHtml()}</div>
       ${continueCardHtml(lessons)}
     </section>
+    ${playBanner}
     ${mistakeBanner}
     <div class="dash-section-head">
       <h2 class="section-title">All lessons</h2>
@@ -3322,6 +3365,7 @@ function render(options = {}) {
   } else if (state.route.view === "progress") html = progressHtml();
   else if (state.route.view === "settings") html = settingsHtml();
   else if (state.route.view === "mistakes") html = mistakesHtml();
+  else if (state.route.view === "play") html = window.LuzzuGames ? window.LuzzuGames.renderView() : homeHtml();
   else if (state.route.view === "reference") html = referenceHtml();
   else if (state.route.view === "lesson") html = lessonHtml();
   else html = homeHtml();
@@ -3558,6 +3602,9 @@ function onClick(event) {
   const action = el.dataset.action;
   if (action === "flip") {
     flipCard();
+    return;
+  }
+  if (action.startsWith("game-") && window.LuzzuGames?.handleAction(action, el)) {
     return;
   }
   if (action === "open-signup") {
@@ -4277,6 +4324,7 @@ async function boot() {
       fetch("data/config.json"),
       fetch("data/reference.json?v=36", { cache: "no-store" }),
       fetch("data/glossary.json?v=1", { cache: "no-store" }).catch(() => ({ ok: false })),
+      window.LuzzuGames?.ensureLoaded().catch(() => null),
     ]);
     if (!indexResponse.ok) throw new Error("index");
     state.index = await indexResponse.json();

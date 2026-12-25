@@ -1,0 +1,3905 @@
+{
+  "levelsPerLesson": 2,
+  "maxLevels": 200,
+  "levels": [
+    {
+      "level": 1,
+      "lesson": 1,
+      "title": "First Greetings",
+      "subtitle": "Hello, names & polite replies",
+      "mascot": "david",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Say Hello",
+          "rounds": [
+            {
+              "type": "word-bank-en",
+              "char": "david",
+              "say": "Ħelow, jien David",
+              "answer": [
+                "Hello",
+                "I",
+                "am",
+                "David"
+              ],
+              "distractors": [
+                "you",
+                "from",
+                "good"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "mark",
+              "say": "What is your name?",
+              "answer": [
+                "Int",
+                "x'jismek?"
+              ],
+              "distractors": [
+                "minn",
+                "fejn",
+                "narak"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Drag each English word onto its Maltese match",
+              "pairs": [
+                {
+                  "mt": "Bonġu",
+                  "en": "Good morning"
+                },
+                {
+                  "mt": "Iva",
+                  "en": "Yes"
+                },
+                {
+                  "mt": "Le",
+                  "en": "No"
+                },
+                {
+                  "mt": "Grazzi",
+                  "en": "Thank you"
+                },
+                {
+                  "mt": "Narak",
+                  "en": "See you"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "david",
+              "say": "Għandi pjaċir Mark",
+              "answer": [
+                "Nice",
+                "to",
+                "meet",
+                "you",
+                "Mark"
+              ],
+              "distractors": [
+                "goodbye",
+                "from",
+                "school"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "Where Are You From?",
+          "rounds": [
+            {
+              "type": "word-bank-en",
+              "char": "mark",
+              "say": "Int minn fejn int?",
+              "answer": [
+                "Where",
+                "are",
+                "you",
+                "from?"
+              ],
+              "distractors": [
+                "who",
+                "what",
+                "today"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "david",
+              "say": "I am from Mellieħa",
+              "answer": [
+                "Jien",
+                "mill-Mellieħa"
+              ],
+              "distractors": [
+                "fil-brejk",
+                "għada",
+                "ħafna"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Match the classroom conversation words",
+              "pairs": [
+                {
+                  "mt": "l-iskola",
+                  "en": "the school"
+                },
+                {
+                  "mt": "ġdid",
+                  "en": "new"
+                },
+                {
+                  "mt": "għada",
+                  "en": "tomorrow"
+                },
+                {
+                  "mt": "tajjeb ħafna",
+                  "en": "very good"
+                },
+                {
+                  "mt": "bil-Malti",
+                  "en": "in Maltese"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "mark",
+              "say": "See you tomorrow!",
+              "answer": [
+                "Narak",
+                "għada!"
+              ],
+              "distractors": [
+                "Bonġu",
+                "ħelow",
+                "iva"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Schoolyard Chat",
+          "rounds": [
+            {
+              "type": "word-bank-en",
+              "char": "mark",
+              "say": "Jien Ingliż",
+              "answer": [
+                "I",
+                "am",
+                "English"
+              ],
+              "distractors": [
+                "Maltese",
+                "new",
+                "here"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "david",
+              "say": "Yes, very good",
+              "answer": [
+                "Iva,",
+                "tajjeb",
+                "ħafna"
+              ],
+              "distractors": [
+                "le",
+                "narak",
+                "fejn"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Cancel all 5 greeting pairs",
+              "pairs": [
+                {
+                  "mt": "Ħelow",
+                  "en": "Hello"
+                },
+                {
+                  "mt": "X'jismek?",
+                  "en": "What's your name?"
+                },
+                {
+                  "mt": "Għandi pjaċir",
+                  "en": "Nice to meet you"
+                },
+                {
+                  "mt": "Narak għada",
+                  "en": "See you tomorrow"
+                },
+                {
+                  "mt": "Jien",
+                  "en": "I / I am"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "david",
+              "say": "Niltaqgħu fil-brejk għada?",
+              "answer": [
+                "Shall",
+                "we",
+                "meet",
+                "during",
+                "break",
+                "tomorrow?"
+              ],
+              "distractors": [
+                "school",
+                "bench",
+                "today"
+              ],
+              "hint": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "lesson": 1,
+      "title": "Maltese Letters & Sounds",
+      "subtitle": "Spot dotted & special letters",
+      "mascot": "ganni",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Vowels vs. Consonants",
+          "rounds": [
+            {
+              "type": "sort-bins",
+              "title": "Sort the Maltese Alphabet",
+              "prompt": "Drag or tap each letter into Vowels (6) or Special Consonants",
+              "bins": [
+                "Vowels",
+                "Special Consonants"
+              ],
+              "items": [
+                {
+                  "word": "ie",
+                  "bin": 0,
+                  "explain": "ie counts as 1 of the 6 Maltese vowels"
+                },
+                {
+                  "word": "ħ",
+                  "bin": 1,
+                  "explain": "ħ is a breathy consonant"
+                },
+                {
+                  "word": "a",
+                  "bin": 0,
+                  "explain": "a is a vowel"
+                },
+                {
+                  "word": "għ",
+                  "bin": 1,
+                  "explain": "għ counts as 1 single consonant"
+                },
+                {
+                  "word": "ċ",
+                  "bin": 1,
+                  "explain": "ċ sounds like 'ch'"
+                },
+                {
+                  "word": "u",
+                  "bin": 0,
+                  "explain": "u is a vowel"
+                }
+              ]
+            },
+            {
+              "type": "drag-match",
+              "title": "Match these tricky sound words",
+              "pairs": [
+                {
+                  "mt": "żrinġ",
+                  "en": "frog"
+                },
+                {
+                  "mt": "zokkor",
+                  "en": "sugar"
+                },
+                {
+                  "mt": "ġiraffa",
+                  "en": "giraffe"
+                },
+                {
+                  "mt": "gremxula",
+                  "en": "lizard"
+                },
+                {
+                  "mt": "ħobż",
+                  "en": "bread"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "ganni",
+              "say": "I prefer Maltese",
+              "answer": [
+                "Nippreferi",
+                "bil-Malti"
+              ],
+              "distractors": [
+                "bl-Ingliż",
+                "narak",
+                "skola"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "Visual Animal Sounds",
+          "rounds": [
+            {
+              "type": "visual-match",
+              "title": "Match the Maltese animal to its picture",
+              "prompt": "Drag each Maltese word onto the matching animal!",
+              "items": [
+                {
+                  "mt": "ġiraffa",
+                  "en": "giraffe",
+                  "img": "assets/animals/giraff.png"
+                },
+                {
+                  "mt": "gremxula",
+                  "en": "lizard",
+                  "img": "assets/animals/gremxula.png"
+                },
+                {
+                  "mt": "għasfur",
+                  "en": "bird",
+                  "img": "assets/animals/ghasfur.png"
+                },
+                {
+                  "mt": "fenek",
+                  "en": "rabbit",
+                  "img": "assets/animals/fenek.png"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "mark",
+              "say": "Ma tantx naf nitkellem bil-Malti",
+              "answer": [
+                "I",
+                "don't",
+                "speak",
+                "much",
+                "Maltese"
+              ],
+              "distractors": [
+                "English",
+                "good",
+                "school"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Match polite everyday words",
+              "pairs": [
+                {
+                  "mt": "jekk jogħġbok",
+                  "en": "please"
+                },
+                {
+                  "mt": "skużani",
+                  "en": "excuse me"
+                },
+                {
+                  "mt": "ta' xejn",
+                  "en": "you're welcome"
+                },
+                {
+                  "mt": "kif int?",
+                  "en": "how are you?"
+                },
+                {
+                  "mt": "grazzi ħafna",
+                  "en": "thank you very much"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Lesson 1 Boss",
+          "rounds": [
+            {
+              "type": "sort-bins",
+              "title": "Dotted vs. Plain Sound Sorter",
+              "prompt": "Sort words with dotted (ġ/ż) vs. plain (g/z) sounds",
+              "bins": [
+                "Dotted (ġ / ż)",
+                "Plain (g / z)"
+              ],
+              "items": [
+                {
+                  "word": "żrinġ",
+                  "bin": 0,
+                  "explain": "Buzzing 'z' like zoo"
+                },
+                {
+                  "word": "zokkor",
+                  "bin": 1,
+                  "explain": "Sharp 'ts' like pizza"
+                },
+                {
+                  "word": "ġiraffa",
+                  "bin": 0,
+                  "explain": "Soft 'j' like jam"
+                },
+                {
+                  "word": "gremxula",
+                  "bin": 1,
+                  "explain": "Hard 'g' like go"
+                },
+                {
+                  "word": "żewġ",
+                  "bin": 0,
+                  "explain": "Buzzing 'z' (two)"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "david",
+              "say": "Are you new at this school?",
+              "answer": [
+                "Inti",
+                "ġdid",
+                "f'din",
+                "l-iskola?"
+              ],
+              "distractors": [
+                "għada",
+                "minn",
+                "ħafna"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "mark",
+              "say": "Nippreferi nitkellmu bil-Malti",
+              "answer": [
+                "I",
+                "prefer",
+                "we",
+                "speak",
+                "in",
+                "Maltese"
+              ],
+              "distractors": [
+                "English",
+                "tomorrow",
+                "hello"
+              ],
+              "hint": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "lesson": 2,
+      "title": "Meet the Family",
+      "subtitle": "Parents, siblings & possessives",
+      "mascot": "klara",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "My Close Family",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match the Maltese family words",
+              "pairs": [
+                {
+                  "mt": "ommi",
+                  "en": "my mother"
+                },
+                {
+                  "mt": "missieri",
+                  "en": "my father"
+                },
+                {
+                  "mt": "ħija",
+                  "en": "my brother"
+                },
+                {
+                  "mt": "oħti",
+                  "en": "my sister"
+                },
+                {
+                  "mt": "jien",
+                  "en": "me / I"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "klara",
+              "say": "Ommi jisimha Marija",
+              "answer": [
+                "My",
+                "mother's",
+                "name",
+                "is",
+                "Marija"
+              ],
+              "distractors": [
+                "father",
+                "sister",
+                "brother"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "david",
+              "say": "My family",
+              "answer": [
+                "Il-familja",
+                "tiegħi"
+              ],
+              "distractors": [
+                "missieri",
+                "in-nanna",
+                "kelb"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "klara",
+              "say": "Għandi oħti ikbar minni",
+              "answer": [
+                "I",
+                "have",
+                "an",
+                "older",
+                "sister"
+              ],
+              "distractors": [
+                "younger",
+                "brother",
+                "dog"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "Extended Family & Pets",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match grandparents, aunts, uncles & cousins",
+              "pairs": [
+                {
+                  "mt": "in-nannu",
+                  "en": "the grandfather"
+                },
+                {
+                  "mt": "in-nanna",
+                  "en": "the grandmother"
+                },
+                {
+                  "mt": "iz-ziju",
+                  "en": "the uncle"
+                },
+                {
+                  "mt": "iz-zija",
+                  "en": "the aunt"
+                },
+                {
+                  "mt": "il-kuġina",
+                  "en": "the female cousin"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "klara",
+              "say": "Her name is Caroline",
+              "answer": [
+                "Jisimha",
+                "Caroline"
+              ],
+              "distractors": [
+                "Jismu",
+                "Ommi",
+                "Għandi"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "david",
+              "say": "Għandna kelb jismu Niko",
+              "answer": [
+                "We",
+                "have",
+                "a",
+                "dog",
+                "named",
+                "Niko"
+              ],
+              "distractors": [
+                "cat",
+                "brother",
+                "house"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "david",
+              "say": "I am ten years old",
+              "answer": [
+                "Għandi",
+                "għaxar",
+                "snin"
+              ],
+              "distractors": [
+                "erba'",
+                "sena",
+                "tiegħi"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Family Portraits Match",
+          "rounds": [
+            {
+              "type": "visual-match",
+              "title": "Match each family word to the portrait",
+              "prompt": "Drag the Maltese word onto the right family member!",
+              "items": [
+                {
+                  "mt": "nannu",
+                  "en": "grandfather",
+                  "img": "assets/ref/fam-nannu.jpg"
+                },
+                {
+                  "mt": "nanna",
+                  "en": "grandmother",
+                  "img": "assets/ref/fam-nanna.jpg"
+                },
+                {
+                  "mt": "missier",
+                  "en": "father",
+                  "img": "assets/ref/fam-missier.jpg"
+                },
+                {
+                  "mt": "omm",
+                  "en": "mother",
+                  "img": "assets/ref/fam-omm.jpg"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "klara",
+              "say": "Aħna noqgħodu l-Mellieħa",
+              "answer": [
+                "We",
+                "live",
+                "in",
+                "Mellieħa"
+              ],
+              "distractors": [
+                "school",
+                "Gozo",
+                "work"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "klara",
+              "say": "My father works as a vet",
+              "answer": [
+                "Missieri",
+                "jaħdem",
+                "bħala",
+                "veterinarju"
+              ],
+              "distractors": [
+                "ommi",
+                "skola",
+                "kelb"
+              ],
+              "hint": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "lesson": 2,
+      "title": "The Article Master",
+      "subtitle": "il-, l-, and the 9 Sun Letters",
+      "mascot": "merill",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Moon vs. Vowel Articles",
+          "rounds": [
+            {
+              "type": "sort-bins",
+              "title": "Pick the Right 'The'",
+              "prompt": "Sort each noun into l- (before vowels/għ/h) or il- (normal consonants)",
+              "bins": [
+                "Takes l-",
+                "Takes il-"
+              ],
+              "items": [
+                {
+                  "word": "arblu (mast)",
+                  "bin": 0,
+                  "explain": "Starts with vowel 'a' → l-arblu"
+                },
+                {
+                  "word": "qattusa (cat)",
+                  "bin": 1,
+                  "explain": "Normal consonant 'q' → il-qattusa"
+                },
+                {
+                  "word": "ilsien (tongue)",
+                  "bin": 0,
+                  "explain": "Starts with vowel 'i' → l-ilsien"
+                },
+                {
+                  "word": "kelb (dog)",
+                  "bin": 1,
+                  "explain": "Normal consonant 'k' → il-kelb"
+                },
+                {
+                  "word": "għasfur (bird)",
+                  "bin": 0,
+                  "explain": "Starts with 'għ' → l-għasfur"
+                },
+                {
+                  "word": "familja (family)",
+                  "bin": 1,
+                  "explain": "Normal consonant 'f' → il-familja"
+                }
+              ]
+            },
+            {
+              "type": "drag-match",
+              "title": "Match article phrases",
+              "pairs": [
+                {
+                  "mt": "l-arblu",
+                  "en": "the mast"
+                },
+                {
+                  "mt": "il-qattusa",
+                  "en": "the cat"
+                },
+                {
+                  "mt": "it-tifla",
+                  "en": "the girl"
+                },
+                {
+                  "mt": "in-nanna",
+                  "en": "the grandmother"
+                },
+                {
+                  "mt": "l-iskola",
+                  "en": "the school"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "merill",
+              "say": "The youngest boy",
+              "answer": [
+                "It-tifel",
+                "iż-żgħir"
+              ],
+              "distractors": [
+                "il-tifel",
+                "l-ikbar",
+                "oħti"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "Sun Consonants Challenge",
+          "rounds": [
+            {
+              "type": "sort-bins",
+              "title": "Sun Consonant Sorter",
+              "prompt": "Does this noun assimilate the article (Sun) or keep il- (Moon)?",
+              "bins": [
+                "Sun (it-/in-/ir-/is-/iz-)",
+                "Moon (il-)"
+              ],
+              "items": [
+                {
+                  "word": "tifla → it-tifla",
+                  "bin": 0,
+                  "explain": "t is a sun consonant"
+                },
+                {
+                  "word": "raħal → ir-raħal",
+                  "bin": 0,
+                  "explain": "r is a sun consonant"
+                },
+                {
+                  "word": "kelb → il-kelb",
+                  "bin": 1,
+                  "explain": "k is a moon consonant"
+                },
+                {
+                  "word": "nanna → in-nanna",
+                  "bin": 0,
+                  "explain": "n is a sun consonant"
+                },
+                {
+                  "word": "bieb → il-bieb",
+                  "bin": 1,
+                  "explain": "b is a moon consonant"
+                },
+                {
+                  "word": "dar → id-dar",
+                  "bin": 0,
+                  "explain": "d is a sun consonant"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "klara",
+              "say": "Hi tmur l-iskola sekondarja",
+              "answer": [
+                "She",
+                "goes",
+                "to",
+                "secondary",
+                "school"
+              ],
+              "distractors": [
+                "primary",
+                "he",
+                "village"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "klara",
+              "say": "My brother and my sister",
+              "answer": [
+                "Ħija",
+                "u",
+                "oħti"
+              ],
+              "distractors": [
+                "ommi",
+                "missieri",
+                "nannu"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Lesson 2 Boss",
+          "rounds": [
+            {
+              "type": "visual-match",
+              "title": "Match the extended family portraits",
+              "prompt": "Drag the right Maltese word onto each person!",
+              "items": [
+                {
+                  "mt": "ziju",
+                  "en": "uncle",
+                  "img": "assets/ref/fam-ziju.jpg"
+                },
+                {
+                  "mt": "zija",
+                  "en": "aunt",
+                  "img": "assets/ref/fam-zija.jpg"
+                },
+                {
+                  "mt": "ħu",
+                  "en": "brother",
+                  "img": "assets/ref/fam-hu.jpg"
+                },
+                {
+                  "mt": "oħt",
+                  "en": "sister",
+                  "img": "assets/ref/fam-oht.jpg"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "david",
+              "say": "Il-familja tiegħi għandha erba' persuni",
+              "answer": [
+                "My",
+                "family",
+                "has",
+                "four",
+                "people"
+              ],
+              "distractors": [
+                "ten",
+                "two",
+                "house"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Rapid-fire family & article pairs",
+              "pairs": [
+                {
+                  "mt": "mara tad-dar",
+                  "en": "homemaker"
+                },
+                {
+                  "mt": "f'dar imdaqqsa",
+                  "en": "in a big house"
+                },
+                {
+                  "mt": "ikbar minni",
+                  "en": "older than me"
+                },
+                {
+                  "mt": "iż-żgħir",
+                  "en": "the youngest"
+                },
+                {
+                  "mt": "tar-raħal",
+                  "en": "of the village"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "lesson": 3,
+      "title": "Everyday Particles",
+      "subtitle": "with, of, from, in & inside",
+      "mascot": "marija",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Core Linking Words",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match the 5 essential Maltese particles",
+              "pairs": [
+                {
+                  "mt": "ma'",
+                  "en": "with"
+                },
+                {
+                  "mt": "ta'",
+                  "en": "of"
+                },
+                {
+                  "mt": "minn",
+                  "en": "from"
+                },
+                {
+                  "mt": "ġo",
+                  "en": "inside"
+                },
+                {
+                  "mt": "sa",
+                  "en": "until"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "marija",
+              "say": "Jiena ngħix ma' ommi",
+              "answer": [
+                "I",
+                "live",
+                "with",
+                "my",
+                "mother"
+              ],
+              "distractors": [
+                "father",
+                "from",
+                "inside"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "marija",
+              "say": "Put everything inside a box",
+              "answer": [
+                "Poġġi",
+                "kollox",
+                "ġo",
+                "kaxxa"
+              ],
+              "distractors": [
+                "minn",
+                "sa",
+                "mejda"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "marija",
+              "say": "Dan il-ktieb hu ta' Marija",
+              "answer": [
+                "This",
+                "book",
+                "belongs",
+                "to",
+                "Marija"
+              ],
+              "distractors": [
+                "from",
+                "with",
+                "paper"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "Particle + Article Fusion",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match each particle contraction to its English meaning",
+              "pairs": [
+                {
+                  "mt": "mal-",
+                  "en": "with the"
+                },
+                {
+                  "mt": "tal-",
+                  "en": "of the"
+                },
+                {
+                  "mt": "mill-",
+                  "en": "from the"
+                },
+                {
+                  "mt": "fil-",
+                  "en": "in the"
+                },
+                {
+                  "mt": "bil-",
+                  "en": "with / by the"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "marija",
+              "say": "In the library",
+              "answer": [
+                "Fil-librerija"
+              ],
+              "distractors": [
+                "Mill-librerija",
+                "Tal-librerija",
+                "Mal-ikel"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "marija",
+              "say": "Għandi bżonn karta u lapes",
+              "answer": [
+                "I",
+                "need",
+                "paper",
+                "and",
+                "a",
+                "pencil"
+              ],
+              "distractors": [
+                "book",
+                "table",
+                "box"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "At the Library Counter",
+          "rounds": [
+            {
+              "type": "word-bank-en",
+              "char": "marija",
+              "say": "Tista' ssibli tliet kotba?",
+              "answer": [
+                "Can",
+                "you",
+                "find",
+                "me",
+                "three",
+                "books?"
+              ],
+              "distractors": [
+                "two",
+                "pages",
+                "notes"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "mark",
+              "say": "All good, right with you",
+              "answer": [
+                "Kollox",
+                "sew.",
+                "Daqt",
+                "miegħek."
+              ],
+              "distractors": [
+                "Mela",
+                "grazzi",
+                "hawn"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Match library & numbers vocabulary",
+              "pairs": [
+                {
+                  "mt": "kotba",
+                  "en": "books"
+                },
+                {
+                  "mt": "mejda",
+                  "en": "table"
+                },
+                {
+                  "mt": "paġna",
+                  "en": "page"
+                },
+                {
+                  "mt": "tnax",
+                  "en": "twelve"
+                },
+                {
+                  "mt": "ħamsin",
+                  "en": "fifty"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "lesson": 3,
+      "title": "Contraction Lab",
+      "subtitle": "Sun-letter blends & tricky particles",
+      "mascot": "zuzu",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "More Particles",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match the remaining 5 particles",
+              "pairs": [
+                {
+                  "mt": "bi",
+                  "en": "with / by"
+                },
+                {
+                  "mt": "fi",
+                  "en": "in"
+                },
+                {
+                  "mt": "lil",
+                  "en": "to"
+                },
+                {
+                  "mt": "bħal",
+                  "en": "like"
+                },
+                {
+                  "mt": "għal",
+                  "en": "for"
+                }
+              ]
+            },
+            {
+              "type": "sort-bins",
+              "title": "Particle Contraction Sorter",
+              "prompt": "Does this phrase use fil- / fl- (in) or tal- (of)?",
+              "bins": [
+                "In the (fil- / fl- / fix-)",
+                "Of the (tal- / tad- / tar-)"
+              ],
+              "items": [
+                {
+                  "word": "fil-librerija",
+                  "bin": 0,
+                  "explain": "in the library"
+                },
+                {
+                  "word": "tar-raħal",
+                  "bin": 1,
+                  "explain": "of the village (sun letter r)"
+                },
+                {
+                  "word": "fix-xemx",
+                  "bin": 0,
+                  "explain": "in the sun (sun letter x)"
+                },
+                {
+                  "word": "tad-dar",
+                  "bin": 1,
+                  "explain": "of the house (sun letter d)"
+                },
+                {
+                  "word": "fl-iskola",
+                  "bin": 0,
+                  "explain": "in the school (vowel i)"
+                },
+                {
+                  "word": "tal-familja",
+                  "bin": 1,
+                  "explain": "of the family"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "marija",
+              "say": "Fifty cents, thank you",
+              "answer": [
+                "Ħamsin",
+                "ċenteżmu,",
+                "grazzi"
+              ],
+              "distractors": [
+                "tnax",
+                "ewro",
+                "sebgħin"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "Sun Blends in Sentences",
+          "rounds": [
+            {
+              "type": "word-bank-en",
+              "char": "marija",
+              "say": "Tista' tpoġġi fuq it-tielet mejda",
+              "answer": [
+                "You",
+                "can",
+                "sit",
+                "at",
+                "the",
+                "third",
+                "table"
+              ],
+              "distractors": [
+                "first",
+                "box",
+                "book"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "marija",
+              "say": "Of course! Wait here",
+              "answer": [
+                "Mela",
+                "le!",
+                "Stenna",
+                "hawn"
+              ],
+              "distractors": [
+                "Kollox",
+                "grazzi",
+                "hemm"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Match sun-assimilated phrases",
+              "pairs": [
+                {
+                  "mt": "fix-xemx",
+                  "en": "in the sun"
+                },
+                {
+                  "mt": "mad-dar",
+                  "en": "with the house"
+                },
+                {
+                  "mt": "tar-raħal",
+                  "en": "of the village"
+                },
+                {
+                  "mt": "bin-numru",
+                  "en": "with the number"
+                },
+                {
+                  "mt": "lix-xufier",
+                  "en": "to the driver"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Lesson 3 Boss",
+          "rounds": [
+            {
+              "type": "word-bank-en",
+              "char": "marija",
+              "say": "Għandi bżonn ftit fotokopji",
+              "answer": [
+                "I",
+                "need",
+                "a",
+                "few",
+                "photocopies"
+              ],
+              "distractors": [
+                "books",
+                "notes",
+                "pencils"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "mark",
+              "say": "Have a good morning",
+              "answer": [
+                "L-għodwa",
+                "t-tajba"
+              ],
+              "distractors": [
+                "Il-ġurnata",
+                "grazzi",
+                "lilek"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Final particle fusion blitz",
+              "pairs": [
+                {
+                  "mt": "għall-ikel",
+                  "en": "for food"
+                },
+                {
+                  "mt": "mal-ikel",
+                  "en": "with food"
+                },
+                {
+                  "mt": "lill-familja",
+                  "en": "to the family"
+                },
+                {
+                  "mt": "mill-Mellieħa",
+                  "en": "from Mellieħa"
+                },
+                {
+                  "mt": "bil-Malti",
+                  "en": "in Maltese"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "lesson": 4,
+      "title": "Pronouns & Pointing",
+      "subtitle": "I, you, he, she, this & that",
+      "mascot": "klara",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Personal Pronouns",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match the personal pronouns",
+              "pairs": [
+                {
+                  "mt": "Jien",
+                  "en": "I"
+                },
+                {
+                  "mt": "Int",
+                  "en": "You (sg.)"
+                },
+                {
+                  "mt": "Hu",
+                  "en": "He"
+                },
+                {
+                  "mt": "Hi",
+                  "en": "She"
+                },
+                {
+                  "mt": "Huma",
+                  "en": "They"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "klara",
+              "say": "Hi tħobb timxi",
+              "answer": [
+                "She",
+                "loves",
+                "to",
+                "walk"
+              ],
+              "distractors": [
+                "He",
+                "they",
+                "swim"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "david",
+              "say": "We live in Malta",
+              "answer": [
+                "Aħna",
+                "noqgħodu",
+                "Malta"
+              ],
+              "distractors": [
+                "Intom",
+                "Huma",
+                "Għawdex"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "klara",
+              "say": "It-temp huwa tassew sabiħ",
+              "answer": [
+                "The",
+                "weather",
+                "is",
+                "truly",
+                "lovely"
+              ],
+              "distractors": [
+                "cold",
+                "bad",
+                "rain"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "This vs. That (Dan / Dak)",
+          "rounds": [
+            {
+              "type": "sort-bins",
+              "title": "Near vs. Far Demonstratives",
+              "prompt": "Sort '-n' words (Near) vs. '-k' words (Far)",
+              "bins": [
+                "Near (this / these)",
+                "Far (that / those)"
+              ],
+              "items": [
+                {
+                  "word": "dan (m. sg.)",
+                  "bin": 0,
+                  "explain": "this (masculine, close)"
+                },
+                {
+                  "word": "dak (m. sg.)",
+                  "bin": 1,
+                  "explain": "that (masculine, far)"
+                },
+                {
+                  "word": "din (f. sg.)",
+                  "bin": 0,
+                  "explain": "this (feminine, close)"
+                },
+                {
+                  "word": "dik (f. sg.)",
+                  "bin": 1,
+                  "explain": "that (feminine, far)"
+                },
+                {
+                  "word": "dawn (pl.)",
+                  "bin": 0,
+                  "explain": "these (plural, close)"
+                },
+                {
+                  "word": "dawk (pl.)",
+                  "bin": 1,
+                  "explain": "those (plural, far)"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "klara",
+              "say": "This is my son",
+              "answer": [
+                "Dan",
+                "it-tifel",
+                "tiegħi"
+              ],
+              "distractors": [
+                "Din",
+                "Dak",
+                "Dawn"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "rita",
+              "say": "Mur fuq dak l-istejġ",
+              "answer": [
+                "Go",
+                "to",
+                "that",
+                "bus",
+                "stop"
+              ],
+              "distractors": [
+                "this",
+                "street",
+                "hospital"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Lost in Mellieħa",
+          "rounds": [
+            {
+              "type": "word-bank-en",
+              "char": "rita",
+              "say": "Kif nista' mmur l-isptar?",
+              "answer": [
+                "How",
+                "can",
+                "I",
+                "get",
+                "to",
+                "the",
+                "hospital?"
+              ],
+              "distractors": [
+                "where",
+                "bus",
+                "beach"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "klara",
+              "say": "Cross the street",
+              "answer": [
+                "Aqsam",
+                "it-triq"
+              ],
+              "distractors": [
+                "Stenna",
+                "l-istejġ",
+                "imbiegħed"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Match directions & travel words",
+              "pairs": [
+                {
+                  "mt": "aqsam",
+                  "en": "cross"
+                },
+                {
+                  "mt": "l-istejġ",
+                  "en": "the bus stop"
+                },
+                {
+                  "mt": "tal-linja",
+                  "en": "the bus"
+                },
+                {
+                  "mt": "imbiegħed",
+                  "en": "far away"
+                },
+                {
+                  "mt": "tieqaf",
+                  "en": "you stop / get off"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "lesson": 4,
+      "title": "Exploring Malta",
+      "subtitle": "Iconic places & Gozo postcard",
+      "mascot": "zuzu",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Malta Landmarks Match 1",
+          "rounds": [
+            {
+              "type": "visual-match",
+              "title": "Match the Maltese landmark to its photo!",
+              "prompt": "Drag each place name onto the matching picture",
+              "items": [
+                {
+                  "mt": "Id-Dwejra",
+                  "en": "Dwejra, Gozo",
+                  "img": "assets/places/dwejra.png"
+                },
+                {
+                  "mt": "Il-Blue Lagoon",
+                  "en": "Blue Lagoon, Comino",
+                  "img": "assets/places/blue-lagoon.png"
+                },
+                {
+                  "mt": "Il-Belt Valletta",
+                  "en": "Valletta",
+                  "img": "assets/places/valletta.png"
+                },
+                {
+                  "mt": "L-Imdina",
+                  "en": "Mdina (Silent City)",
+                  "img": "assets/places/imdina.png"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "klara",
+              "say": "Illum morna d-Dwejra",
+              "answer": [
+                "Today",
+                "we",
+                "went",
+                "to",
+                "Dwejra"
+              ],
+              "distractors": [
+                "tomorrow",
+                "Valletta",
+                "bus"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Match postcard words",
+              "pairs": [
+                {
+                  "mt": "kartolina",
+                  "en": "postcard"
+                },
+                {
+                  "mt": "ġimgħa",
+                  "en": "week"
+                },
+                {
+                  "mt": "kuljum",
+                  "en": "every day"
+                },
+                {
+                  "mt": "bajjiet",
+                  "en": "beaches"
+                },
+                {
+                  "mt": "flimkien",
+                  "en": "together"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "Malta Landmarks Match 2",
+          "rounds": [
+            {
+              "type": "visual-match",
+              "title": "More Famous Places in Malta!",
+              "prompt": "Drag each Maltese place onto its photo",
+              "items": [
+                {
+                  "mt": "L-Irdum ta' Ħad-Dingli",
+                  "en": "Dingli Cliffs",
+                  "img": "assets/places/dingli.png"
+                },
+                {
+                  "mt": "Taħt il-Ħnejja (Blue Grotto)",
+                  "en": "Blue Grotto",
+                  "img": "assets/places/blue-grotto.png"
+                },
+                {
+                  "mt": "Il-Mellieħa",
+                  "en": "Mellieħa",
+                  "img": "assets/places/mellieha.png"
+                },
+                {
+                  "mt": "Għawdex",
+                  "en": "Gozo",
+                  "img": "assets/places/ghawdex.png"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "klara",
+              "say": "We go swimming every day",
+              "answer": [
+                "Imorru",
+                "ngħumu",
+                "kuljum"
+              ],
+              "distractors": [
+                "flimkien",
+                "illum",
+                "bajjiet"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "rita",
+              "say": "Grazzi ħafna u l-ġurnata t-tajba",
+              "answer": [
+                "Thank",
+                "you",
+                "very",
+                "much",
+                "and",
+                "have",
+                "a",
+                "good",
+                "day"
+              ],
+              "distractors": [
+                "morning",
+                "sorry",
+                "far"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Lesson 4 Boss",
+          "rounds": [
+            {
+              "type": "visual-match",
+              "title": "Street Directions Match",
+              "prompt": "Drag the Maltese word onto the matching scene!",
+              "items": [
+                {
+                  "mt": "knisja",
+                  "en": "church",
+                  "img": "assets/ref/dir-church.jpg"
+                },
+                {
+                  "mt": "skola",
+                  "en": "school",
+                  "img": "assets/ref/dir-school.jpg"
+                },
+                {
+                  "mt": "baħar",
+                  "en": "sea",
+                  "img": "assets/ref/dir-sea.jpg"
+                },
+                {
+                  "mt": "isptar",
+                  "en": "hospital",
+                  "img": "assets/ref/dir-hospital.jpg"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "rita",
+              "say": "Wait for bus number X1",
+              "answer": [
+                "Stenna",
+                "tal-linja",
+                "bin-numru",
+                "X1"
+              ],
+              "distractors": [
+                "aqsam",
+                "it-triq",
+                "mur"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "klara",
+              "say": "Inselli ħafna għalikom!",
+              "answer": [
+                "Sending",
+                "warm",
+                "regards",
+                "to",
+                "you",
+                "all!"
+              ],
+              "distractors": [
+                "thank",
+                "goodbye",
+                "today"
+              ],
+              "hint": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "lesson": 5,
+      "title": "Body Parts Studio",
+      "subtitle": "Interactive full-body drag & drop!",
+      "mascot": "ganni",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Label the Head & Face",
+          "rounds": [
+            {
+              "type": "diagram-label",
+              "title": "Drag each Maltese label onto the right part of the head!",
+              "image": "assets/games/body-diagram.svg",
+              "slots": [
+                {
+                  "id": "ras",
+                  "mt": "ras",
+                  "en": "head",
+                  "side": "left",
+                  "top": 6.5
+                },
+                {
+                  "id": "ghajn",
+                  "mt": "għajn",
+                  "en": "eye",
+                  "side": "left",
+                  "top": 23.5
+                },
+                {
+                  "id": "halq",
+                  "mt": "ħalq",
+                  "en": "mouth",
+                  "side": "left",
+                  "top": 40.5
+                },
+                {
+                  "id": "widna",
+                  "mt": "widna",
+                  "en": "ear",
+                  "side": "right",
+                  "top": 6.5
+                },
+                {
+                  "id": "imnieher",
+                  "mt": "imnieħer",
+                  "en": "nose",
+                  "side": "right",
+                  "top": 23.5
+                }
+              ]
+            },
+            {
+              "type": "drag-match",
+              "title": "Match body parts & their 'my' forms",
+              "pairs": [
+                {
+                  "mt": "rasi",
+                  "en": "my head"
+                },
+                {
+                  "mt": "wiċċi",
+                  "en": "my face"
+                },
+                {
+                  "mt": "sieqi",
+                  "en": "my leg / foot"
+                },
+                {
+                  "mt": "dahri",
+                  "en": "my back"
+                },
+                {
+                  "mt": "idi",
+                  "en": "my hand"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "marija",
+              "say": "Weġġajt sieqi",
+              "answer": [
+                "I",
+                "hurt",
+                "my",
+                "leg"
+              ],
+              "distractors": [
+                "head",
+                "back",
+                "hand"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "Full-Body Anatomy Challenge!",
+          "rounds": [
+            {
+              "type": "diagram-label",
+              "title": "Label ALL 8 body parts on the character!",
+              "image": "assets/games/body-diagram.svg",
+              "slots": [
+                {
+                  "id": "ras",
+                  "mt": "ras",
+                  "en": "head",
+                  "side": "left",
+                  "top": 6.5
+                },
+                {
+                  "id": "ghajn",
+                  "mt": "għajn",
+                  "en": "eye",
+                  "side": "left",
+                  "top": 23.5
+                },
+                {
+                  "id": "halq",
+                  "mt": "ħalq",
+                  "en": "mouth",
+                  "side": "left",
+                  "top": 40.5
+                },
+                {
+                  "id": "id",
+                  "mt": "id",
+                  "en": "hand",
+                  "side": "left",
+                  "top": 60.0
+                },
+                {
+                  "id": "widna",
+                  "mt": "widna",
+                  "en": "ear",
+                  "side": "right",
+                  "top": 6.5
+                },
+                {
+                  "id": "imnieher",
+                  "mt": "imnieħer",
+                  "en": "nose",
+                  "side": "right",
+                  "top": 23.5
+                },
+                {
+                  "id": "dahar",
+                  "mt": "dahar",
+                  "en": "back",
+                  "side": "right",
+                  "top": 44.0
+                },
+                {
+                  "id": "sieq",
+                  "mt": "sieq",
+                  "en": "leg / foot",
+                  "side": "right",
+                  "top": 74.0
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "marija",
+              "say": "My back hurts too",
+              "answer": [
+                "Għandi",
+                "dahri",
+                "juġagħni",
+                "wkoll"
+              ],
+              "distractors": [
+                "rasi",
+                "sieqi",
+                "idi"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "marija",
+              "say": "Rasi qed inħoss storduta",
+              "answer": [
+                "My",
+                "head",
+                "feels",
+                "dizzy"
+              ],
+              "distractors": [
+                "back",
+                "broken",
+                "leg"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "At the Health Centre",
+          "rounds": [
+            {
+              "type": "visual-match",
+              "title": "Match the health picture to its Maltese word",
+              "prompt": "Drag the Maltese word onto the right health card!",
+              "items": [
+                {
+                  "mt": "pillola",
+                  "en": "pill",
+                  "img": "assets/health/pillola.png"
+                },
+                {
+                  "mt": "mediċina",
+                  "en": "medicine",
+                  "img": "assets/health/medicina.png"
+                },
+                {
+                  "mt": "ingwent",
+                  "en": "ointment",
+                  "img": "assets/health/ingwent.png"
+                },
+                {
+                  "mt": "appuntament",
+                  "en": "appointment",
+                  "img": "assets/health/appuntament.png"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "ganni",
+              "say": "I'll call the doctor now",
+              "answer": [
+                "Issa",
+                "nġiblek",
+                "it-tabib"
+              ],
+              "distractors": [
+                "sodda",
+                "kamartek",
+                "strieħ"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Match medical & clinic words",
+              "pairs": [
+                {
+                  "mt": "ċentru tas-saħħa",
+                  "en": "health centre"
+                },
+                {
+                  "mt": "uġigħ",
+                  "en": "pain"
+                },
+                {
+                  "mt": "tabib",
+                  "en": "doctor"
+                },
+                {
+                  "mt": "allerġija",
+                  "en": "allergy"
+                },
+                {
+                  "mt": "raxx",
+                  "en": "rash"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "lesson": 5,
+      "title": "Attached Pronouns Pro",
+      "subtitle": "Għandi, għandek & possessive endings",
+      "mascot": "marija",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Who Has What? (Għand-)",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match all 5 forms of 'to have'",
+              "pairs": [
+                {
+                  "mt": "għandi",
+                  "en": "I have"
+                },
+                {
+                  "mt": "għandek",
+                  "en": "you have"
+                },
+                {
+                  "mt": "għandu",
+                  "en": "he has"
+                },
+                {
+                  "mt": "għandha",
+                  "en": "she has"
+                },
+                {
+                  "mt": "għandna",
+                  "en": "we have"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "marija",
+              "say": "I have a dog named Niko",
+              "answer": [
+                "Jiena",
+                "għandi",
+                "kelb",
+                "jismu",
+                "Niko"
+              ],
+              "distractors": [
+                "għandek",
+                "għandu",
+                "qattus"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "ganni",
+              "say": "Aħna għandna l-fniek id-dar",
+              "answer": [
+                "We",
+                "have",
+                "rabbits",
+                "at",
+                "home"
+              ],
+              "distractors": [
+                "dogs",
+                "they",
+                "you"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "Health Clinic Picture Match",
+          "rounds": [
+            {
+              "type": "visual-match",
+              "title": "Match the clinic & care visuals",
+              "prompt": "Drag each Maltese word onto the matching card!",
+              "items": [
+                {
+                  "mt": "ċentru tas-saħħa",
+                  "en": "health centre",
+                  "img": "assets/health/centru-tas-sahha.png"
+                },
+                {
+                  "mt": "speċjalista",
+                  "en": "specialist",
+                  "img": "assets/health/specjalista.png"
+                },
+                {
+                  "mt": "ċertifikat",
+                  "en": "certificate",
+                  "img": "assets/health/certifikat.png"
+                },
+                {
+                  "mt": "dieta",
+                  "en": "diet",
+                  "img": "assets/health/dieta.png"
+                }
+              ]
+            },
+            {
+              "type": "sort-bins",
+              "title": "Possessive Suffix Sorter",
+              "prompt": "Does this word mean 'my (-i)' or 'your (-ek)'?",
+              "bins": [
+                "My (-i)",
+                "Your (-ek)"
+              ],
+              "items": [
+                {
+                  "word": "wiċċi",
+                  "bin": 0,
+                  "explain": "my face"
+                },
+                {
+                  "word": "wiċċek",
+                  "bin": 1,
+                  "explain": "your face"
+                },
+                {
+                  "word": "rasi",
+                  "bin": 0,
+                  "explain": "my head"
+                },
+                {
+                  "word": "rasek",
+                  "bin": 1,
+                  "explain": "your head"
+                },
+                {
+                  "word": "dahri",
+                  "bin": 0,
+                  "explain": "my back"
+                },
+                {
+                  "word": "kamartek",
+                  "bin": 1,
+                  "explain": "your room"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "ganni",
+              "say": "Ibqa' hemm strieħ f'soddtok",
+              "answer": [
+                "Stay",
+                "there",
+                "resting",
+                "in",
+                "your",
+                "bed"
+              ],
+              "distractors": [
+                "doctor",
+                "floor",
+                "pain"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Lesson 5 Boss",
+          "rounds": [
+            {
+              "type": "diagram-label",
+              "title": "Speed Boss: Label the full body without mistakes!",
+              "image": "assets/games/body-diagram.svg",
+              "slots": [
+                {
+                  "id": "ras",
+                  "mt": "ras",
+                  "en": "head",
+                  "side": "left",
+                  "top": 6.5
+                },
+                {
+                  "id": "ghajn",
+                  "mt": "għajn",
+                  "en": "eye",
+                  "side": "left",
+                  "top": 23.5
+                },
+                {
+                  "id": "halq",
+                  "mt": "ħalq",
+                  "en": "mouth",
+                  "side": "left",
+                  "top": 40.5
+                },
+                {
+                  "id": "id",
+                  "mt": "id",
+                  "en": "hand",
+                  "side": "left",
+                  "top": 60.0
+                },
+                {
+                  "id": "widna",
+                  "mt": "widna",
+                  "en": "ear",
+                  "side": "right",
+                  "top": 6.5
+                },
+                {
+                  "id": "imnieher",
+                  "mt": "imnieħer",
+                  "en": "nose",
+                  "side": "right",
+                  "top": 23.5
+                },
+                {
+                  "id": "dahar",
+                  "mt": "dahar",
+                  "en": "back",
+                  "side": "right",
+                  "top": 44.0
+                },
+                {
+                  "id": "sieq",
+                  "mt": "sieq",
+                  "en": "leg / foot",
+                  "side": "right",
+                  "top": 74.0
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "marija",
+              "say": "What happened, Marija?",
+              "answer": [
+                "X'ġara",
+                "Marija?"
+              ],
+              "distractors": [
+                "Ajma",
+                "strieħ",
+                "tabib"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Match tricky attached pronouns",
+              "pairs": [
+                {
+                  "mt": "għandkom",
+                  "en": "you (pl.) have"
+                },
+                {
+                  "mt": "għandhom",
+                  "en": "they have"
+                },
+                {
+                  "mt": "nġiblek",
+                  "en": "I bring for you"
+                },
+                {
+                  "mt": "nwasslek",
+                  "en": "I walk you"
+                },
+                {
+                  "mt": "miegħi",
+                  "en": "with me"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "lesson": 6,
+      "title": "Origins & Towns",
+      "subtitle": "Inti mnejn int? & Ħal villages",
+      "mascot": "mark",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Where Are You From?",
+          "rounds": [
+            {
+              "type": "word-bank-en",
+              "char": "mark",
+              "say": "Inti mnejn int?",
+              "answer": [
+                "Where",
+                "are",
+                "you",
+                "from?"
+              ],
+              "distractors": [
+                "who",
+                "Maltese",
+                "name"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "david",
+              "say": "I am from Valletta",
+              "answer": [
+                "Jiena",
+                "mill-Belt"
+              ],
+              "distractors": [
+                "mix-Xewkija",
+                "Għawdxi",
+                "barrani"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Match origins & chat expressions",
+              "pairs": [
+                {
+                  "mt": "mnejn",
+                  "en": "from where"
+                },
+                {
+                  "mt": "Għawdxi",
+                  "en": "Gozitan"
+                },
+                {
+                  "mt": "barrani",
+                  "en": "foreigner"
+                },
+                {
+                  "mt": "tant ieħor",
+                  "en": "likewise"
+                },
+                {
+                  "mt": "prosit",
+                  "en": "well done"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "mark",
+              "say": "Jiena mhux Malti, jiena barrani",
+              "answer": [
+                "I",
+                "am",
+                "not",
+                "Maltese,",
+                "I",
+                "am",
+                "a",
+                "foreigner"
+              ],
+              "distractors": [
+                "Gozitan",
+                "Valletta",
+                "from"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "The Ħal Village Rule",
+          "rounds": [
+            {
+              "type": "sort-bins",
+              "title": "Ħal Assimilation Sorter",
+              "prompt": "Does this village blend with a hyphen or stay separate?",
+              "bins": [
+                "Blends with Hyphen (Sun)",
+                "Stays Separate (Ħal ...)"
+              ],
+              "items": [
+                {
+                  "word": "Ħaż-Żebbuġ",
+                  "bin": 0,
+                  "explain": "Ż is a sun consonant → Ħaż-Żebbuġ"
+                },
+                {
+                  "word": "Ħal Qormi",
+                  "bin": 1,
+                  "explain": "Q is a moon consonant → Ħal Qormi"
+                },
+                {
+                  "word": "Ħad-Dingli",
+                  "bin": 0,
+                  "explain": "D is a sun consonant → Ħad-Dingli"
+                },
+                {
+                  "word": "Ħal Luqa",
+                  "bin": 1,
+                  "explain": "L keeps Ħal separate → Ħal Luqa"
+                },
+                {
+                  "word": "Ħal Balzan",
+                  "bin": 1,
+                  "explain": "B is a moon consonant → Ħal Balzan"
+                },
+                {
+                  "word": "Ħal Tarxien",
+                  "bin": 1,
+                  "explain": "Traditional spelling keeps Ħal Tarxien separate"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "david",
+              "say": "Excuse me, I thought you were someone else",
+              "answer": [
+                "Skużani,",
+                "ħsibtek",
+                "ħaddieħor"
+              ],
+              "distractors": [
+                "żball",
+                "aktarx",
+                "prosit"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "mark",
+              "say": "Iva, qed nitgħallmu",
+              "answer": [
+                "Yes,",
+                "I",
+                "am",
+                "learning",
+                "it"
+              ],
+              "distractors": [
+                "speaking",
+                "writing",
+                "no"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Island Hopping",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match Maltese places & islands",
+              "pairs": [
+                {
+                  "mt": "Il-Belt",
+                  "en": "Valletta"
+                },
+                {
+                  "mt": "Għawdex",
+                  "en": "Gozo"
+                },
+                {
+                  "mt": "Kemmuna",
+                  "en": "Comino"
+                },
+                {
+                  "mt": "Ir-Rabat (Victoria)",
+                  "en": "Capital of Gozo"
+                },
+                {
+                  "mt": "Il-Merill",
+                  "en": "National bird of Malta"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "mark",
+              "say": "You're Gozitan then?",
+              "answer": [
+                "Inti",
+                "Għawdxi",
+                "mela?"
+              ],
+              "distractors": [
+                "Malti",
+                "barrani",
+                "mill-Belt"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "david",
+              "say": "Prosit, kemm taf titkellem bil-Malti",
+              "answer": [
+                "Well",
+                "done,",
+                "you",
+                "speak",
+                "Maltese",
+                "so",
+                "well"
+              ],
+              "distractors": [
+                "English",
+                "Italian",
+                "learning"
+              ],
+              "hint": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "lesson": 6,
+      "title": "Dun Karm & Culture",
+      "subtitle": "Malta's National Poet & Anthem",
+      "mascot": "merill",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Life of Dun Karm",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match Dun Karm biography vocabulary",
+              "pairs": [
+                {
+                  "mt": "twieled",
+                  "en": "he was born"
+                },
+                {
+                  "mt": "poeta",
+                  "en": "poet"
+                },
+                {
+                  "mt": "qassis",
+                  "en": "priest"
+                },
+                {
+                  "mt": "baħħar",
+                  "en": "sailor"
+                },
+                {
+                  "mt": "bidwija",
+                  "en": "farmer (f.)"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "merill",
+              "say": "Dun Karm huwa l-Poeta Nazzjonali ta' Malta",
+              "answer": [
+                "Dun",
+                "Karm",
+                "is",
+                "the",
+                "National",
+                "Poet",
+                "of",
+                "Malta"
+              ],
+              "distractors": [
+                "priest",
+                "teacher",
+                "anthem"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "merill",
+              "say": "He wrote the Maltese Anthem",
+              "answer": [
+                "Huwa",
+                "kiteb",
+                "l-Innu",
+                "Malti"
+              ],
+              "distractors": [
+                "poeżija",
+                "Taljan",
+                "qassis"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "National Symbols & Words",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match more biography & culture terms",
+              "pairs": [
+                {
+                  "mt": "L-Innu Malti",
+                  "en": "The Maltese Anthem"
+                },
+                {
+                  "mt": "għalliem",
+                  "en": "teacher"
+                },
+                {
+                  "mt": "poeżiji",
+                  "en": "poems"
+                },
+                {
+                  "mt": "bit-Taljan",
+                  "en": "in Italian"
+                },
+                {
+                  "mt": "ċimiterju",
+                  "en": "cemetery"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "merill",
+              "say": "Huwa kien minn Ħaż-Żebbuġ",
+              "answer": [
+                "He",
+                "was",
+                "from",
+                "Ħaż-Żebbuġ"
+              ],
+              "distractors": [
+                "Valletta",
+                "Gozo",
+                "Xewkija"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "merill",
+              "say": "Yes, I live there",
+              "answer": [
+                "Iva,",
+                "hemm",
+                "noqgħod"
+              ],
+              "distractors": [
+                "hawn",
+                "mnejn",
+                "barrani"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Lesson 6 Boss",
+          "rounds": [
+            {
+              "type": "word-bank-en",
+              "char": "merill",
+              "say": "Wara beda jikteb bil-Malti",
+              "answer": [
+                "Later",
+                "he",
+                "began",
+                "writing",
+                "in",
+                "Maltese"
+              ],
+              "distractors": [
+                "Italian",
+                "first",
+                "poems"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "david",
+              "say": "I am from Xewkija",
+              "answer": [
+                "Jien",
+                "mix-Xewkija"
+              ],
+              "distractors": [
+                "mill-Mellieħa",
+                "mill-Belt",
+                "Għawdex"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Final Lesson 6 cultural blitz",
+              "pairs": [
+                {
+                  "mt": "għandek żball",
+                  "en": "you're mistaken"
+                },
+                {
+                  "mt": "ħaddieħor",
+                  "en": "someone else"
+                },
+                {
+                  "mt": "fil-bidu",
+                  "en": "at first"
+                },
+                {
+                  "mt": "miet",
+                  "en": "he died"
+                },
+                {
+                  "mt": "prosit tassew",
+                  "en": "truly well done"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "lesson": 7,
+      "title": "Days, Months & Seasons",
+      "subtitle": "The Maltese calendar year",
+      "mascot": "klara",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "The Four Seasons",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match the 4 seasons & calendar words",
+              "pairs": [
+                {
+                  "mt": "ir-rebbiegħa",
+                  "en": "spring"
+                },
+                {
+                  "mt": "is-sajf",
+                  "en": "summer"
+                },
+                {
+                  "mt": "il-ħarifa",
+                  "en": "autumn"
+                },
+                {
+                  "mt": "ix-xitwa",
+                  "en": "winter"
+                },
+                {
+                  "mt": "is-sena",
+                  "en": "the year"
+                }
+              ]
+            },
+            {
+              "type": "sort-bins",
+              "title": "Warm vs. Cool Seasons Sorter",
+              "prompt": "Sort these Maltese months into Spring/Summer or Autumn/Winter!",
+              "bins": [
+                "Spring / Summer",
+                "Autumn / Winter"
+              ],
+              "items": [
+                {
+                  "word": "April",
+                  "bin": 0,
+                  "explain": "Spring month"
+                },
+                {
+                  "word": "Awwissu",
+                  "bin": 0,
+                  "explain": "Peak of Maltese summer"
+                },
+                {
+                  "word": "Diċembru",
+                  "bin": 1,
+                  "explain": "Winter & Christmas"
+                },
+                {
+                  "word": "Ġunju",
+                  "bin": 0,
+                  "explain": "Summer starts 21 June"
+                },
+                {
+                  "word": "Jannar",
+                  "bin": 1,
+                  "explain": "Winter — first month of the year"
+                },
+                {
+                  "word": "Novembru",
+                  "bin": 1,
+                  "explain": "Late autumn"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "klara",
+              "say": "Frar huwa l-iqsar xahar tas-sena",
+              "answer": [
+                "February",
+                "is",
+                "the",
+                "shortest",
+                "month",
+                "of",
+                "the",
+                "year"
+              ],
+              "distractors": [
+                "January",
+                "first",
+                "summer"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "Days of the Week",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match the Maltese days of the week",
+              "pairs": [
+                {
+                  "mt": "It-Tnejn",
+                  "en": "Monday"
+                },
+                {
+                  "mt": "It-Tlieta",
+                  "en": "Tuesday"
+                },
+                {
+                  "mt": "L-Erbgħa",
+                  "en": "Wednesday"
+                },
+                {
+                  "mt": "Il-Ħamis",
+                  "en": "Thursday"
+                },
+                {
+                  "mt": "Il-Ġimgħa",
+                  "en": "Friday"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "klara",
+              "say": "Saturday and Sunday",
+              "answer": [
+                "Is-Sibt",
+                "u",
+                "l-Ħadd"
+              ],
+              "distractors": [
+                "It-Tnejn",
+                "Il-Ħamis",
+                "Frar"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "klara",
+              "say": "Fil-21 ta' Ġunju jibda s-sajf",
+              "answer": [
+                "On",
+                "21",
+                "June",
+                "summer",
+                "begins"
+              ],
+              "distractors": [
+                "winter",
+                "spring",
+                "March"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Months & Feasts",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match Maltese feasts & celebrations",
+              "pairs": [
+                {
+                  "mt": "Il-Milied",
+                  "en": "Christmas"
+                },
+                {
+                  "mt": "L-Għid",
+                  "en": "Easter"
+                },
+                {
+                  "mt": "Il-Karnival",
+                  "en": "Carnival"
+                },
+                {
+                  "mt": "L-Ewwel tas-Sena",
+                  "en": "New Year's Day"
+                },
+                {
+                  "mt": "Jum l-Omm",
+                  "en": "Mother's Day"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "klara",
+              "say": "18 October",
+              "answer": [
+                "Fit-18",
+                "ta'",
+                "Ottubru"
+              ],
+              "distractors": [
+                "Marzu",
+                "Ġunju",
+                "Diċembru"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "klara",
+              "say": "Malta għandha ħames vaganzi nazzjonali",
+              "answer": [
+                "Malta",
+                "has",
+                "five",
+                "national",
+                "holidays"
+              ],
+              "distractors": [
+                "four",
+                "months",
+                "seasons"
+              ],
+              "hint": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "lesson": 7,
+      "title": "National Holidays",
+      "subtitle": "Malta's 5 official dates",
+      "mascot": "ganni",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "The 5 National Holidays",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match each Maltese National Holiday to its date!",
+              "pairs": [
+                {
+                  "mt": "Jum il-Ħelsien",
+                  "en": "31 March"
+                },
+                {
+                  "mt": "Sette Giugno",
+                  "en": "7 June"
+                },
+                {
+                  "mt": "Jum il-Vitorja",
+                  "en": "8 September"
+                },
+                {
+                  "mt": "Jum l-Indipendenza",
+                  "en": "21 September"
+                },
+                {
+                  "mt": "Jum ir-Repubblika",
+                  "en": "13 December"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "ganni",
+              "say": "Fil-31 ta' Marzu niċċelebraw Jum il-Ħelsien",
+              "answer": [
+                "On",
+                "31",
+                "March",
+                "we",
+                "celebrate",
+                "Freedom",
+                "Day"
+              ],
+              "distractors": [
+                "Republic",
+                "Victory",
+                "June"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "ganni",
+              "say": "Independence Day",
+              "answer": [
+                "Jum",
+                "l-Indipendenza"
+              ],
+              "distractors": [
+                "il-Ħelsien",
+                "ir-Repubblika",
+                "il-Vitorja"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "History & Dates",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match holiday names to English",
+              "pairs": [
+                {
+                  "mt": "Jum il-Ħelsien",
+                  "en": "Freedom Day"
+                },
+                {
+                  "mt": "Jum il-Vitorja",
+                  "en": "Victory Day"
+                },
+                {
+                  "mt": "Jum l-Indipendenza",
+                  "en": "Independence Day"
+                },
+                {
+                  "mt": "Jum ir-Repubblika",
+                  "en": "Republic Day"
+                },
+                {
+                  "mt": "L-Assedju l-Kbir",
+                  "en": "The Great Siege"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "ganni",
+              "say": "On 13 December is Republic Day",
+              "answer": [
+                "Fit-13",
+                "ta'",
+                "Diċembru",
+                "huwa",
+                "Jum",
+                "ir-Repubblika"
+              ],
+              "distractors": [
+                "Marzu",
+                "Settembru",
+                "il-Ħelsien"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "ganni",
+              "say": "Fit-8 ta' Settembru huwa Jum il-Vitorja",
+              "answer": [
+                "On",
+                "8",
+                "September",
+                "is",
+                "Victory",
+                "Day"
+              ],
+              "distractors": [
+                "Independence",
+                "June",
+                "March"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Lesson 7 Boss",
+          "rounds": [
+            {
+              "type": "sort-bins",
+              "title": "First Half vs. Second Half of the Year",
+              "prompt": "Sort each Maltese month into Jan–Jun or Jul–Dec",
+              "bins": [
+                "Jan – Jun",
+                "Jul – Dec"
+              ],
+              "items": [
+                {
+                  "word": "Marzu",
+                  "bin": 0,
+                  "explain": "March (3rd month)"
+                },
+                {
+                  "word": "Settembru",
+                  "bin": 1,
+                  "explain": "September (9th month)"
+                },
+                {
+                  "word": "Mejju",
+                  "bin": 0,
+                  "explain": "May (5th month)"
+                },
+                {
+                  "word": "Ottubru",
+                  "bin": 1,
+                  "explain": "October (10th month)"
+                },
+                {
+                  "word": "Frar",
+                  "bin": 0,
+                  "explain": "February (2nd month)"
+                },
+                {
+                  "word": "Diċembru",
+                  "bin": 1,
+                  "explain": "December (12th month)"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "ganni",
+              "say": "Il-poplu Malti qam għad-drittijiet tiegħu",
+              "answer": [
+                "The",
+                "Maltese",
+                "people",
+                "rose",
+                "for",
+                "their",
+                "rights"
+              ],
+              "distractors": [
+                "country",
+                "army",
+                "holiday"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "klara",
+              "say": "Five important national holidays",
+              "answer": [
+                "Ħames",
+                "vaganzi",
+                "nazzjonali",
+                "importanti"
+              ],
+              "distractors": [
+                "erba'",
+                "xhur",
+                "staġuni"
+              ],
+              "hint": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "lesson": 8,
+      "title": "Café & Pastizzerija",
+      "subtitle": "Order Maltese food & drinks like a local",
+      "mascot": "wejter",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Food & Drink Pictures",
+          "rounds": [
+            {
+              "type": "visual-match",
+              "title": "Match the Maltese food & drinks!",
+              "prompt": "Drag each Maltese word onto the matching photo",
+              "items": [
+                {
+                  "mt": "kafè",
+                  "en": "coffee",
+                  "img": "assets/food/kafe.png"
+                },
+                {
+                  "mt": "ħobż",
+                  "en": "bread",
+                  "img": "assets/food/hobz.png"
+                },
+                {
+                  "mt": "ġobon",
+                  "en": "cheese",
+                  "img": "assets/food/gobon.png"
+                },
+                {
+                  "mt": "ilma",
+                  "en": "water",
+                  "img": "assets/food/ilma.png"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "wejter",
+              "say": "Bonġu. X'se tieħdu?",
+              "answer": [
+                "Good",
+                "morning.",
+                "What",
+                "would",
+                "you",
+                "like?"
+              ],
+              "distractors": [
+                "bill",
+                "coffee",
+                "tea"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "marija",
+              "say": "I would like a black coffee",
+              "answer": [
+                "Jien",
+                "nixtieq",
+                "kafè",
+                "iswed"
+              ],
+              "distractors": [
+                "te",
+                "ħalib",
+                "kiesaħ"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Match café & kiosk essentials",
+              "pairs": [
+                {
+                  "mt": "pastizzi tal-piżelli",
+                  "en": "pea pastizzi"
+                },
+                {
+                  "mt": "te bil-ħalib",
+                  "en": "tea with milk"
+                },
+                {
+                  "mt": "ilma kiesaħ",
+                  "en": "cold water"
+                },
+                {
+                  "mt": "il-kont",
+                  "en": "the bill"
+                },
+                {
+                  "mt": "żomm il-bqija",
+                  "en": "keep the change"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "At the Kiosk & Market",
+          "rounds": [
+            {
+              "type": "visual-match",
+              "title": "Fresh Fruit & Veg Match!",
+              "prompt": "Drag each Maltese word onto its picture",
+              "items": [
+                {
+                  "mt": "tuffieħa",
+                  "en": "apple",
+                  "img": "assets/food/tuffieha.png"
+                },
+                {
+                  "mt": "tadam",
+                  "en": "tomato",
+                  "img": "assets/food/tadama.png"
+                },
+                {
+                  "mt": "ħass",
+                  "en": "lettuce",
+                  "img": "assets/food/hassa.png"
+                },
+                {
+                  "mt": "tewm",
+                  "en": "garlic",
+                  "img": "assets/food/tewma.png"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "xerrej",
+              "say": "Irrid żewġ pastizzi piżelli u Kinnie",
+              "answer": [
+                "I",
+                "want",
+                "two",
+                "pea",
+                "pastizzi",
+                "and",
+                "Kinnie"
+              ],
+              "distractors": [
+                "tea",
+                "milk",
+                "bread"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "rita",
+              "say": "Could you bring us the bill?",
+              "answer": [
+                "Tista'",
+                "ġġibilna",
+                "l-kont?"
+              ],
+              "distractors": [
+                "flus",
+                "bqija",
+                "ordni"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Chat with Rita & the Waiter",
+          "rounds": [
+            {
+              "type": "word-bank-en",
+              "char": "rita",
+              "say": "Hawn il-flus u żomm il-bqija",
+              "answer": [
+                "Here",
+                "is",
+                "the",
+                "money",
+                "and",
+                "keep",
+                "the",
+                "change"
+              ],
+              "distractors": [
+                "bill",
+                "order",
+                "coffee"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "wejter",
+              "say": "Five euro altogether",
+              "answer": [
+                "B'kollox",
+                "ħames",
+                "ewro"
+              ],
+              "distractors": [
+                "żewġ",
+                "għaxar",
+                "ċenteżmu"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Match kiosk toppings & ingredients",
+              "pairs": [
+                {
+                  "mt": "ftira biż-żejt",
+                  "en": "ftira with oil"
+                },
+                {
+                  "mt": "tonn",
+                  "en": "tuna"
+                },
+                {
+                  "mt": "basal",
+                  "en": "onions"
+                },
+                {
+                  "mt": "bżar u melħ",
+                  "en": "pepper and salt"
+                },
+                {
+                  "mt": "pasta bil-krema",
+                  "en": "cream pastry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 16,
+      "lesson": 8,
+      "title": "Noun Gender Mastery",
+      "subtitle": "Masculine, feminine & irregular pairs",
+      "mascot": "rita",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Masculine vs. Feminine Sorter",
+          "rounds": [
+            {
+              "type": "sort-bins",
+              "title": "Noun Gender Sorter",
+              "prompt": "Sort each Maltese noun into Masculine or Feminine!",
+              "bins": [
+                "Masculine",
+                "Feminine"
+              ],
+              "items": [
+                {
+                  "word": "kelb (dog)",
+                  "bin": 0,
+                  "explain": "Masculine singular"
+                },
+                {
+                  "word": "qattusa (female cat)",
+                  "bin": 1,
+                  "explain": "Feminine (-a ending)"
+                },
+                {
+                  "word": "papru (drake)",
+                  "bin": 0,
+                  "explain": "Masculine (-u ending)"
+                },
+                {
+                  "word": "debba (mare)",
+                  "bin": 1,
+                  "explain": "Feminine of żiemel"
+                },
+                {
+                  "word": "xadina (female monkey)",
+                  "bin": 1,
+                  "explain": "Feminine (-a ending)"
+                },
+                {
+                  "word": "għasfur (bird)",
+                  "bin": 0,
+                  "explain": "Masculine singular"
+                }
+              ]
+            },
+            {
+              "type": "drag-match",
+              "title": "Match irregular masculine & feminine pairs",
+              "pairs": [
+                {
+                  "mt": "żiemel → debba",
+                  "en": "horse → mare"
+                },
+                {
+                  "mt": "raġel → mara",
+                  "en": "man → woman"
+                },
+                {
+                  "mt": "missier → omm",
+                  "en": "father → mother"
+                },
+                {
+                  "mt": "ħu → oħt",
+                  "en": "brother → sister"
+                },
+                {
+                  "mt": "barri → baqra",
+                  "en": "bull → cow"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "rita",
+              "say": "This white cat (feminine)",
+              "answer": [
+                "Din",
+                "il-qattusa",
+                "bajda"
+              ],
+              "distractors": [
+                "Dan",
+                "abjad",
+                "kbir"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "More Maltese Kitchen Pictures",
+          "rounds": [
+            {
+              "type": "visual-match",
+              "title": "Match the Maltese kitchen items!",
+              "prompt": "Drag each Maltese word onto its photo",
+              "items": [
+                {
+                  "mt": "te",
+                  "en": "tea",
+                  "img": "assets/food/te.png"
+                },
+                {
+                  "mt": "ħalib",
+                  "en": "milk",
+                  "img": "assets/food/halib.png"
+                },
+                {
+                  "mt": "ħut",
+                  "en": "fish",
+                  "img": "assets/food/hut.png"
+                },
+                {
+                  "mt": "għaġin",
+                  "en": "pasta",
+                  "img": "assets/food/ghagin.png"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "marija",
+              "say": "Ilna ma nieħdu kafè flimkien",
+              "answer": [
+                "We",
+                "haven't",
+                "had",
+                "coffee",
+                "together",
+                "in",
+                "ages"
+              ],
+              "distractors": [
+                "tea",
+                "water",
+                "tomorrow"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "rita",
+              "say": "On the bottom shelf on the right",
+              "answer": [
+                "Fl-ixkaffa",
+                "t'isfel",
+                "in-naħa",
+                "tal-lemin"
+              ],
+              "distractors": [
+                "xellug",
+                "quddiem",
+                "knisja"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Grand MQF 1 Finale Boss!",
+          "rounds": [
+            {
+              "type": "sort-bins",
+              "title": "Grand Gender & Pair Challenge",
+              "prompt": "Sort Masculine vs. Feminine forms!",
+              "bins": [
+                "Masculine",
+                "Feminine"
+              ],
+              "items": [
+                {
+                  "word": "tabib (doctor m.)",
+                  "bin": 0,
+                  "explain": "Masculine"
+                },
+                {
+                  "word": "tabiba (doctor f.)",
+                  "bin": 1,
+                  "explain": "Feminine (+ -a)"
+                },
+                {
+                  "word": "żiemel (horse m.)",
+                  "bin": 0,
+                  "explain": "Masculine (irregular)"
+                },
+                {
+                  "word": "baqra (cow f.)",
+                  "bin": 1,
+                  "explain": "Feminine of barri"
+                },
+                {
+                  "word": "papra (duck f.)",
+                  "bin": 1,
+                  "explain": "Feminine of papru"
+                },
+                {
+                  "word": "xadin (monkey m.)",
+                  "bin": 0,
+                  "explain": "Masculine"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "marija",
+              "say": "Imxi mmorru f'dak ta' quddiem il-knisja",
+              "answer": [
+                "Come",
+                "on",
+                "let's",
+                "go",
+                "to",
+                "the",
+                "one",
+                "by",
+                "the",
+                "church"
+              ],
+              "distractors": [
+                "school",
+                "square",
+                "sea"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "wejter",
+              "say": "Thank you Madam. Have a good day!",
+              "answer": [
+                "Grazzi",
+                "Sinjura.",
+                "Il-ġurnata",
+                "t-tajba!"
+              ],
+              "distractors": [
+                "Bonġu",
+                "Kollox",
+                "sew"
+              ],
+              "hint": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
