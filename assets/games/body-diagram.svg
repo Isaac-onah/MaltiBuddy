@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" fill="none">
+  <!-- Soft sky backdrop -->
+  <rect x="0" y="0" width="600" height="440" rx="22" fill="#f0f9ff"/>
+  <ellipse cx="300" cy="404" rx="76" ry="14" fill="#bae6fd" opacity="0.65"/>
+
+  <!-- Cartoon Full-Body Character (centered at x=300) -->
+  <g stroke="#1e293b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Hair back -->
+    <path d="M254 94c0-30 20-52 46-52s46 22 46 52c0 8-2 15-5 20h-82c-3-5-5-12-5-20z" fill="#5c3a21"/>
+    <!-- Ears -->
+    <circle cx="255" cy="116" r="10" fill="#f6c49f"/>
+    <circle cx="345" cy="116" r="10" fill="#f6c49f"/>
+    <!-- Neck -->
+    <rect x="288" y="152" width="24" height="22" rx="8" fill="#f6c49f"/>
+    <!-- Head / Face -->
+    <ellipse cx="300" cy="112" rx="44" ry="48" fill="#fbd3b6"/>
+    <!-- Hair fringe -->
+    <path d="M258 96c6-22 22-36 42-36 19 0 34 11 41 30-11-6-23-9-38-9-18 0-32 6-45 15z" fill="#5c3a21"/>
+    <!-- Eyes -->
+    <circle cx="284" cy="112" r="4.2" fill="#1e293b" stroke="none"/>
+    <circle cx="316" cy="112" r="4.2" fill="#1e293b" stroke="none"/>
+    <circle cx="285.5" cy="110.5" r="1.4" fill="#ffffff" stroke="none"/>
+    <circle cx="317.5" cy="110.5" r="1.4" fill="#ffffff" stroke="none"/>
+    <!-- Eyebrows -->
+    <path d="M275 102q9-5 17 0" stroke-width="2.4"/>
+    <path d="M308 102q9-5 17 0" stroke-width="2.4"/>
+    <!-- Cheeks -->
+    <ellipse cx="272" cy="124" rx="7" ry="4" fill="#fda4af" opacity="0.55" stroke="none"/>
+    <ellipse cx="328" cy="124" rx="7" ry="4" fill="#fda4af" opacity="0.55" stroke="none"/>
+    <!-- Nose -->
+    <path d="M300 117c-2 6-3 9 2 10" stroke-width="2.4"/>
+    <!-- Smile / Mouth -->
+    <path d="M287 137q13 11 26 0" fill="#ffffff" stroke-width="2.6"/>
+
+    <!-- Left Arm & Hand -->
+    <path d="M256 184l-32 70c-3 7 1 14 8 17s14-1 17-8l21-46" fill="#cf142b"/>
+    <circle cx="228" cy="272" r="13" fill="#fbd3b6"/>
+    <!-- Right Arm & Hand -->
+    <path d="M344 184l32 70c3 7-1 14-8 17s-14-1-17-8l-21-46" fill="#cf142b"/>
+    <circle cx="372" cy="272" r="13" fill="#fbd3b6"/>
+
+    <!-- Torso / Maltese Red T-Shirt -->
+    <path d="M256 178c0-8 14-14 44-14s44 6 44 14l-6 104h-76l-6-104z" fill="#cf142b"/>
+    <!-- Shirt Collar & White Luzzu Stripe -->
+    <path d="M284 166q16 12 32 0" fill="#fbd3b6"/>
+    <rect x="261" y="218" width="78" height="14" rx="3" fill="#ffffff" stroke="none" opacity="0.92"/>
+    <circle cx="300" cy="225" r="4" fill="#f59e0b" stroke="none"/>
+
+    <!-- Shorts -->
+    <path d="M262 280h76l6 46h-36l-8-22-8 22h-36l6-46z" fill="#0369a1"/>
+
+    <!-- Legs -->
+    <rect x="266" y="324" width="22" height="58" rx="9" fill="#fbd3b6"/>
+    <rect x="312" y="324" width="22" height="58" rx="9" fill="#fbd3b6"/>
+
+    <!-- Shoes / Feet -->
+    <path d="M252 388c0-10 10-16 25-16h12v22h-33c-3 0-4-2-4-6z" fill="#1e293b"/>
+    <path d="M348 388c0-10-10-16-25-16h-12v22h33c3 0 4-2 4-6z" fill="#1e293b"/>
+    <rect x="255" y="390" width="34" height="5" rx="2.5" fill="#ffffff" stroke="none"/>
+    <rect x="311" y="390" width="34" height="5" rx="2.5" fill="#ffffff" stroke="none"/>
+  </g>
+
+  <!-- Crisp Leader Lines & Anchor Dots -->
+  <g stroke="#0284c7" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round">
+    <!-- Left 4 -->
+    <path d="M168 48 L244 48 L272 68"/>
+    <path d="M168 122 L248 122 L279 112"/>
+    <path d="M168 196 L252 196 L286 144"/>
+    <path d="M168 282 L214 274"/>
+    <!-- Right 4 -->
+    <path d="M432 48 L368 48 L352 110"/>
+    <path d="M432 122 L310 122"/>
+    <path d="M432 212 L344 212"/>
+    <path d="M432 344 L344 366"/>
+  </g>
+  <g fill="#0284c7" stroke="#ffffff" stroke-width="2">
+    <circle cx="272" cy="68" r="5"/>
+    <circle cx="279" cy="112" r="5"/>
+    <circle cx="286" cy="144" r="5"/>
+    <circle cx="214" cy="274" r="5"/>
+    <circle cx="352" cy="110" r="5"/>
+    <circle cx="310" cy="122" r="5"/>
+    <circle cx="344" cy="212" r="5"/>
+    <circle cx="344" cy="366" r="5"/>
+  </g>
+</svg>
