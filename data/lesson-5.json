@@ -7,112 +7,398 @@
       {
         "title": "Pronominal Suffixes on Nouns (ras = head)",
         "summary": "Attached to nouns to show possession. Note -ja, -k, -h when the noun ends in a vowel (e.g. ħu → ħija, ħuk, ħuh).",
-        "headers": ["English", "ras (head)", "ħu (brother)", "omm (mother)", "Suffix"],
+        "headers": [
+          "English",
+          "ras (head)",
+          "ħu (brother)",
+          "omm (mother)",
+          "Suffix"
+        ],
         "rows": [
-          ["my", "rasi", "ħija", "ommi", "-i / -ja"],
-          ["your", "rasek", "ħuk", "ommok", "-ek / -k / -ok"],
-          ["his", "rasu", "ħuh", "ommu", "-u / -h"],
-          ["her", "rasha", "ħuha", "ommha", "-ha"],
-          ["our", "rasna", "ħuna", "ommna", "-na"],
-          ["your (pl.)", "raskom", "ħukom", "ommkom", "-kom"],
-          ["their", "rashom", "ħuhom", "ommhom", "-hom"]
+          [
+            "my",
+            "rasi",
+            "ħija",
+            "ommi",
+            "-i / -ja"
+          ],
+          [
+            "your",
+            "rasek",
+            "ħuk",
+            "ommok",
+            "-ek / -k / -ok"
+          ],
+          [
+            "his",
+            "rasu",
+            "ħuh",
+            "ommu",
+            "-u / -h"
+          ],
+          [
+            "her",
+            "rasha",
+            "ħuha",
+            "ommha",
+            "-ha"
+          ],
+          [
+            "our",
+            "rasna",
+            "ħuna",
+            "ommna",
+            "-na"
+          ],
+          [
+            "your (pl.)",
+            "raskom",
+            "ħukom",
+            "ommkom",
+            "-kom"
+          ],
+          [
+            "their",
+            "rashom",
+            "ħuhom",
+            "ommhom",
+            "-hom"
+          ]
         ]
       },
       {
         "title": "Pronominal Suffixes on Verbs (kiteb = wrote, ra = saw)",
         "summary": "Attached to verbs to show the object. Note -ni instead of -i for 'me'.",
-        "headers": ["English", "kiteb (wrote)", "ra (saw)", "Suffix"],
+        "headers": [
+          "English",
+          "kiteb (wrote)",
+          "ra (saw)",
+          "Suffix"
+        ],
         "rows": [
-          ["me", "kitibni", "rani", "-ni"],
-          ["you", "kitbek", "rak", "-ek / -k"],
-          ["him", "kitbu", "rah", "-u / -h"],
-          ["her", "kitibha", "raha", "-ha"],
-          ["us", "kitibna", "rana", "-na"],
-          ["you (pl.)", "kitibkom", "rakom", "-kom"],
-          ["them", "kitibhom", "rahom", "-hom"]
+          [
+            "me",
+            "kitibni",
+            "rani",
+            "-ni"
+          ],
+          [
+            "you",
+            "kitbek",
+            "rak",
+            "-ek / -k"
+          ],
+          [
+            "him",
+            "kitbu",
+            "rah",
+            "-u / -h"
+          ],
+          [
+            "her",
+            "kitibha",
+            "raha",
+            "-ha"
+          ],
+          [
+            "us",
+            "kitibna",
+            "rana",
+            "-na"
+          ],
+          [
+            "you (pl.)",
+            "kitibkom",
+            "rakom",
+            "-kom"
+          ],
+          [
+            "them",
+            "kitibhom",
+            "rahom",
+            "-hom"
+          ]
         ]
       },
       {
         "title": "Pronominal Suffixes on Prepositions",
         "summary": "Attached to prepositions like bħal (like), fi (in), ma' (with), ta' (of), and għand (to have).",
-        "headers": ["English", "bħal (like)", "fi (in)", "ma' (with)", "ta' (of)"],
+        "headers": [
+          "English",
+          "bħal (like)",
+          "fi (in)",
+          "ma' (with)",
+          "ta' (of)"
+        ],
         "rows": [
-          ["me / mine", "bħali", "fija", "miegħi", "tiegħi"],
-          ["you / yours", "bħalek", "fik", "miegħek", "tiegħek"],
-          ["him / his", "bħalu", "fih", "miegħu", "tiegħu"],
-          ["her / hers", "bħalha", "fiha", "magħha", "tagħha"],
-          ["us / ours", "bħalna", "fina", "magħna", "tagħna"],
-          ["you (pl.)", "bħalkom", "fikom", "magħkom", "tagħkom"],
-          ["them / theirs", "bħalhom", "fihom", "magħhom", "tagħhom"]
+          [
+            "me / mine",
+            "bħali",
+            "fija",
+            "miegħi",
+            "tiegħi"
+          ],
+          [
+            "you / yours",
+            "bħalek",
+            "fik",
+            "miegħek",
+            "tiegħek"
+          ],
+          [
+            "him / his",
+            "bħalu",
+            "fih",
+            "miegħu",
+            "tiegħu"
+          ],
+          [
+            "her / hers",
+            "bħalha",
+            "fiha",
+            "magħha",
+            "tagħha"
+          ],
+          [
+            "us / ours",
+            "bħalna",
+            "fina",
+            "magħna",
+            "tagħna"
+          ],
+          [
+            "you (pl.)",
+            "bħalkom",
+            "fikom",
+            "magħkom",
+            "tagħkom"
+          ],
+          [
+            "them / theirs",
+            "bħalhom",
+            "fihom",
+            "magħhom",
+            "tagħhom"
+          ]
         ]
       }
     ]
   },
   "vocabulary": [
-    { "maltese": "allerġija", "english": "allergy", "image": "assets/health/allergija.png" },
-    { "maltese": "appuntament", "english": "appointment", "image": "assets/health/appuntament.png" },
-    { "maltese": "ċentru tas-saħħa", "english": "health centre / polyclinic", "accept_maltese": ["poliklinika"], "accept_english": ["health centre", "polyclinic"], "image": "assets/health/centru-tas-sahha.png" },
-    { "maltese": "ċertifikat", "english": "medical certificate", "accept_english": ["certificate"], "image": "assets/health/certifikat.png" },
-    { "maltese": "dieta", "english": "diet", "image": "assets/health/dieta.png" },
-    { "maltese": "infezzjoni", "english": "infection", "image": "assets/health/infezzjoni.png" },
-    { "maltese": "ingwent", "english": "ointment", "image": "assets/health/ingwent.png" },
-    { "maltese": "in-numru tat-telefown tal-isptar", "english": "hospital telephone number", "image": "assets/health/numru-isptar.png" },
-    { "maltese": "intolleranza", "english": "intolerance", "image": "assets/health/intolleranza.png" },
-    { "maltese": "kundizzjoni", "english": "health condition", "accept_english": ["condition"], "image": "assets/health/kundizzjoni.png" },
-    { "maltese": "marda", "english": "illness / disease", "accept_english": ["illness", "disease"], "image": "assets/health/marda.png" },
-    { "maltese": "mediċina", "english": "medicine", "image": "assets/health/medicina.png" },
-    { "maltese": "operazzjoni", "english": "operation / surgery", "accept_english": ["operation", "surgery"], "image": "assets/health/operazzjoni.png" },
-    { "maltese": "pillola", "english": "pill", "image": "assets/health/pillola.png" },
-    { "maltese": "raxx", "english": "rash", "image": "assets/health/raxx.png" },
-    { "maltese": "speċjalista", "english": "specialist", "image": "assets/health/specjalista.png" },
-    { "maltese": "ras", "english": "head" },
-    { "maltese": "wiċċ", "english": "face" },
-    { "maltese": "sieq", "english": "leg / foot", "accept_english": ["leg", "foot"] },
-    { "maltese": "dahar", "english": "back" },
-    { "maltese": "id", "english": "hand / arm", "accept_english": ["hand", "arm"] },
-    { "maltese": "uġigħ", "english": "pain" },
-    { "maltese": "tabib", "english": "doctor" },
-    { "maltese": "stordut", "english": "dizzy" }
+    {
+      "maltese": "allerġija",
+      "english": "allergy",
+      "image": "assets/health/allergija.png"
+    },
+    {
+      "maltese": "appuntament",
+      "english": "appointment",
+      "image": "assets/health/appuntament.png"
+    },
+    {
+      "maltese": "ċentru tas-saħħa",
+      "english": "health centre / polyclinic",
+      "accept_maltese": [
+        "poliklinika"
+      ],
+      "accept_english": [
+        "health centre",
+        "polyclinic"
+      ],
+      "image": "assets/health/centru-tas-sahha.png"
+    },
+    {
+      "maltese": "ċertifikat",
+      "english": "medical certificate",
+      "accept_english": [
+        "certificate"
+      ],
+      "image": "assets/health/certifikat.png"
+    },
+    {
+      "maltese": "dieta",
+      "english": "diet",
+      "image": "assets/health/dieta.png"
+    },
+    {
+      "maltese": "infezzjoni",
+      "english": "infection",
+      "image": "assets/health/infezzjoni.png"
+    },
+    {
+      "maltese": "ingwent",
+      "english": "ointment",
+      "image": "assets/health/ingwent.png"
+    },
+    {
+      "maltese": "in-numru tat-telefown tal-isptar",
+      "english": "hospital telephone number",
+      "image": "assets/health/numru-isptar.png"
+    },
+    {
+      "maltese": "intolleranza",
+      "english": "intolerance",
+      "image": "assets/health/intolleranza.png"
+    },
+    {
+      "maltese": "kundizzjoni",
+      "english": "health condition",
+      "accept_english": [
+        "condition"
+      ],
+      "image": "assets/health/kundizzjoni.png"
+    },
+    {
+      "maltese": "marda",
+      "english": "illness / disease",
+      "accept_english": [
+        "illness",
+        "disease"
+      ],
+      "image": "assets/health/marda.png"
+    },
+    {
+      "maltese": "mediċina",
+      "english": "medicine",
+      "image": "assets/health/medicina.png"
+    },
+    {
+      "maltese": "operazzjoni",
+      "english": "operation / surgery",
+      "accept_english": [
+        "operation",
+        "surgery"
+      ],
+      "image": "assets/health/operazzjoni.png"
+    },
+    {
+      "maltese": "pillola",
+      "english": "pill",
+      "image": "assets/health/pillola.png"
+    },
+    {
+      "maltese": "raxx",
+      "english": "rash",
+      "image": "assets/health/raxx.png"
+    },
+    {
+      "maltese": "speċjalista",
+      "english": "specialist",
+      "image": "assets/health/specjalista.png"
+    },
+    {
+      "maltese": "ras",
+      "english": "head"
+    },
+    {
+      "maltese": "wiċċ",
+      "english": "face"
+    },
+    {
+      "maltese": "sieq",
+      "english": "leg / foot",
+      "accept_english": [
+        "leg",
+        "foot"
+      ]
+    },
+    {
+      "maltese": "dahar",
+      "english": "back"
+    },
+    {
+      "maltese": "id",
+      "english": "hand / arm",
+      "accept_english": [
+        "hand",
+        "arm"
+      ]
+    },
+    {
+      "maltese": "uġigħ",
+      "english": "pain"
+    },
+    {
+      "maltese": "tabib",
+      "english": "doctor"
+    },
+    {
+      "maltese": "stordut",
+      "english": "dizzy"
+    }
   ],
   "multiple_choice": [
     {
       "question": "Jiena ___ kelb jismu Niko.",
-      "options": ["għandi", "għandek", "għandu"],
+      "options": [
+        "għandi",
+        "għandek",
+        "għandu"
+      ],
       "answer": "għandi"
     },
     {
       "question": "Int ___ qattus kbir u sabiħ.",
-      "options": ["għandek", "għandha", "għandhom"],
+      "options": [
+        "għandek",
+        "għandha",
+        "għandhom"
+      ],
       "answer": "għandek"
     },
     {
       "question": "Hu ___ ħuta tal-ilma ħelu.",
-      "options": ["għandu", "għandkom", "għandhom"],
+      "options": [
+        "għandu",
+        "għandkom",
+        "għandhom"
+      ],
       "answer": "għandu"
     },
     {
       "question": "Hi ___ għasfur.",
-      "options": ["għandha", "għandkom", "għandna"],
+      "options": [
+        "għandha",
+        "għandkom",
+        "għandna"
+      ],
       "answer": "għandha"
     },
     {
       "question": "Aħna ___ l-fniek id-dar.",
-      "options": ["għandna", "għandek", "għandhom"],
+      "options": [
+        "għandna",
+        "għandek",
+        "għandhom"
+      ],
       "answer": "għandna"
     },
     {
       "question": "Intom ___ ħafna tiġieġ fir-razzett.",
-      "options": ["għandkom", "għandna", "għandhom"],
+      "options": [
+        "għandkom",
+        "għandna",
+        "għandhom"
+      ],
       "answer": "għandkom"
     },
     {
       "question": "Huma ___ żiemel kbir.",
-      "options": ["għandhom", "għandek", "għandha"],
+      "options": [
+        "għandhom",
+        "għandek",
+        "għandha"
+      ],
       "answer": "għandhom"
     },
     {
       "question": "Which suffix is attached to a verb to mean “me” (as in “He saw me”)?",
-      "options": ["-ni", "-i", "-ja", "-u"],
+      "options": [
+        "-ni",
+        "-i",
+        "-ja",
+        "-u"
+      ],
       "answer": "-ni"
     }
   ],
@@ -174,27 +460,48 @@
     "questions": [
       {
         "question": "X'kienet qed tagħmel Marija meta żelqet?",
-        "options": ["Kienet qed taħsel l-art", "Kienet qed issajjar", "Kienet qed taqra", "Kienet qed timxi barra"],
+        "options": [
+          "Kienet qed taħsel l-art",
+          "Kienet qed issajjar",
+          "Kienet qed taqra",
+          "Kienet qed timxi barra"
+        ],
         "answer": "Kienet qed taħsel l-art"
       },
       {
         "question": "Liema partijiet tal-ġisem semmiet Marija?",
-        "options": ["Sieqha, daharha, rasha u idha", "Wiċċha biss", "Widnejha biss", "Xejn"],
+        "options": [
+          "Sieqha, daharha, rasha u idha",
+          "Wiċċha biss",
+          "Widnejha biss",
+          "Xejn"
+        ],
         "answer": "Sieqha, daharha, rasha u idha"
       },
       {
         "question": "Lil min se jġib Felix?",
-        "options": ["It-tabib", "Il-pulizija", "Lill-ħabib tiegħu", "Lix-xufier"],
+        "options": [
+          "It-tabib",
+          "Il-pulizija",
+          "Lill-ħabib tiegħu",
+          "Lix-xufier"
+        ],
         "answer": "It-tabib"
       }
-    ]
+    ],
+    "text_en": "Marija was cleaning, and all of a sudden she slipped.\nMarija: Ouch, what pain! Ouch...\nFelix: What happened, Marija?\nMarija: I was washing the floor and suddenly I slipped. I hurt my leg. And my back hurts too. Even my head feels dizzy. I hope I didn't break my hand as well.\nFelix: Oh no, don't take it too hard. Hold on to me so I can help you to your bedroom, and stay there resting in your bed. I'll call the doctor for you now."
   },
   "revision": [
     {
       "from_lesson": 4,
       "type": "mcq",
       "question": "Which demonstrative pronoun means “these” (close, plural)?",
-      "options": ["Dawn", "Dawk", "Dan", "Din"],
+      "options": [
+        "Dawn",
+        "Dawk",
+        "Dan",
+        "Din"
+      ],
       "answer": "Dawn"
     },
     {
@@ -208,7 +515,12 @@
       "from_lesson": 3,
       "type": "mcq",
       "question": "What does “ġo” mean?",
-      "options": ["inside", "with", "from", "until"],
+      "options": [
+        "inside",
+        "with",
+        "from",
+        "until"
+      ],
       "answer": "inside"
     }
   ]

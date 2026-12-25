@@ -7,87 +7,247 @@
       {
         "title": "L-Innu Malti (Maltese National Hymn)",
         "summary": "Written by Dun Karm Psaila, the National Poet of Malta.",
-        "headers": ["Maltese", "English"],
+        "headers": [
+          "Maltese",
+          "English"
+        ],
         "rows": [
-          ["Lil din l-art ħelwa, l-Omm li tatna isimha,", "This sweet land, the Mother that gave us her name,"],
-          ["Ħares, Mulej, kif dejjem Int ħarist:", "Protect (her), Lord, as always You protected (her):"],
-          ["Ftakar li lilha bil-oħla dawl libbist.", "Remember that her (You) clothed with the sweetest light."],
-          ["Agħti, kbir Alla, id-dehen lil min jaħkimha,", "Give, great God, discernment to (those) who rule her,"],
-          ["Rodd il-ħniena lis-sid, saħħa 'l-ħaddiem:", "Return mercy to the owner, health to the worker:"],
-          ["Seddaq il-għaqda fil-Maltin u s-sliem.", "Render righteous the unity in the Maltese and the peace."]
+          [
+            "Lil din l-art ħelwa, l-Omm li tatna isimha,",
+            "This sweet land, the Mother that gave us her name,"
+          ],
+          [
+            "Ħares, Mulej, kif dejjem Int ħarist:",
+            "Protect (her), Lord, as always You protected (her):"
+          ],
+          [
+            "Ftakar li lilha bil-oħla dawl libbist.",
+            "Remember that her (You) clothed with the sweetest light."
+          ],
+          [
+            "Agħti, kbir Alla, id-dehen lil min jaħkimha,",
+            "Give, great God, discernment to (those) who rule her,"
+          ],
+          [
+            "Rodd il-ħniena lis-sid, saħħa 'l-ħaddiem:",
+            "Return mercy to the owner, health to the worker:"
+          ],
+          [
+            "Seddaq il-għaqda fil-Maltin u s-sliem.",
+            "Render righteous the unity in the Maltese and the peace."
+          ]
         ]
       },
       {
         "title": "Ħal & Definite Article in Village Names",
         "summary": "Ħal comes from raħal (village). Never use a dash unless Ħal assimilates with the first letter of the village name (except Ħal Lija and Ħal Luqa).",
-        "headers": ["Rule", "Examples"],
+        "headers": [
+          "Rule",
+          "Examples"
+        ],
         "rows": [
-          ["Ħal (no dash)", "Ħal Balzan, Ħal Qormi, Ħal Għaxaq, Ħal Kirkop, Ħal Lija, Ħal Luqa, Ħal Safi, Ħal Tarxien"],
-          ["Ħal assimilated (with dash)", "Ħad-Dingli, Ħaż-Żabbar, Ħaż-Żebbuġ"],
-          ["Keep the definite article", "Il-Birgu, Il-Qala, In-Nadur, Ix-Xewkija, Il-Belt Valletta, L-Imdina, Tas-Sliema"]
+          [
+            "Ħal (no dash)",
+            "Ħal Balzan, Ħal Qormi, Ħal Għaxaq, Ħal Kirkop, Ħal Lija, Ħal Luqa, Ħal Safi, Ħal Tarxien"
+          ],
+          [
+            "Ħal assimilated (with dash)",
+            "Ħad-Dingli, Ħaż-Żabbar, Ħaż-Żebbuġ"
+          ],
+          [
+            "Keep the definite article",
+            "Il-Birgu, Il-Qala, In-Nadur, Ix-Xewkija, Il-Belt Valletta, L-Imdina, Tas-Sliema"
+          ]
         ]
       },
       {
         "title": "The Maltese Archipelago — Cultural Facts",
-        "headers": ["Topic", "Details"],
+        "headers": [
+          "Topic",
+          "Details"
+        ],
         "rows": [
-          ["Islands", "Malta (c. 245 sq. km), Għawdex (Gozo, c. 67 sq. km), Kemmuna (Comino), Kemmunett, Filfla, Il-Gżejjer ta' San Pawl"],
-          ["National Poet", "Dun Karm Psaila (born 18 Oct 1871 in Ħaż-Żebbuġ, died 1961)"],
-          ["National Bird", "Blue Rock Thrush (il-Merill)"],
-          ["National Plant", "Maltese Centaury (Widnet il-Baħar)"]
+          [
+            "Islands",
+            "Malta (c. 245 sq. km), Għawdex (Gozo, c. 67 sq. km), Kemmuna (Comino), Kemmunett, Filfla, Il-Gżejjer ta' San Pawl"
+          ],
+          [
+            "National Poet",
+            "Dun Karm Psaila (born 18 Oct 1871 in Ħaż-Żebbuġ, died 1961)"
+          ],
+          [
+            "National Bird",
+            "Blue Rock Thrush (il-Merill)"
+          ],
+          [
+            "National Plant",
+            "Maltese Centaury (Widnet il-Baħar)"
+          ]
         ]
       }
     ]
   },
   "vocabulary": [
-    { "maltese": "persunaġġ", "english": "personality / public figure" },
-    { "maltese": "poeta", "english": "poet" },
-    { "maltese": "poeżija", "english": "poem" },
-    { "maltese": "qassis", "english": "priest" },
-    { "maltese": "baħħar", "english": "sailor" },
-    { "maltese": "bidwija", "english": "farmer (feminine)", "accept_english": ["farmer"] },
-    { "maltese": "dizzjunarju", "english": "dictionary" },
-    { "maltese": "L-Innu Malti", "english": "the Maltese National Hymn", "accept_english": ["Maltese National Hymn", "National Anthem"] },
-    { "maltese": "raħal", "english": "village" },
-    { "maltese": "belt", "english": "city / town", "accept_english": ["city", "town"] },
-    { "maltese": "gżira", "english": "island" },
-    { "maltese": "barrani", "english": "foreigner (masculine)", "accept_english": ["foreigner"] },
-    { "maltese": "barranija", "english": "foreigner (feminine)", "accept_english": ["foreigner"] },
-    { "maltese": "Inti mnejn int?", "english": "Where are you from?", "accept_maltese": ["Int mnejn int?"] },
-    { "maltese": "Hemm noqgħod.", "english": "I live there." },
-    { "maltese": "Tant ieħor.", "english": "Likewise / Same here.", "accept_english": ["likewise", "same here"] },
-    { "maltese": "Għandek żball.", "english": "You are mistaken.", "accept_english": ["you're wrong", "you are wrong"] },
-    { "maltese": "Proset tassew.", "english": "Well done indeed." }
+    {
+      "maltese": "persunaġġ",
+      "english": "personality / public figure"
+    },
+    {
+      "maltese": "poeta",
+      "english": "poet"
+    },
+    {
+      "maltese": "poeżija",
+      "english": "poem"
+    },
+    {
+      "maltese": "qassis",
+      "english": "priest"
+    },
+    {
+      "maltese": "baħħar",
+      "english": "sailor"
+    },
+    {
+      "maltese": "bidwija",
+      "english": "farmer (feminine)",
+      "accept_english": [
+        "farmer"
+      ]
+    },
+    {
+      "maltese": "dizzjunarju",
+      "english": "dictionary"
+    },
+    {
+      "maltese": "L-Innu Malti",
+      "english": "the Maltese National Hymn",
+      "accept_english": [
+        "Maltese National Hymn",
+        "National Anthem"
+      ]
+    },
+    {
+      "maltese": "raħal",
+      "english": "village"
+    },
+    {
+      "maltese": "belt",
+      "english": "city / town",
+      "accept_english": [
+        "city",
+        "town"
+      ]
+    },
+    {
+      "maltese": "gżira",
+      "english": "island"
+    },
+    {
+      "maltese": "barrani",
+      "english": "foreigner (masculine)",
+      "accept_english": [
+        "foreigner"
+      ]
+    },
+    {
+      "maltese": "barranija",
+      "english": "foreigner (feminine)",
+      "accept_english": [
+        "foreigner"
+      ]
+    },
+    {
+      "maltese": "Inti mnejn int?",
+      "english": "Where are you from?",
+      "accept_maltese": [
+        "Int mnejn int?"
+      ]
+    },
+    {
+      "maltese": "Hemm noqgħod.",
+      "english": "I live there."
+    },
+    {
+      "maltese": "Tant ieħor.",
+      "english": "Likewise / Same here.",
+      "accept_english": [
+        "likewise",
+        "same here"
+      ]
+    },
+    {
+      "maltese": "Għandek żball.",
+      "english": "You are mistaken.",
+      "accept_english": [
+        "you're wrong",
+        "you are wrong"
+      ]
+    },
+    {
+      "maltese": "Proset tassew.",
+      "english": "Well done indeed."
+    }
   ],
   "multiple_choice": [
     {
       "question": "Fejn twieled Dun Karm Psaila?",
-      "options": ["Ħaż-Żebbuġ", "Il-Belt Valletta", "L-Imdina", "Il-Mellieħa"],
+      "options": [
+        "Ħaż-Żebbuġ",
+        "Il-Belt Valletta",
+        "L-Imdina",
+        "Il-Mellieħa"
+      ],
       "answer": "Ħaż-Żebbuġ"
     },
     {
       "question": "X'kienet il-professjoni ta' Dun Karm?",
-      "options": ["Qassis, għalliem, librar u poeta", "Baħħar u bidwi", "Tabib u speċjalista", "Xufier"],
+      "options": [
+        "Qassis, għalliem, librar u poeta",
+        "Baħħar u bidwi",
+        "Tabib u speċjalista",
+        "Xufier"
+      ],
       "answer": "Qassis, għalliem, librar u poeta"
     },
     {
       "question": "Which village name is written correctly according to the Ħal assimilation rule?",
-      "options": ["Ħad-Dingli", "Ħal-Dingli", "Ħad Dingli", "Ħal-Qormi"],
+      "options": [
+        "Ħad-Dingli",
+        "Ħal-Dingli",
+        "Ħad Dingli",
+        "Ħal-Qormi"
+      ],
       "answer": "Ħad-Dingli"
     },
     {
       "question": "Which village name keeps Ħal separate (no dash)?",
-      "options": ["Ħal Lija", "Ħal-Lija", "Ħaż-Żabbar", "Ħad-Dingli"],
+      "options": [
+        "Ħal Lija",
+        "Ħal-Lija",
+        "Ħaż-Żabbar",
+        "Ħad-Dingli"
+      ],
       "answer": "Ħal Lija"
     },
     {
       "question": "What is the capital city of Gozo?",
-      "options": ["Ir-Rabat, Għawdex", "Il-Belt Valletta", "Għajnsielem", "Ix-Xewkija"],
+      "options": [
+        "Ir-Rabat, Għawdex",
+        "Il-Belt Valletta",
+        "Għajnsielem",
+        "Ix-Xewkija"
+      ],
       "answer": "Ir-Rabat, Għawdex"
     },
     {
       "question": "What is the national bird of Malta?",
-      "options": ["Blue Rock Thrush", "Maltese Centaury", "Flamingo", "Eagle"],
+      "options": [
+        "Blue Rock Thrush",
+        "Maltese Centaury",
+        "Flamingo",
+        "Eagle"
+      ],
       "answer": "Blue Rock Thrush"
     }
   ],
@@ -111,7 +271,10 @@
       "sentence": "Jien ___ -Mellieħa. (I am from Mellieħa.)",
       "hint": "from the (mill)",
       "answer": "mill",
-      "answers": ["mill", "mill-"]
+      "answers": [
+        "mill",
+        "mill-"
+      ]
     },
     {
       "sentence": "Jiena mhux Malti. Jiena ___. (foreigner, masc.)",
@@ -131,15 +294,26 @@
       "questions": [
         {
           "question": "B'liema lingwa kien jikteb fil-bidu Dun Karm?",
-          "options": ["Bit-Taljan", "Bl-Ingliż", "Bil-Franċiż", "Bil-Għarbi"],
+          "options": [
+            "Bit-Taljan",
+            "Bl-Ingliż",
+            "Bil-Franċiż",
+            "Bil-Għarbi"
+          ],
           "answer": "Bit-Taljan"
         },
         {
           "question": "X'kien jisimha l-ewwel poeżija tiegħu bil-Malti?",
-          "options": ["Quddiem Xbieha tal-Madonna", "L-Innu Malti", "Il-Ħajja Raħlija", "Id-Dizzjunarju"],
+          "options": [
+            "Quddiem Xbieha tal-Madonna",
+            "L-Innu Malti",
+            "Il-Ħajja Raħlija",
+            "Id-Dizzjunarju"
+          ],
           "answer": "Quddiem Xbieha tal-Madonna"
         }
-      ]
+      ],
+      "text_en": "Dun Karm Psaila was born on 18 October 1871. He was from Ħaż-Żebbuġ. His father's name was Philip and he was a sailor. His mother's name was Lunzjata and she was a farmer. Dun Karm became a priest in 1894. He was also a teacher and an assistant librarian. He was also a very fine poet. At first he used to write poems in Italian, but later he began writing in Maltese. His first poem in Maltese was titled 'Quddiem Xbieha tal-Madonna' (Before an Image of Our Lady). Dun Karm is the National Poet of Malta. He wrote the Maltese National Anthem. He died in 1961 and was buried in the Ħaż-Żebbuġ cemetery."
     },
     {
       "title": "Djalogu 1: Int minn fejn int?",
@@ -147,10 +321,16 @@
       "questions": [
         {
           "question": "Minn fejn hu Kelliem 1?",
-          "options": ["Mix-Xewkija (Għawdex)", "Mill-Mellieħa", "Mill-Belt", "Minn Ħaż-Żebbuġ"],
+          "options": [
+            "Mix-Xewkija (Għawdex)",
+            "Mill-Mellieħa",
+            "Mill-Belt",
+            "Minn Ħaż-Żebbuġ"
+          ],
           "answer": "Mix-Xewkija (Għawdex)"
         }
-      ]
+      ],
+      "text_en": "Kelliem 1: Hello. Where are you from?\nKelliem 2: Hello. I'm from Mellieħa. And where are you from?\nKelliem 1: I'm from Xewkija.\nKelliem 2: You're Gozitan then?\nKelliem 1: Yes, I live there.\nKelliem 2: Nice to meet you.\nKelliem 1: Likewise."
     },
     {
       "title": "Djalogu 2: Jien m'iniex minn hemm",
@@ -158,10 +338,16 @@
       "questions": [
         {
           "question": "Minn fejn hu Kelliem 2?",
-          "options": ["Mill-Belt", "Minn Għawdex", "Mix-Xewkija", "Barrani"],
+          "options": [
+            "Mill-Belt",
+            "Minn Għawdex",
+            "Mix-Xewkija",
+            "Barrani"
+          ],
           "answer": "Mill-Belt"
         }
-      ]
+      ],
+      "text_en": "Kelliem 1: Good morning. Are you Gozitan?\nKelliem 2: No, you're mistaken. You're probably confusing me with someone else. I'm from Valletta.\nKelliem 1: Excuse me, I mistook you for someone else.\nKelliem 2: Where are you from?\nKelliem 1: I'm not Maltese. I'm a foreigner.\nKelliem 2: Well done, you speak Maltese so well!\nKelliem 1: Yes, I'm learning it.\nKelliem 2: Truly well done."
     }
   ],
   "revision": [
@@ -169,7 +355,12 @@
       "from_lesson": 5,
       "type": "mcq",
       "question": "Which suffix means “my” on a noun ending in a consonant (like ras → rasi)?",
-      "options": ["-i", "-ek", "-u", "-ha"],
+      "options": [
+        "-i",
+        "-ek",
+        "-u",
+        "-ha"
+      ],
       "answer": "-i"
     },
     {

@@ -7,99 +7,334 @@
       {
         "title": "The Noun and its Gender (In-Nom u l-Ġens Tiegħu)",
         "summary": "Maltese nouns are either masculine (maskil) or feminine (femminil). Generally, feminine nouns end in -a, while masculine nouns end in a consonant or -i / -u.",
-        "headers": ["Rule", "Masculine", "Feminine"],
+        "headers": [
+          "Rule",
+          "Masculine",
+          "Feminine"
+        ],
         "rows": [
-          ["General endings", "vapur, dingi, dudu", "kuċċarina, skutella, kutra"],
-          ["Add -a for feminine", "avukat, infermier, qattus, għalliem", "avukata, infermiera, qattusa, għalliema"],
-          ["Irregular pairs", "raġel, żiemel", "mara, debba"],
-          ["Plural (both genders)", "avukati, infermiera, qtates, għalliema", "avukati, infermiera, qtates, għalliema"]
+          [
+            "General endings",
+            "vapur, dingi, dudu",
+            "kuċċarina, skutella, kutra"
+          ],
+          [
+            "Add -a for feminine",
+            "avukat, infermier, qattus, għalliem",
+            "avukata, infermiera, qattusa, għalliema"
+          ],
+          [
+            "Irregular pairs",
+            "raġel, żiemel",
+            "mara, debba"
+          ],
+          [
+            "Plural (both genders)",
+            "avukati, infermiera, qtates, għalliema",
+            "avukati, infermiera, qtates, għalliema"
+          ]
         ]
       },
       {
         "title": "New Verb & Expression (Fil-ħanut tal-kafè)",
-        "headers": ["Maltese", "Mamma / Root", "Imperative", "English"],
+        "headers": [
+          "Maltese",
+          "Mamma / Root",
+          "Imperative",
+          "English"
+        ],
         "rows": [
-          ["ġġib", "ġab (ġ-j-b)", "ġib / ġibu", "to bring"],
-          ["X'se tieħdu?", "—", "—", "What can I get you?"]
+          [
+            "ġġib",
+            "ġab (ġ-j-b)",
+            "ġib / ġibu",
+            "to bring"
+          ],
+          [
+            "X'se tieħdu?",
+            "—",
+            "—",
+            "What can I get you?"
+          ]
         ]
       }
     ]
   },
   "vocabulary": [
-    { "maltese": "bajtra tax-xewk", "english": "prickly pear", "image": "assets/food/bajtra.png" },
-    { "maltese": "banana", "english": "banana", "image": "assets/food/banana.png" },
-    { "maltese": "bettieħa", "english": "melon", "image": "assets/food/bettieha.png" },
-    { "maltese": "dulliegħa", "english": "watermelon", "image": "assets/food/dulliegha.png" },
-    { "maltese": "frawla", "english": "strawberry", "image": "assets/food/frawla.png" },
-    { "maltese": "għenba", "english": "grape", "image": "assets/food/ghenba.png" },
-    { "maltese": "ħawħa", "english": "peach", "image": "assets/food/hawha.png" },
-    { "maltese": "kiwi", "english": "kiwi", "image": "assets/food/kiwi.png" },
-    { "maltese": "lanġasa", "english": "pear", "image": "assets/food/langasa.png" },
-    { "maltese": "larinġa", "english": "orange", "image": "assets/food/laringa.png" },
-    { "maltese": "lumija", "english": "lemon", "image": "assets/food/lumija.png" },
-    { "maltese": "tina", "english": "fig", "image": "assets/food/tina.png" },
-    { "maltese": "tuffieħa", "english": "apple", "image": "assets/food/tuffieha.png" },
-    { "maltese": "basla", "english": "onion", "image": "assets/food/basla.png" },
-    { "maltese": "brunġiela", "english": "aubergine", "image": "assets/food/brungiela.png" },
-    { "maltese": "bżaru", "english": "pepper", "image": "assets/food/bzaru.png" },
-    { "maltese": "faqqiegħa", "english": "mushroom", "image": "assets/food/faqqiegha.png" },
-    { "maltese": "ħassa", "english": "lettuce", "image": "assets/food/hassa.png" },
-    { "maltese": "ħjara", "english": "cucumber", "image": "assets/food/hjara.png" },
-    { "maltese": "kaboċċa", "english": "cabbage", "image": "assets/food/kabocca.png" },
-    { "maltese": "karrotta", "english": "carrot", "image": "assets/food/karrotta.png" },
-    { "maltese": "pastarda", "english": "cauliflower", "image": "assets/food/pastarda.png" },
-    { "maltese": "patata", "english": "potato", "image": "assets/food/patata.png" },
-    { "maltese": "piżella", "english": "pea", "image": "assets/food/pizella.png" },
-    { "maltese": "qargħa ħamra", "english": "pumpkin", "image": "assets/food/qargha-hamra.png" },
-    { "maltese": "spinaċi", "english": "spinach", "image": "assets/food/spinaci.png" },
-    { "maltese": "tadama", "english": "tomato", "image": "assets/food/tadama.png" },
-    { "maltese": "tewma", "english": "garlic", "image": "assets/food/tewma.png" },
-    { "maltese": "frott", "english": "fruit", "image": "assets/food/frott.png" },
-    { "maltese": "ġobon", "english": "cheese", "image": "assets/food/gobon.png" },
-    { "maltese": "għaġin", "english": "pasta", "image": "assets/food/ghagin.png" },
-    { "maltese": "ħalib", "english": "milk", "image": "assets/food/halib.png" },
-    { "maltese": "ħaxix", "english": "vegetables", "image": "assets/food/haxix.png" },
-    { "maltese": "ħelu", "english": "sweets", "image": "assets/food/helu.png" },
-    { "maltese": "ħobż", "english": "bread", "image": "assets/food/hobz.png" },
-    { "maltese": "ħut", "english": "fish", "image": "assets/food/hut.png" },
-    { "maltese": "ilma", "english": "water", "image": "assets/food/ilma.png" },
-    { "maltese": "inbid", "english": "wine", "image": "assets/food/inbid.png" },
-    { "maltese": "kafè", "english": "coffee", "image": "assets/food/kafe.png" },
-    { "maltese": "laħam", "english": "meat", "image": "assets/food/laham.png" },
-    { "maltese": "luminata", "english": "soft drink / lemonade", "image": "assets/food/luminata.png" },
-    { "maltese": "perżut", "english": "ham", "image": "assets/food/perzut.png" },
-    { "maltese": "ross", "english": "rice", "image": "assets/food/ross.png" },
-    { "maltese": "tè", "english": "tea", "image": "assets/food/te.png" }
+    {
+      "maltese": "bajtra tax-xewk",
+      "english": "prickly pear",
+      "image": "assets/food/bajtra.png"
+    },
+    {
+      "maltese": "banana",
+      "english": "banana",
+      "image": "assets/food/banana.png"
+    },
+    {
+      "maltese": "bettieħa",
+      "english": "melon",
+      "image": "assets/food/bettieha.png"
+    },
+    {
+      "maltese": "dulliegħa",
+      "english": "watermelon",
+      "image": "assets/food/dulliegha.png"
+    },
+    {
+      "maltese": "frawla",
+      "english": "strawberry",
+      "image": "assets/food/frawla.png"
+    },
+    {
+      "maltese": "għenba",
+      "english": "grape",
+      "image": "assets/food/ghenba.png"
+    },
+    {
+      "maltese": "ħawħa",
+      "english": "peach",
+      "image": "assets/food/hawha.png"
+    },
+    {
+      "maltese": "kiwi",
+      "english": "kiwi",
+      "image": "assets/food/kiwi.png"
+    },
+    {
+      "maltese": "lanġasa",
+      "english": "pear",
+      "image": "assets/food/langasa.png"
+    },
+    {
+      "maltese": "larinġa",
+      "english": "orange",
+      "image": "assets/food/laringa.png"
+    },
+    {
+      "maltese": "lumija",
+      "english": "lemon",
+      "image": "assets/food/lumija.png"
+    },
+    {
+      "maltese": "tina",
+      "english": "fig",
+      "image": "assets/food/tina.png"
+    },
+    {
+      "maltese": "tuffieħa",
+      "english": "apple",
+      "image": "assets/food/tuffieha.png"
+    },
+    {
+      "maltese": "basla",
+      "english": "onion",
+      "image": "assets/food/basla.png"
+    },
+    {
+      "maltese": "brunġiela",
+      "english": "aubergine",
+      "image": "assets/food/brungiela.png"
+    },
+    {
+      "maltese": "bżaru",
+      "english": "pepper",
+      "image": "assets/food/bzaru.png"
+    },
+    {
+      "maltese": "faqqiegħa",
+      "english": "mushroom",
+      "image": "assets/food/faqqiegha.png"
+    },
+    {
+      "maltese": "ħassa",
+      "english": "lettuce",
+      "image": "assets/food/hassa.png"
+    },
+    {
+      "maltese": "ħjara",
+      "english": "cucumber",
+      "image": "assets/food/hjara.png"
+    },
+    {
+      "maltese": "kaboċċa",
+      "english": "cabbage",
+      "image": "assets/food/kabocca.png"
+    },
+    {
+      "maltese": "karrotta",
+      "english": "carrot",
+      "image": "assets/food/karrotta.png"
+    },
+    {
+      "maltese": "pastarda",
+      "english": "cauliflower",
+      "image": "assets/food/pastarda.png"
+    },
+    {
+      "maltese": "patata",
+      "english": "potato",
+      "image": "assets/food/patata.png"
+    },
+    {
+      "maltese": "piżella",
+      "english": "pea",
+      "image": "assets/food/pizella.png"
+    },
+    {
+      "maltese": "qargħa ħamra",
+      "english": "pumpkin",
+      "image": "assets/food/qargha-hamra.png"
+    },
+    {
+      "maltese": "spinaċi",
+      "english": "spinach",
+      "image": "assets/food/spinaci.png"
+    },
+    {
+      "maltese": "tadama",
+      "english": "tomato",
+      "image": "assets/food/tadama.png"
+    },
+    {
+      "maltese": "tewma",
+      "english": "garlic",
+      "image": "assets/food/tewma.png"
+    },
+    {
+      "maltese": "frott",
+      "english": "fruit",
+      "image": "assets/food/frott.png"
+    },
+    {
+      "maltese": "ġobon",
+      "english": "cheese",
+      "image": "assets/food/gobon.png"
+    },
+    {
+      "maltese": "għaġin",
+      "english": "pasta",
+      "image": "assets/food/ghagin.png"
+    },
+    {
+      "maltese": "ħalib",
+      "english": "milk",
+      "image": "assets/food/halib.png"
+    },
+    {
+      "maltese": "ħaxix",
+      "english": "vegetables",
+      "image": "assets/food/haxix.png"
+    },
+    {
+      "maltese": "ħelu",
+      "english": "sweets",
+      "image": "assets/food/helu.png"
+    },
+    {
+      "maltese": "ħobż",
+      "english": "bread",
+      "image": "assets/food/hobz.png"
+    },
+    {
+      "maltese": "ħut",
+      "english": "fish",
+      "image": "assets/food/hut.png"
+    },
+    {
+      "maltese": "ilma",
+      "english": "water",
+      "image": "assets/food/ilma.png"
+    },
+    {
+      "maltese": "inbid",
+      "english": "wine",
+      "image": "assets/food/inbid.png"
+    },
+    {
+      "maltese": "kafè",
+      "english": "coffee",
+      "image": "assets/food/kafe.png"
+    },
+    {
+      "maltese": "laħam",
+      "english": "meat",
+      "image": "assets/food/laham.png"
+    },
+    {
+      "maltese": "luminata",
+      "english": "soft drink / lemonade",
+      "image": "assets/food/luminata.png"
+    },
+    {
+      "maltese": "perżut",
+      "english": "ham",
+      "image": "assets/food/perzut.png"
+    },
+    {
+      "maltese": "ross",
+      "english": "rice",
+      "image": "assets/food/ross.png"
+    },
+    {
+      "maltese": "tè",
+      "english": "tea",
+      "image": "assets/food/te.png"
+    }
   ],
   "multiple_choice": [
     {
       "question": "Choose the right noun: “___ sabiħa.”",
-      "options": ["Mara", "Raġel", "Nies"],
+      "options": [
+        "Mara",
+        "Raġel",
+        "Nies"
+      ],
       "answer": "Mara"
     },
     {
       "question": "Choose the right noun: “___ sbieħ.” (plural)",
-      "options": ["Nies", "Raġel", "Mara"],
+      "options": [
+        "Nies",
+        "Raġel",
+        "Mara"
+      ],
       "answer": "Nies"
     },
     {
       "question": "Choose the right noun: “Dan ___ kbir.” (masculine singular)",
-      "options": ["kelb", "kelba", "klieb"],
+      "options": [
+        "kelb",
+        "kelba",
+        "klieb"
+      ],
       "answer": "kelb"
     },
     {
       "question": "Choose the right noun: “Din ___ bajda.” (feminine singular)",
-      "options": ["qattusa", "qattus", "qtates"],
+      "options": [
+        "qattusa",
+        "qattus",
+        "qtates"
+      ],
       "answer": "qattusa"
     },
     {
       "question": "What is the feminine form of “żiemel”?",
-      "options": ["debba", "żiemela", "żwiemel"],
+      "options": [
+        "debba",
+        "żiemela",
+        "żwiemel"
+      ],
       "answer": "debba"
     },
     {
       "question": "What is the feminine form of “raġel”?",
-      "options": ["mara", "raġla", "irġiel"],
+      "options": [
+        "mara",
+        "raġla",
+        "irġiel"
+      ],
       "answer": "mara"
     }
   ],
@@ -147,15 +382,26 @@
       "questions": [
         {
           "question": "X'xtara x-xerrej għand tal-pastizzi?",
-          "options": ["Żewġ pastizzi piżelli u Kinnie", "Ftira biż-żejt", "Kafè iswed", "Pasta bil-krema"],
+          "options": [
+            "Żewġ pastizzi piżelli u Kinnie",
+            "Ftira biż-żejt",
+            "Kafè iswed",
+            "Pasta bil-krema"
+          ],
           "answer": "Żewġ pastizzi piżelli u Kinnie"
         },
         {
           "question": "Kemm ħallas b'kollox?",
-          "options": ["Żewġ ewro", "Ħames ewro", "Għaxar ewro", "Ewro wieħed"],
+          "options": [
+            "Żewġ ewro",
+            "Ħames ewro",
+            "Għaxar ewro",
+            "Ewro wieħed"
+          ],
           "answer": "Żewġ ewro"
         }
-      ]
+      ],
+      "text_en": "Tal-ħanut: What can I get you?\nXerrej: I want two pea pastizzi and a bottle of room-temperature water.\nTal-ħanut: Here are the pastizzi. Sorry, I only have cold water.\nXerrej: Then give me a Kinnie.\nTal-ħanut: Here it is.\nXerrej: How much?\nTal-ħanut: Two euro.\nXerrej: Here you go. Thank you very much."
     },
     {
       "title": "Djalogu 2: Għand tal-kjosk",
@@ -163,10 +409,16 @@
       "questions": [
         {
           "question": "X'ma riedx ix-xerrej fil-ftira?",
-          "options": ["Tewm, bżar u melħ", "Basal u ħass", "Tonn taż-żejt", "Żejt"],
+          "options": [
+            "Tewm, bżar u melħ",
+            "Basal u ħass",
+            "Tonn taż-żejt",
+            "Żejt"
+          ],
           "answer": "Tewm, bżar u melħ"
         }
-      ]
+      ],
+      "text_en": "Tal-ħanut: What can I get you?\nXerrej: A Maltese ftira with oil and tuna in oil.\nTal-ħanut: Shall I add lettuce, onions, and garlic?\nXerrej: Onions and lettuce yes, no garlic.\nTal-ħanut: Pepper and salt?\nXerrej: No, thank you.\nTal-ħanut: Here you go. Five euro altogether.\nXerrej: Here you go. Thank you very much."
     },
     {
       "title": "Fil-ħanut tal-kafè",
@@ -174,15 +426,26 @@
       "questions": [
         {
           "question": "X'ordnat Marija?",
-          "options": ["Kafè iswed u żewġ pastizzi tal-piżelli", "Te bil-ħalib u pasta bil-krema", "Kinnie", "Ftira biż-żejt"],
+          "options": [
+            "Kafè iswed u żewġ pastizzi tal-piżelli",
+            "Te bil-ħalib u pasta bil-krema",
+            "Kinnie",
+            "Ftira biż-żejt"
+          ],
           "answer": "Kafè iswed u żewġ pastizzi tal-piżelli"
         },
         {
           "question": "Kemm kien il-kont?",
-          "options": ["€10.50", "€5.00", "€2.00", "€15.00"],
+          "options": [
+            "€10.50",
+            "€5.00",
+            "€2.00",
+            "€15.00"
+          ],
           "answer": "€10.50"
         }
-      ]
+      ],
+      "text_en": "Marija met a friend of hers in the village square. It had been a long time since they last saw each other!\nMarija: Good morning, Rita. It's been so long since I've seen you! What's been happening with you?\nRita: Good morning, Marija. Always keeping busy. No free time at all. Still, I'm doing well. And you?\nMarija: Well too, thank goodness. We haven't had a coffee together in ages.\nRita: Yes, that's true. Shall we go have one?\nMarija: Yes, of course. Come on, let's go to the one in front of the church.\nWejter: Good morning. What would you like?\nMarija: Good morning. I would like a black coffee and two pea pastizzi, please.\nRita: And I would like tea with milk and a cream pastry, please.\nWejter: Which pastry would you like, Madam?\nRita: The one on the bottom shelf on the right side.\nWejter: All good. I'll be right with you.\nThe waiter brought the order.\nMarija: Thank you very much.\nWejter: Okay Madam. Thank you both.\nAfter they drank the coffee and tea.\nRita: Waiter, could you please bring us the bill?\nWejter: Of course! Here it is. Ten euro and fifty cents (€10.50), please.\nRita: Thank you very much. Here's the money, and keep the change.\nWejter: Thank you, Madam. Have a good day!"
     }
   ],
   "revision": [
@@ -190,7 +453,12 @@
       "from_lesson": 7,
       "type": "mcq",
       "question": "When is Sette Giugno?",
-      "options": ["Is-7 ta' Ġunju", "Il-31 ta' Marzu", "It-8 ta' Settembru", "It-13 ta' Diċembru"],
+      "options": [
+        "Is-7 ta' Ġunju",
+        "Il-31 ta' Marzu",
+        "It-8 ta' Settembru",
+        "It-13 ta' Diċembru"
+      ],
       "answer": "Is-7 ta' Ġunju"
     },
     {
