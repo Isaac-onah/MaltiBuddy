@@ -39,6 +39,8 @@ const state = {
   lessonError: "",
   index: null,
   reference: null,
+  glossary: {},
+  readingEn: {},
   config: { leaderboardUrl: "", supabaseUrl: "", supabaseAnonKey: "" },
   account: null,
   remoteScores: null,
@@ -1001,8 +1003,8 @@ function settingsHtml() {
             <button type="button" class="meta set-clear-btn" data-action="sandbox-clear">Clear</button>
           </div>
           <input id="sandbox-input" class="dash-search" type="text" lang="mt" placeholder="Test typing Maltese here (e.g., Għaxaq, Ħobż)...">
-          <div class="set-keys">
-            ${["ċ", "ġ", "għ", "ħ", "ż"].map((k) => `<button type="button" class="letter-pill" data-action="sandbox-key" data-key="${k}">${k}</button>`).join("")}
+          <div class="set-keys" role="group" aria-label="Maltese keyboard helper">
+            ${["ċ", "ġ", "ħ", "ż", "à", "è"].map((k) => `<button type="button" class="kbd-key" data-action="sandbox-key" data-key="${k}" aria-label="Insert letter ${k}">${k}</button>`).join("")}
           </div>
         </div>
       </div>
@@ -1783,6 +1785,132 @@ function quizBlock() {
 }
 
 const SPEAKER_LINE = /^\s*([A-ZÀ-ÿĊĠĦŻ][^:\n]{0,24}?):\s+(.+)$/u;
+const WORD_TOKEN_RE = /[A-Za-zÀ-ÿĊċĠġĦħŻż]+(?:['’-][A-Za-zÀ-ÿĊċĠġĦħŻż]+)*['’]?/gu;
+const MALTESE_PREFIXES = [
+  ["għall-", "for the"],
+  ["mill-", "from the"],
+  ["lill-", "to the"],
+  ["tal-", "of the"],
+  ["tad-", "of the"],
+  ["tar-", "of the"],
+  ["tas-", "of the"],
+  ["tat-", "of the"],
+  ["tax-", "of the"],
+  ["taż-", "of the"],
+  ["taċ-", "of the"],
+  ["fil-", "in the"],
+  ["fid-", "in the"],
+  ["fir-", "in the"],
+  ["fis-", "in the"],
+  ["fit-", "in the"],
+  ["fix-", "in the"],
+  ["fiż-", "in the"],
+  ["fiċ-", "in the"],
+  ["bil-", "with the"],
+  ["bid-", "with the"],
+  ["bir-", "with the"],
+  ["bis-", "with the"],
+  ["bit-", "with the"],
+  ["bix-", "with the"],
+  ["biż-", "with the"],
+  ["mal-", "with the"],
+  ["fl-", "in the"],
+  ["bl-", "in/with"],
+  ["il-", "the"],
+  ["id-", "the"],
+  ["in-", "the"],
+  ["ir-", "the"],
+  ["is-", "the"],
+  ["it-", "the"],
+  ["ix-", "the"],
+  ["iż-", "the"],
+  ["iċ-", "the"],
+  ["l-", "the"],
+  ["f'", "in"],
+  ["b'", "with"],
+  ["t'", "of"],
+];
+
+function lookupWord(rawToken) {
+  const key = String(rawToken || "").toLowerCase().replace(/’/g, "'");
+  if (!key) return "";
+  const g = state.glossary || {};
+  if (g[key]) return g[key];
+
+  // Fallback to current lesson vocabulary
+  const vocab = state.lesson?.vocabulary || [];
+  const vHit = vocab.find((v) => normalize(v.maltese) === normalize(key));
+  if (vHit?.english) return vHit.english;
+
+  // Fallback by stripping Maltese hyphenated article/preposition prefix
+  for (const [pref, gloss] of MALTESE_PREFIXES) {
+    if (key.startsWith(pref) && key.length > pref.length + 1) {
+      const rest = key.slice(pref.length);
+      if (g[rest]) return `${gloss} ${g[rest]}`;
+      const rHit = vocab.find((v) => normalize(v.maltese) === normalize(rest));
+      if (rHit?.english) return `${gloss} ${rHit.english}`;
+    }
+  }
+  return "";
+}
+
+function glossHtml(text) {
+  const src = String(text || "");
+  let out = "";
+  let last = 0;
+  WORD_TOKEN_RE.lastIndex = 0;
+  let m;
+  while ((m = WORD_TOKEN_RE.exec(src)) !== null) {
+    if (m.index > last) out += esc(src.slice(last, m.index));
+    const word = m[0];
+    const meaning = lookupWord(word);
+    if (meaning) {
+      out += `<span class="gloss-word" tabindex="0" data-word="${esc(word)}" data-meaning="${esc(meaning)}">${esc(word)}</span>`;
+    } else {
+      out += esc(word);
+    }
+    last = m.index + word.length;
+  }
+  if (last < src.length) out += esc(src.slice(last));
+  return out;
+}
+
+function hideWordTooltip() {
+  document.getElementById("word-tooltip")?.remove();
+  document.querySelectorAll(".gloss-word.is-active").forEach((el) => el.classList.remove("is-active"));
+}
+
+function showWordTooltip(el) {
+  if (!el) return;
+  const word = el.dataset.word || "";
+  const meaning = el.dataset.meaning || "";
+  if (!meaning) return;
+  hideWordTooltip();
+  el.classList.add("is-active");
+
+  const tip = document.createElement("div");
+  tip.id = "word-tooltip";
+  tip.className = "word-tooltip";
+  tip.setAttribute("role", "tooltip");
+  const ph = state.showPhonetics ? `<span class="wt-phonetic">${esc(toPhonetic(word))}</span>` : "";
+  tip.innerHTML = `<strong class="wt-word" lang="mt">${esc(word)}</strong><span class="wt-meaning">${esc(meaning)}</span>${ph}`;
+  document.body.appendChild(tip);
+
+  const rect = el.getBoundingClientRect();
+  const tipRect = tip.getBoundingClientRect();
+  const margin = 10;
+  let left = rect.left + rect.width / 2 - tipRect.width / 2;
+  left = Math.max(margin, Math.min(window.innerWidth - tipRect.width - margin, left));
+  let top = rect.top - tipRect.height - 9;
+  let below = false;
+  if (top < margin) {
+    top = rect.bottom + 9;
+    below = true;
+  }
+  tip.style.left = `${Math.round(left)}px`;
+  tip.style.top = `${Math.round(top)}px`;
+  tip.classList.toggle("is-below", below);
+}
 
 function speakerAvatar(name, slot) {
   const key = String(name || "").toLowerCase();
@@ -1806,10 +1934,13 @@ function passageHtml() {
   const idx = item?.passageIndex ?? 0;
   const passage = passages[idx] || passages[0];
   const text = passage?.text || "";
+  const textEn = passage?.text_en || "";
   const title = passage?.title ? ` · ${passage.title}` : "";
   const multi = passages.length > 1 ? ` ${idx + 1} of ${passages.length}` : "";
-  const lines = text.split("\n");
+  const lines = text.split("\n").filter((l) => l.trim());
+  const enLines = textEn ? textEn.split("\n").filter((l) => l.trim()) : [];
   const spoken = lines.filter((line) => SPEAKER_LINE.test(line));
+  const baseKey = `${state.lesson?.lesson_id || 0}:${idx}`;
 
   const switcher = passages.length > 1
     ? `<div class="segment passage-switch" role="group" aria-label="Choose passage">${passages.map((p, i) => {
@@ -1819,32 +1950,77 @@ function passageHtml() {
     : "";
 
   if (spoken.length < 2) {
-    const ph = state.showPhonetics ? `<p class="dialogue-phonetic">${esc(toPhonetic(text))}</p>` : "";
+    const pKey = `${baseKey}:prose`;
+    const isEn = Boolean(textEn && state.readingEn[pKey]);
+    const toggleBtn = textEn
+      ? `<div class="passage-lang-switch" role="group" aria-label="Passage language">
+          <button type="button" class="passage-lang-btn${!isEn ? " is-active" : ""}" data-action="toggle-passage-en" data-key="${esc(pKey)}" data-lang="mt" aria-pressed="${!isEn ? "true" : "false"}">Maltese</button>
+          <button type="button" class="passage-lang-btn${isEn ? " is-active" : ""}" data-action="toggle-passage-en" data-key="${esc(pKey)}" data-lang="en" aria-pressed="${isEn ? "true" : "false"}">English</button>
+        </div>`
+      : "";
+    const ph = !isEn && state.showPhonetics ? `<p class="dialogue-phonetic">${esc(toPhonetic(text))}</p>` : "";
+    const bodyHtml = isEn ? esc(textEn) : glossHtml(text);
+    const cue = !isEn ? `<p class="reading-gloss-cue">Hover or tap any Maltese word for its English meaning.</p>` : "";
     return `
       ${switcher}
-      <p class="kicker passage-label">Passage${esc(multi)}${esc(title)}</p>
-      <blockquote class="passage" lang="mt">${esc(text)}</blockquote>${ph}`;
+      <div class="passage-head">
+        <p class="kicker passage-label">Passage${esc(multi)}${esc(title)}</p>
+        ${toggleBtn}
+      </div>
+      ${cue}
+      <blockquote class="passage${isEn ? " is-english" : ""}" lang="${isEn ? "en" : "mt"}">${bodyHtml}</blockquote>${ph}`;
   }
 
   const speakers = [];
-  const rows = lines.map((line) => {
-    if (!line.trim()) return "";
+  const lineKeys = lines.map((_, i) => `${baseKey}:${i}`);
+  const hasEn = enLines.length === lines.length;
+  const allTranslated = hasEn && lineKeys.length > 0 && lineKeys.every((k) => Boolean(state.readingEn[k]));
+
+  const rows = lines.map((line, lineIdx) => {
+    const lineKey = lineKeys[lineIdx];
+    const isEn = Boolean(hasEn && state.readingEn[lineKey]);
     const match = line.match(SPEAKER_LINE);
-    if (!match) return `<p class="dialogue-scene">${esc(line.trim())}</p>`;
+    const enRaw = hasEn ? enLines[lineIdx] : "";
+    const enMatch = enRaw ? enRaw.match(SPEAKER_LINE) : null;
+
+    if (!match) {
+      const sceneEn = enMatch ? enMatch[2].trim() : enRaw.trim();
+      const sceneBody = isEn ? esc(sceneEn) : glossHtml(line.trim());
+      const sceneToggle = hasEn
+        ? `<button type="button" class="scene-toggle${isEn ? " is-en" : ""}" data-action="toggle-bubble" data-key="${esc(lineKey)}" aria-pressed="${isEn ? "true" : "false"}" title="${isEn ? "Show Maltese" : "Translate to English"}">${icon("globe", 11)}<span>${isEn ? "MT" : "EN"}</span></button>`
+        : "";
+      return `<div class="dialogue-scene-row"><p class="dialogue-scene${isEn ? " is-english" : ""}" lang="${isEn ? "en" : "mt"}">${sceneBody}</p>${sceneToggle}</div>`;
+    }
+
     const name = match[1].trim();
     if (!speakers.includes(name)) speakers.push(name);
     const slot = speakers.indexOf(name) % 4;
-    const side = speakers.indexOf(name) % 2 === 1 ? " is-right" : "";
+    const isRightSide = speakers.indexOf(name) % 2 === 1;
+    const side = isRightSide ? " is-right" : "";
     const avatar = speakerAvatar(name, speakers.indexOf(name));
-    const speech = match[2].trim();
-    const ph = state.showPhonetics ? `<span class="dialogue-phonetic">${esc(toPhonetic(speech))}</span>` : "";
+    const speechMt = match[2].trim();
+    const speechEn = enMatch ? enMatch[2].trim() : enRaw.trim();
+    const ph = !isEn && state.showPhonetics ? `<span class="dialogue-phonetic">${esc(toPhonetic(speechMt))}</span>` : "";
+    const speechHtml = isEn ? esc(speechEn) : glossHtml(speechMt);
+    const bubbleToggle = hasEn
+      ? `<div class="bubble-foot">
+          <button type="button" class="bubble-toggle${isEn ? " is-en" : ""}" data-action="toggle-bubble" data-key="${esc(lineKey)}" aria-pressed="${isEn ? "true" : "false"}">
+            ${icon("globe", 12)}<span>${isEn ? "Maltese" : "English"}</span>
+          </button>
+        </div>`
+      : "";
+
     return `
       <div class="dialogue-line speaker-${slot}${side}">
         <div class="dialogue-row">
           <img class="dialogue-avatar" src="assets/mascots/${avatar}.jpg" alt="" loading="lazy">
           <div class="dialogue-bubble-col">
             <span class="dialogue-speaker">${esc(name)}</span>
-            <p class="dialogue-text">${esc(speech)}${ph}</p>
+            <div class="dialogue-text${isEn ? " is-translated" : ""}" lang="${isEn ? "en" : "mt"}">
+              <p class="dialogue-speech">${speechHtml}</p>
+              ${ph}
+              ${bubbleToggle}
+            </div>
           </div>
         </div>
       </div>`;
@@ -1855,12 +2031,22 @@ function passageHtml() {
     return `<span class="dialogue-chip speaker-${i % 4}"><img class="dialogue-chip-img" src="assets/mascots/${avatar}.jpg" alt="">${esc(name)}</span>`;
   }).join("");
 
+  const translateAllBtn = hasEn
+    ? `<button type="button" class="passage-all-btn${allTranslated ? " is-en" : ""}" data-action="toggle-all-bubbles" data-base="${esc(baseKey)}" data-count="${lines.length}" aria-pressed="${allTranslated ? "true" : "false"}">
+        ${icon("globe", 13)}<span>${allTranslated ? "Show all Maltese" : "Translate all"}</span>
+      </button>`
+    : "";
+
   return `
     ${switcher}
     <div class="passage-head">
       <p class="kicker passage-label">Conversation${esc(multi)}${esc(title)}</p>
-      <div class="dialogue-cast" aria-label="Speakers">${cast}</div>
+      <div class="passage-head-right">
+        <div class="dialogue-cast" aria-label="Speakers">${cast}</div>
+        ${translateAllBtn}
+      </div>
     </div>
+    <p class="reading-gloss-cue">Hover or tap any Maltese word for its meaning · Use the toggle inside each bubble to translate a line.</p>
     <div class="dialogue" lang="mt">${rows}</div>`;
 }
 
@@ -2862,6 +3048,7 @@ function render(options = {}) {
 
   const prevMain = root.querySelector(".dash-main");
   const prevScroll = prevMain ? prevMain.scrollTop : 0;
+  hideWordTooltip();
   root.innerHTML = html;
   const nextMain = root.querySelector(".dash-main");
   if (nextMain) nextMain.scrollTop = state.resetMainScroll ? 0 : prevScroll;
@@ -3093,6 +3280,31 @@ function onClick(event) {
     flipCard();
     return;
   }
+  if (action === "toggle-bubble") {
+    const key = el.dataset.key;
+    if (key) {
+      state.readingEn[key] = !state.readingEn[key];
+      render();
+    }
+    return;
+  }
+  if (action === "toggle-all-bubbles") {
+    const base = el.dataset.base || "";
+    const count = Number(el.dataset.count) || 0;
+    const keys = Array.from({ length: count }, (_, i) => `${base}:${i}`);
+    const allOn = keys.length > 0 && keys.every((k) => Boolean(state.readingEn[k]));
+    keys.forEach((k) => { state.readingEn[k] = !allOn; });
+    render();
+    return;
+  }
+  if (action === "toggle-passage-en") {
+    const key = el.dataset.key;
+    if (key) {
+      state.readingEn[key] = el.dataset.lang === "en";
+      render();
+    }
+    return;
+  }
   if (action === "ftree-mode") {
     const mode = el.dataset.mode === "chart" ? "chart" : "stacked";
     const sheet = el.closest(".ftree-sheet");
@@ -3175,8 +3387,12 @@ function onClick(event) {
   if (action === "sandbox-key") {
     const input = document.getElementById("sandbox-input");
     if (input) {
-      input.value += el.dataset.key || "";
+      const ch = el.dataset.key || "";
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      input.value = input.value.slice(0, start) + ch + input.value.slice(end);
       input.focus();
+      input.setSelectionRange(start + ch.length, start + ch.length);
     }
     return;
   }
@@ -3704,10 +3920,11 @@ async function deleteRecord() {
 async function boot() {
   render();
   try {
-    const [indexResponse, configResponse, referenceResponse] = await Promise.all([
+    const [indexResponse, configResponse, referenceResponse, glossaryResponse] = await Promise.all([
       fetch("data/index.json", { cache: "no-store" }),
       fetch("data/config.json"),
       fetch("data/reference.json?v=36", { cache: "no-store" }),
+      fetch("data/glossary.json?v=1", { cache: "no-store" }).catch(() => ({ ok: false })),
     ]);
     if (!indexResponse.ok) throw new Error("index");
     state.index = await indexResponse.json();
@@ -3719,6 +3936,13 @@ async function boot() {
         state.reference = Array.isArray(data.topics) ? data : null;
       } catch {
         state.reference = null;
+      }
+    }
+    if (glossaryResponse.ok) {
+      try {
+        state.glossary = await glossaryResponse.json();
+      } catch {
+        state.glossary = {};
       }
     }
     if (!Array.isArray(state.index.lessons)) throw new Error("index");
@@ -3733,7 +3957,7 @@ async function boot() {
 }
 
 document.addEventListener("mousedown", (event) => {
-  if (event.target.closest("[data-action='answer-key']")) {
+  if (event.target.closest("[data-action='answer-key'], [data-action='sandbox-key']")) {
     event.preventDefault();
   }
 });
@@ -3872,10 +4096,41 @@ document.addEventListener("keydown", (event) => {
 
 document.addEventListener("click", (event) => {
   const pop = document.getElementById("letter-popover");
-  if (!pop) return;
-  if (!pop.contains(event.target) && !event.target.closest("[data-action='letter-info']")) {
+  if (pop && !pop.contains(event.target) && !event.target.closest("[data-action='letter-info']")) {
     closeLetterPopover();
   }
+  const gloss = event.target.closest(".gloss-word");
+  if (gloss) {
+    if (gloss.classList.contains("is-active")) hideWordTooltip();
+    else showWordTooltip(gloss);
+    return;
+  }
+  if (!event.target.closest("#word-tooltip")) {
+    hideWordTooltip();
+  }
 });
+
+document.addEventListener("mouseover", (event) => {
+  if (!window.matchMedia("(hover: hover)").matches) return;
+  const gloss = event.target.closest(".gloss-word");
+  if (gloss) showWordTooltip(gloss);
+});
+
+document.addEventListener("mouseout", (event) => {
+  if (!window.matchMedia("(hover: hover)").matches) return;
+  const gloss = event.target.closest(".gloss-word");
+  if (gloss && !gloss.contains(event.relatedTarget)) hideWordTooltip();
+});
+
+document.addEventListener("focusin", (event) => {
+  const gloss = event.target.closest(".gloss-word");
+  if (gloss) showWordTooltip(gloss);
+});
+
+document.addEventListener("focusout", (event) => {
+  if (event.target.closest(".gloss-word")) hideWordTooltip();
+});
+
+window.addEventListener("scroll", hideWordTooltip, true);
 
 boot();
