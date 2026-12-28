@@ -881,6 +881,13 @@
       return playMapHtml();
     },
     handleAction,
+    scopeKey() {
+      if (!state.route?.level || !state.route?.stage) return "play:map";
+      const s = gState.session;
+      return s
+        ? `play:${s.level}:${s.stage}:${s.status}:${s.roundIdx}`
+        : `play:${state.route.level}:${state.route.stage}`;
+    },
     summary() {
       const store = loadGameStore();
       const levels = gState.data?.levels || [];

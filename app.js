@@ -47,6 +47,7 @@ const state = {
   learnXpToast: false,
   signupOpen: false,
   signupDismissed: false,
+  lastAnimScope: "",
   config: { leaderboardUrl: "", supabaseUrl: "", supabaseAnonKey: "" },
   account: null,
   remoteScores: null,
@@ -1144,7 +1145,7 @@ function shell(main) {
       <main class="dash-main">${signupBannerHtml()}${main}</main>
       ${dashRightSidebarHtml()}
     </div>
-    ${signupModalHtml()}
+    <div id="signup-modal-host">${signupModalHtml()}</div>
     <button type="button" id="scroll-top-btn" class="scroll-top-btn" data-action="scroll-top" aria-label="Scroll to top" hidden>
       ${icon("arrowUp", 18)}
     </button>`;
@@ -3353,6 +3354,186 @@ function filterReference(raw) {
   if (empty) empty.hidden = nodes.some((node) => !node.hidden);
 }
 
+let fluidObserver = null;
+const FLUID_SELECTOR = [
+  ".preview-widget",
+  ".continue-card",
+  ".play-banner",
+  ".mistake-banner",
+  ".signup-banner",
+  ".dash-card",
+  ".ref-link",
+  ".animal-card",
+  ".color-card",
+  ".place-card",
+  ".ref-card",
+  ".letter",
+  ".learn-card",
+  ".learn-pattern-card",
+  ".learn-phrase-card",
+  ".option",
+  ".dialogue-line",
+  ".passage",
+  ".answer-form",
+  ".game-map-hero",
+  ".game-chapter-banner",
+  ".game-level-card",
+  ".game-stage-card",
+  ".game-vis-card",
+  ".game-match-target",
+  ".game-bin-card",
+  ".game-end-card",
+  ".prog-stat-card",
+  ".prog-visual-card",
+  ".score-block",
+  ".record",
+  ".set-profile-card",
+  ".ftree-sheet",
+].join(", ");
+
+function currentAnimScope() {
+  if (state.loading || state.loadingLesson) return "";
+  const r = state.route || {};
+  if (r.view === "play") return window.LuzzuGames?.scopeKey ? window.LuzzuGames.scopeKey() : "play:map";
+  if (r.view === "reference") return `ref:${r.topic || "index"}`;
+  if (r.view === "lesson") {
+    if (state.section === "guide") return `lesson:${r.lessonId}:learn:${state.learnMode}:${state.learnStep}`;
+    if (state.section === "cards") return `lesson:${r.lessonId}:cards`;
+    const qIdx = state.quiz ? `${state.quiz.index}:${state.quiz.finished ? "done" : "q"}` : "0";
+    const pIdx = state.section === "reading" ? `:${state.quiz?.items?.[state.quiz.index]?.passageIndex ?? 0}` : "";
+    return `lesson:${r.lessonId}:${state.section}:${qIdx}${pIdx}`;
+  }
+  return r.view || "home";
+}
+
+function revealFluidEl(el, delayMs) {
+  el.style.setProperty("--fluid-delay", `${delayMs}ms`);
+  el.classList.remove("fluid-pending");
+  el.classList.add("is-fluid-in");
+  el.addEventListener("animationend", () => {
+    el.classList.remove("is-fluid-in");
+    el.style.removeProperty("--fluid-delay");
+  }, { once: true });
+}
+
+function initFluidCards(mainEl) {
+  if (fluidObserver) {
+    fluidObserver.disconnect();
+    fluidObserver = null;
+  }
+  const scope = currentAnimScope();
+  if (!scope || scope === state.lastAnimScope) return;
+  state.lastAnimScope = scope;
+
+  if (!mainEl) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // Gentle fluid entrance on the main stage container itself
+  mainEl.classList.remove("is-view-entering");
+  void mainEl.offsetWidth;
+  mainEl.classList.add("is-view-entering");
+  mainEl.addEventListener("animationend", (e) => {
+    if (e.target === mainEl) mainEl.classList.remove("is-view-entering");
+  }, { once: true });
+
+  const allMatches = [...mainEl.querySelectorAll(FLUID_SELECTOR)].filter((el) => !el.hidden && el.offsetParent !== null);
+  // Avoid double-animating nested matched cards (animate top-level cards cleanly, except learn sub-cards & options)
+  const cards = allMatches.filter((el) => {
+    const p = el.parentElement?.closest(FLUID_SELECTOR);
+    return !p || el.matches(".option, .dialogue-line, .learn-pattern-card, .learn-phrase-card, .game-vis-card, .game-match-target, .game-bin-card");
+  });
+  if (!cards.length) return;
+
+  const mainStyle = getComputedStyle(mainEl);
+  const mainScrolls = (mainStyle.overflowY === "auto" || mainStyle.overflowY === "scroll") && mainEl.scrollHeight > mainEl.clientHeight + 2;
+  const rootEl = mainScrolls ? mainEl : null;
+
+  if (typeof IntersectionObserver !== "function") {
+    cards.forEach((el, i) => revealFluidEl(el, Math.min(i * 52, 420)));
+    return;
+  }
+
+  cards.forEach((el) => el.classList.add("fluid-pending"));
+
+  fluidObserver = new IntersectionObserver((entries) => {
+    const entering = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+    entering.forEach((el, batchIdx) => {
+      revealFluidEl(el, Math.min(batchIdx * 52, 420));
+      fluidObserver?.unobserve(el);
+    });
+  }, { root: rootEl, rootMargin: "0px 0px 48px 0px", threshold: 0.02 });
+
+  cards.forEach((el) => fluidObserver.observe(el));
+
+  // Safety guarantee: reveal any card currently inside the visible fold if IO lags on fast rerenders
+  requestAnimationFrame(() => {
+    const box = rootEl ? rootEl.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
+    let idx = 0;
+    cards.forEach((el) => {
+      if (!el.classList.contains("fluid-pending")) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < box.bottom + 40 && r.bottom > box.top - 40) {
+        revealFluidEl(el, Math.min(idx * 52, 420));
+        fluidObserver?.unobserve(el);
+        idx += 1;
+      }
+    });
+  });
+}
+
+function syncPersistentNav(navEl) {
+  if (!navEl) return;
+  const view = state.route.view || "home";
+  const quickHref = nextLessonHref();
+  const g = loadGamify();
+  const account = state.account;
+  const displayName = account ? `${account.firstName || "Learner"} ${account.lastName || ""}`.trim() : "Guest learner";
+  const subLine = account?.email || "Local profile";
+
+  const mapHref = {
+    home: "#/",
+    lesson: quickHref,
+    play: "#/play",
+    reference: "#/reference",
+    progress: "#/progress",
+  };
+
+  navEl.querySelectorAll(".dash-menu a").forEach((a) => {
+    const href = a.getAttribute("href") || "";
+    let v = "home";
+    if (href.startsWith("#/lesson")) v = "lesson";
+    else if (href.startsWith("#/play")) v = "play";
+    else if (href.startsWith("#/reference")) v = "reference";
+    else if (href.startsWith("#/progress")) v = "progress";
+    if (v === "lesson") a.setAttribute("href", quickHref);
+    if (v === view) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+
+  navEl.querySelectorAll(".dash-cta, .dash-cta-mobile").forEach((a) => a.setAttribute("href", quickHref));
+  const streakEl = navEl.querySelector(".mobile-streak-pill span");
+  if (streakEl) streakEl.textContent = String(g.streak);
+
+  const profBtn = navEl.querySelector(".mobile-profile-btn");
+  if (profBtn) {
+    if (view === "settings") profBtn.setAttribute("aria-current", "page");
+    else profBtn.removeAttribute("aria-current");
+    profBtn.innerHTML = icon(currentEmblem(), 17);
+  }
+
+  const footProf = navEl.querySelector(".nav-profile");
+  if (footProf) {
+    if (view === "settings") footProf.setAttribute("aria-current", "page");
+    else footProf.removeAttribute("aria-current");
+    const av = footProf.querySelector(".nav-profile-avatar");
+    const nm = footProf.querySelector(".nav-profile-name");
+    const sb = footProf.querySelector(".nav-profile-sub");
+    if (av) av.innerHTML = icon(currentEmblem(), 18);
+    if (nm) nm.textContent = displayName;
+    if (sb) sb.textContent = subLine;
+  }
+}
+
 function render(options = {}) {
   const root = document.getElementById("app");
   let html = "";
@@ -3370,13 +3551,41 @@ function render(options = {}) {
   else if (state.route.view === "lesson") html = lessonHtml();
   else html = homeHtml();
 
-  const prevMain = root.querySelector(".dash-main");
-  const prevScroll = prevMain ? prevMain.scrollTop : 0;
   hideWordTooltip();
-  root.innerHTML = html;
-  const nextMain = root.querySelector(".dash-main");
-  if (nextMain) nextMain.scrollTop = state.resetMainScroll ? 0 : prevScroll;
-  state.resetMainScroll = false;
+  const existingFrame = root.querySelector(".dash-frame");
+  const existingMain = existingFrame?.querySelector(".dash-main");
+  const prevScroll = existingMain ? existingMain.scrollTop : 0;
+
+  if (existingFrame && existingMain && html.includes('class="dash-frame"')) {
+    // Persistent shell update: keep .dash-nav (sidebar + mobile header + floating dock) alive for silky transitions!
+    const tpl = document.createElement("template");
+    tpl.innerHTML = html.trim();
+    const newMain = tpl.content.querySelector(".dash-main");
+    const newRight = tpl.content.querySelector(".dash-right");
+    const newModal = tpl.content.querySelector("#signup-modal-host");
+
+    syncPersistentNav(existingFrame.querySelector(".dash-nav"));
+    if (newMain) existingMain.innerHTML = newMain.innerHTML;
+    const existingRight = existingFrame.querySelector(".dash-right");
+    if (existingRight && newRight && existingRight.innerHTML !== newRight.innerHTML) {
+      existingRight.innerHTML = newRight.innerHTML;
+    }
+    const existingModal = root.querySelector("#signup-modal-host");
+    if (existingModal && newModal) {
+      if (existingModal.innerHTML !== newModal.innerHTML) {
+        existingModal.innerHTML = newModal.innerHTML;
+      }
+    }
+    existingMain.scrollTop = state.resetMainScroll ? 0 : prevScroll;
+    state.resetMainScroll = false;
+    initFluidCards(existingMain);
+  } else {
+    root.innerHTML = html;
+    const nextMain = root.querySelector(".dash-main");
+    if (nextMain) nextMain.scrollTop = state.resetMainScroll ? 0 : prevScroll;
+    state.resetMainScroll = false;
+    initFluidCards(nextMain);
+  }
   setTitle();
   if (state.route.view === "reference" && state.route.anchor) {
     document.getElementById(`ref-${state.route.anchor}`)?.scrollIntoView({ block: "start" });
