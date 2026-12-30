@@ -620,7 +620,7 @@ async function ensureLesson(id) {
     state.lessonError = "";
     return;
   }
-  const response = await fetch(`data/${meta.file}?v=2`, { cache: "no-store" });
+  const response = await fetch(`data/${meta.file}?v=4`, { cache: "no-store" });
   if (!response.ok) {
     state.lesson = null;
     state.lessonError = "file";
@@ -805,6 +805,8 @@ const TOPIC_META = {
   consonants: ["layers", "indigo"],
   prepositions: ["link", "emerald"],
   particles: ["zap", "ochre"],
+  plurals: ["layers", "emerald"],
+  adjectives: ["palette", "indigo"],
   days: ["calendar", "azure"],
   months: ["calendar", "crimson"],
   numbers: ["hash", "indigo"],
@@ -1183,11 +1185,11 @@ function homeHtml() {
       return `
         <article class="dash-card is-soon" data-lesson-title="${esc(heading.toLowerCase())}" aria-disabled="true">
           <div class="dash-card-top">
-            <span class="dash-num-badge is-locked" aria-hidden="true">${icon("lock", 15)}</span>
-            <span class="dash-status is-locked">Locked</span>
+            <span class="dash-num-badge is-locked" aria-hidden="true">${num}</span>
+            <span class="dash-status is-locked">Coming soon</span>
           </div>
           <h3 class="dash-card-title">${esc(heading)}</h3>
-          <p class="meta">Not open yet.</p>
+          <p class="meta">Next lesson coming soon — stay tuned!</p>
           <div class="dash-card-foot">
             <span class="meta">${esc(kicker)}</span>
             <span class="meta">Coming soon</span>
@@ -1252,13 +1254,13 @@ function homeHtml() {
       </a>`
     : "";
 
-  const gameSum = window.LuzzuGames?.summary ? window.LuzzuGames.summary() : { cleared: 0, totalStages: 48, next: { level: 1, stage: 1, title: "First Greetings" } };
+  const gameSum = window.LuzzuGames?.summary ? window.LuzzuGames.summary() : { cleared: 0, totalLevels: 22, totalStages: 66, next: { level: 1, stage: 1, title: "First Greetings" } };
   const playBanner = `
     <a class="play-banner" href="#/play">
       <div class="play-banner-left">
         ${mascotHtml("zuzu", "is-sm")}
         <div>
-          <span class="play-banner-kicker">${icon("gamepad", 13)} Island Arcade · 16 Levels (48 Stages)</span>
+          <span class="play-banner-kicker">${icon("gamepad", 13)} Island Arcade · ${gameSum.totalLevels} Levels (${gameSum.totalStages} Stages)</span>
           <strong>Play Maltese Games · Level ${gameSum.next.level} Stage ${gameSum.next.stage}</strong>
           <p class="meta">Chat sentence builders, drag-and-cancel pairs, body anatomy labeling &amp; Malta place matches · ${gameSum.cleared}/${gameSum.totalStages} cleared</p>
         </div>
@@ -2242,12 +2244,15 @@ function speakerAvatar(name, slot) {
   if (key.includes("mark")) return "mark";
   if (key.includes("marija")) return "marija";
   if (key.includes("rita")) return "rita";
-  if (key.includes("wejter") || key.includes("tal-ħanut")) return "wejter";
-  if (key.includes("xerrej")) return "xerrej";
+  if (key.includes("wejter") || key.includes("tal-ħanut") || key.includes("bejjiegħ")) return "wejter";
+  if (key.includes("xerrej") || key.includes("irmunkar")) return "xerrej";
   if (key.includes("caroline")) return "klara";
   if (key.includes("turista")) return "rita";
-  if (key.includes("felix")) return "ganni";
+  if (key.includes("felix") || key.includes("raġel")) return "ganni";
   if (key.includes("librar")) return "mark";
+  if (key.includes("kelliema") || key.includes("kelliem 2")) return "rita";
+  if (key.includes("kelliem 1")) return "mark";
+  if (key.includes("sewwieq")) return "david";
   const pool = ["david", "mark", "marija", "rita", "wejter", "xerrej"];
   return pool[slot % pool.length];
 }
@@ -2659,7 +2664,7 @@ function referenceHtml() {
 
 const TOPIC_CAT = {
   alphabet: "Script", vowels: "Script", consonants: "Script",
-  prepositions: "Grammar", particles: "Grammar",
+  prepositions: "Grammar", particles: "Grammar", plurals: "Grammar", adjectives: "Grammar",
   days: "Essentials", months: "Essentials", numbers: "Essentials", conversation: "Essentials",
   animals: "Vocabulary", food: "Vocabulary", health: "Vocabulary", colors: "Vocabulary", body: "Vocabulary", house: "Vocabulary",
   places: "Malta", directions: "Malta", nationalities: "People", family: "People", professions: "People",
@@ -4529,10 +4534,10 @@ async function boot() {
   render();
   try {
     const [indexResponse, configResponse, referenceResponse, glossaryResponse] = await Promise.all([
-      fetch("data/index.json", { cache: "no-store" }),
+      fetch("data/index.json?v=5", { cache: "no-store" }),
       fetch("data/config.json"),
-      fetch("data/reference.json?v=36", { cache: "no-store" }),
-      fetch("data/glossary.json?v=1", { cache: "no-store" }).catch(() => ({ ok: false })),
+      fetch("data/reference.json?v=38", { cache: "no-store" }),
+      fetch("data/glossary.json?v=3", { cache: "no-store" }).catch(() => ({ ok: false })),
       window.LuzzuGames?.ensureLoaded().catch(() => null),
     ]);
     if (!indexResponse.ok) throw new Error("index");

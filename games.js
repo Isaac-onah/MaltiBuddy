@@ -62,7 +62,7 @@
   async function ensureGamesLoaded() {
     if (gState.loaded && gState.data) return gState.data;
     try {
-      const res = await fetch("data/games.json?v=1", { cache: "no-store" });
+      const res = await fetch("data/games.json?v=3", { cache: "no-store" });
       if (res.ok) {
         gState.data = await res.json();
         gState.loaded = true;
@@ -281,7 +281,17 @@
         </div>
         ${mascotHtml("zuzu", "is-lg")}
       </div>
-      <div class="game-chapters">${chaptersHtml}</div>
+      <div class="game-chapters">${chaptersHtml}
+        <section class="game-chapter is-soon" aria-disabled="true">
+          <header class="game-chapter-banner">
+            <div>
+              <span class="game-chapter-kicker">Chapter ${chapters.length + 1} · Levels ${levels.length + 1}–${levels.length + 2}</span>
+              <h2 class="game-chapter-title">Next Lesson Coming Soon</h2>
+            </div>
+            <span class="game-chapter-soon-pill">Coming soon</span>
+          </header>
+        </section>
+      </div>
     `);
   }
 
@@ -891,10 +901,11 @@
     summary() {
       const store = loadGameStore();
       const levels = gState.data?.levels || [];
-      const totalStages = levels.reduce((s, l) => s + l.stages.length, 0) || 48;
+      const totalLevels = levels.length || 22;
+      const totalStages = levels.reduce((s, l) => s + l.stages.length, 0) || 66;
       const cleared = Object.keys(store.completed).length;
       const next = nextUnlockedStage(levels, store);
-      return { cleared, totalStages, next };
+      return { cleared, totalLevels, totalStages, next };
     },
   };
 })();

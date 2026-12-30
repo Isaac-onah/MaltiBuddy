@@ -51,7 +51,25 @@
     {
       "id": 9,
       "file": "lesson-9.json",
-      "title": "Lesson 9: Opens later",
+      "title": "Lesson 9: Il-Plural u l-Annimali",
+      "status": "active"
+    },
+    {
+      "id": 10,
+      "file": "lesson-10.json",
+      "title": "Lesson 10: L-Aġġettivi u Fuq il-Monti",
+      "status": "active"
+    },
+    {
+      "id": 11,
+      "file": "lesson-11.json",
+      "title": "Lesson 11: Il-Partiċelli u d-Dar Maltija",
+      "status": "active"
+    },
+    {
+      "id": 12,
+      "file": "lesson-12.json",
+      "title": "Lesson 12: Next Lesson",
       "status": "coming_soon"
     }
   ]

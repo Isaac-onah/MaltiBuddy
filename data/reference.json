@@ -755,7 +755,7 @@
     {
       "id": "particles",
       "title": "Particles",
-      "blurb": "The small words from lesson 3, and how they take the article.",
+      "blurb": "Particles from Lessons 3 & 11: prepositions, adverbs, conjunctions & interjections.",
       "kind": "particles",
       "lead": "Lesson 3 calls these il-partiċelli: small words that show a relation. With the article, ma' + l- = mal-, ta' + l- = tal-, sa + l- = sal-, ġo + l- = ġol-, bi + l- = bil-, fi + l- = fil-, lil + l- = lill-, bħal + l- = bħall-, għal + l- = għall-, minn + l- = mill-. Before a sun consonant that l changes: għad-dar, fix-xemx, lin-nannu, ġos-sufan, bħaż-żunżan. fi and bi become f' and b' before one consonant, a vowel, għ, or h. sa, ma', and ta' may shorten before a vowel, għ, or h, but they do not have to.",
       "items": [
@@ -884,7 +884,368 @@
           "formed": "xi before a consonant. Before a vowel it is written x': x'inti, x'ismek.",
           "example": "xi ħaġa",
           "gloss": "something"
+        },
+        {
+          "word": "ilbieraħ / illum / għada / pitgħada",
+          "means": "yesterday / today / tomorrow / day after tomorrow",
+          "formed": "Time adverbs (Avverbji ta' ħin). Also: illejla (tonight), dil-ġimgħa (this week), dax-xahar (this month), dis-sena (this year).",
+          "example": "Għada se jkolli nsiefer.",
+          "gloss": "Tomorrow I will have to travel abroad."
+        },
+        {
+          "word": "biżżejjed / iżżejjed",
+          "means": "enough / too much",
+          "formed": "Quantity adverbs (Avverbji ta' kwantità), alongside aktar / iżjed (more), anqas (less), biss (only), bosta (many).",
+          "example": "Għandi biżżejjed ħin.",
+          "gloss": "I have enough time."
+        },
+        {
+          "word": "għax",
+          "means": "because",
+          "formed": "Conjunction (Konġunzjoni) giving the reason for an action.",
+          "example": "Mhux ġejja għax mardet.",
+          "gloss": "She is not coming because she fell ill."
+        },
+        {
+          "word": "imma / iżda",
+          "means": "but / however",
+          "formed": "Conjunctions contrasting two clauses; iżda is slightly more formal than imma.",
+          "example": "Tiegħi żgħira iżda fiha sodda.",
+          "gloss": "Mine is small, however it has a bed."
+        },
+        {
+          "word": "jew / u / ukoll",
+          "means": "or / and / also",
+          "formed": "Joining conjunctions. ukoll becomes wkoll after a vowel: siġġu wkoll (a chair too).",
+          "example": "Jien u Marija morna nimxu.",
+          "gloss": "Marija and I went for a walk."
+        },
+        {
+          "word": "bejn / quddiem / wara",
+          "means": "between / in front of / behind",
+          "formed": "Place prepositions from Lesson 11 used to describe rooms and directions.",
+          "example": "Bejn is-siġġu u s-sodda hemm tieqa.",
+          "gloss": "Between the chair and the bed there is a window."
+        },
+        {
+          "word": "ajma / aħħ",
+          "means": "ouch!",
+          "formed": "Interjections (Interjezzjonijiet) expressing sudden pain.",
+          "example": "Ajma, weġġajt!",
+          "gloss": "Ouch, I hurt myself!"
+        },
+        {
+          "word": "jaħasra / jaqq",
+          "means": "what a pity! / yuck!",
+          "formed": "Interjections expressing sympathy/regret (jaħasra) or disgust (jaqq).",
+          "example": "Jaħasra, waqfitlu l-karozza.",
+          "gloss": "What a pity, his car broke down."
         }
+      ]
+    },
+    {
+      "id": "plurals",
+      "title": "Plurals",
+      "blurb": "Sound suffix plurals and broken internal plurals.",
+      "kind": "groups",
+      "lead": "Maltese forms plurals in two ways: adding suffixes (-in, -a, -i, -at, -s, -iet, -ijiet) or breaking the internal structure of the singular word.",
+      "groups": [
+        {
+          "title": "Sound Plurals (Adding Suffixes)",
+          "items": [
+            {
+              "word": "baħri → baħrin",
+              "means": "sailor → sailors",
+              "example": "Adds -in"
+            },
+            {
+              "word": "barri → barrin",
+              "means": "bull → bulls",
+              "example": "Adds -in"
+            },
+            {
+              "word": "għalliem → għalliema",
+              "means": "teacher → teachers",
+              "example": "Adds -a"
+            },
+            {
+              "word": "student → studenti",
+              "means": "student → students",
+              "example": "Adds -i"
+            },
+            {
+              "word": "tuffieħa → tuffieħat",
+              "means": "apple → apples",
+              "example": "Adds -at"
+            },
+            {
+              "word": "wejter → wejters",
+              "means": "waiter → waiters",
+              "example": "Adds -s"
+            },
+            {
+              "word": "kompjuter → kompjuters",
+              "means": "computer → computers",
+              "example": "Adds -s"
+            },
+            {
+              "word": "bieb → bibien",
+              "means": "door → doors",
+              "example": "Adds -ien"
+            },
+            {
+              "word": "ittra → ittri",
+              "means": "letter → letters",
+              "example": "Drop final -a before -i"
+            },
+            {
+              "word": "kaxxa → kaxxi",
+              "means": "box → boxes",
+              "example": "Drop final -a before -i"
+            },
+            {
+              "word": "kelma → kelmiet",
+              "means": "word → words",
+              "example": "Drop final -a before -iet"
+            },
+            {
+              "word": "siġġu → siġġijiet",
+              "means": "chair → chairs",
+              "example": "Drop final -u before -ijiet"
+            },
+            {
+              "word": "klassi → klassijiet",
+              "means": "class → classes",
+              "example": "Drop final -i before -ijiet"
+            }
+          ]
+        },
+        {
+          "title": "Broken Plurals (Internal Change)",
+          "items": [
+            {
+              "word": "dar → djar",
+              "means": "house → houses",
+              "example": "Dawn huma djar kbar — These are big houses"
+            },
+            {
+              "word": "kelb → klieb",
+              "means": "dog → dogs",
+              "example": "Dawn klieb sbieħ — These are beautiful dogs"
+            },
+            {
+              "word": "qattus → qtates",
+              "means": "cat → cats",
+              "example": "Dawn qtates kbar — These are big cats"
+            },
+            {
+              "word": "knisja → knejjes",
+              "means": "church → churches",
+              "example": "Malta għandha ħafna knejjes — Malta has many churches"
+            },
+            {
+              "word": "fekruna → fkieren",
+              "means": "turtle → turtles",
+              "example": "Fkieren fil-baħar — Turtles in the sea"
+            },
+            {
+              "word": "żiemel → żwiemel",
+              "means": "horse → horses",
+              "example": "Rajna żwiemel — We saw horses"
+            },
+            {
+              "word": "ġemel → iġmla",
+              "means": "camel → camels",
+              "example": "Dawn iġmla koroh — These are ugly camels"
+            },
+            {
+              "word": "tapit → twapet",
+              "means": "carpet → carpets"
+            },
+            {
+              "word": "storja → stejjer",
+              "means": "story → stories"
+            },
+            {
+              "word": "ftira → ftajjar",
+              "means": "Maltese ftira → ftiras"
+            },
+            {
+              "word": "beritta → brieret",
+              "means": "cap → caps"
+            },
+            {
+              "word": "sabiħa → sbieħ",
+              "means": "beautiful (f. sg. → pl.)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adjectives",
+      "title": "Adjectives & Opposites",
+      "blurb": "Agreement (m. / f. / pl.) and 12 key opposite pairs.",
+      "kind": "groups",
+      "lead": "Maltese adjectives sit after the noun and change shape for masculine, feminine, and plural. Learning opposites in pairs doubles your vocabulary fast.",
+      "groups": [
+        {
+          "title": "Gender & Plural Agreement (Maskil · Femminil · Plural)",
+          "items": [
+            {
+              "word": "kbir · kbira · kbar",
+              "means": "big",
+              "example": "dar kbira — a big house"
+            },
+            {
+              "word": "żgħir · żgħira · żgħar",
+              "means": "small",
+              "example": "komodina żgħira — a small bedside table"
+            },
+            {
+              "word": "tajjeb · tajba · tajbin",
+              "means": "good",
+              "example": "ħobż tajjeb — good bread"
+            },
+            {
+              "word": "ħelu · ħelwa · ħelwin",
+              "means": "sweet / cute",
+              "example": "tifla ħelwa — a sweet girl"
+            },
+            {
+              "word": "kwiet · kwieta · kwieti",
+              "means": "quiet",
+              "example": "qtates kwieti — quiet cats"
+            },
+            {
+              "word": "dħuli · dħulija · dħulin",
+              "means": "friendly",
+              "example": "irġiel dħulin — friendly men"
+            },
+            {
+              "word": "kburi · kburija · kburin",
+              "means": "proud",
+              "example": "omm kburija — a proud mother"
+            },
+            {
+              "word": "xiħ · xiħa · xjuħ",
+              "means": "old (person)",
+              "example": "raġel xiħ — an old man"
+            },
+            {
+              "word": "realistiku · realistika · realistiċi",
+              "means": "realistic",
+              "example": "stampa realistika — a realistic picture"
+            },
+            {
+              "word": "abjad · bajda · bojod",
+              "means": "white",
+              "example": "vetturi bojod — white vehicles"
+            },
+            {
+              "word": "aħmar · ħamra · ħomor",
+              "means": "red",
+              "example": "qomos ħomor — red shirts"
+            },
+            {
+              "word": "isfar · safra · sofor",
+              "means": "yellow",
+              "example": "tapit isfar — a yellow carpet"
+            }
+          ]
+        },
+        {
+          "title": "Opposite Adjectives (Aġġettivi Oppostti)",
+          "items": [
+            {
+              "word": "tond ↔ kwadru",
+              "means": "round ↔ square"
+            },
+            {
+              "word": "kbir ↔ żgħir",
+              "means": "big ↔ small"
+            },
+            {
+              "word": "għoli ↔ baxx",
+              "means": "high / tall ↔ low / short"
+            },
+            {
+              "word": "diffiċli ↔ faċli",
+              "means": "difficult ↔ easy"
+            },
+            {
+              "word": "sabiħ ↔ ikrah",
+              "means": "beautiful ↔ ugly"
+            },
+            {
+              "word": "antik ↔ ġdid",
+              "means": "old / ancient ↔ new"
+            },
+            {
+              "word": "twil ↔ qasir",
+              "means": "long / tall ↔ short"
+            },
+            {
+              "word": "kiesaħ ↔ sħun",
+              "means": "cold ↔ hot"
+            },
+            {
+              "word": "maħmuġ ↔ nadif",
+              "means": "dirty ↔ clean"
+            },
+            {
+              "word": "oħxon ↔ irqiq",
+              "means": "thick / fat ↔ thin"
+            },
+            {
+              "word": "irħis ↔ għoli",
+              "means": "cheap ↔ expensive"
+            },
+            {
+              "word": "dejjaq ↔ wiesgħa",
+              "means": "narrow ↔ wide"
+            }
+          ]
+        },
+        {
+          "title": "Everyday Descriptive Adjectives",
+          "items": [
+            {
+              "word": "mimli / mimlija",
+              "means": "full",
+              "example": "Il-kaxxa mimlija — The full box"
+            },
+            {
+              "word": "vojt / vojta",
+              "means": "empty",
+              "example": "It-tazza vojta — The empty glass"
+            },
+            {
+              "word": "kuntent / kuntenta",
+              "means": "happy",
+              "example": "It-tifla kuntenta — The happy girl"
+            },
+            {
+              "word": "imdejjaq / imdejqa",
+              "means": "sad",
+              "example": "It-tifel imdejjaq — The sad boy"
+            },
+            {
+              "word": "jaħraq / taħraq",
+              "means": "burning hot",
+              "example": "Ix-xemx taħraq — The hot sun"
+            },
+            {
+              "word": "mans / mansa",
+              "means": "gentle / tame",
+              "example": "kelb mans — a gentle dog"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Adjectives follow the noun in Maltese and match its gender and number: raġel twil (a tall man), skola kbira (a big school), lezzjonijiet twal (long lessons).",
+        "Watch out for 'għoli' — it has two opposites: 'baxx' (low/short) for height, and 'irħis' (cheap) for price."
       ]
     },
     {
@@ -1619,6 +1980,129 @@
               "means": "It is very hot"
             }
           ]
+        },
+        {
+          "title": "Calling 112 & Emergencies",
+          "items": [
+            {
+              "word": "Dażgur.",
+              "means": "Of course.",
+              "formed": "Friendly, emphatic 'of course / certainly'."
+            },
+            {
+              "word": "F'liema lokalità?",
+              "means": "In which locality?",
+              "example": "Qiegħed San Lawrenz, Għawdex.",
+              "gloss": "I am in San Lawrenz, Gozo."
+            },
+            {
+              "word": "F'liema triq?",
+              "means": "On which road?",
+              "example": "Qiegħed fi Triq it-Torri.",
+              "gloss": "I am on Tower Road."
+            },
+            {
+              "word": "F'liema indirizz toqgħod?",
+              "means": "What is your home address?",
+              "example": "31, Triq ix-Xemx, Xagħra.",
+              "gloss": "31, Sun Road, Xagħra."
+            },
+            {
+              "word": "Isem u kunjom?",
+              "means": "First name and surname?",
+              "formed": "Standard question on forms and calls."
+            },
+            {
+              "word": "X'inhu n-numru tal-karta tal-identità tiegħek?",
+              "means": "What is your identity card number?",
+              "formed": "karta tal-identità = ID card."
+            },
+            {
+              "word": "Ma kien hemm ħadd.",
+              "means": "There was no one.",
+              "formed": "ħadd = anyone / no one (with ma)."
+            }
+          ]
+        },
+        {
+          "title": "At the Open Market (Fuq il-Monti)",
+          "items": [
+            {
+              "word": "Skużani. Kemm hu dan il-kappell?",
+              "means": "Excuse me. How much is this hat?",
+              "formed": "Use Kemm hu? for masculine items and Kemm hi? for feminine items."
+            },
+            {
+              "word": "Dan ma jiswiehomx.",
+              "means": "It is not worth that amount.",
+              "formed": "Friendly bargaining phrase on il-monti."
+            },
+            {
+              "word": "Għandek bħal dan il-karkur qies 39?",
+              "means": "Do you have sandals like these in size 39?",
+              "formed": "qies = size; bħal dan = like this (m.)."
+            },
+            {
+              "word": "Iva, mela.",
+              "means": "Yes, of course.",
+              "formed": "Warm, enthusiastic Maltese agreement."
+            },
+            {
+              "word": "Ma jimpurtax; mela nieħdu l-aħdar.",
+              "means": "Never mind; I'll take the green one then.",
+              "formed": "Ma jimpurtax = it doesn't matter / no worries."
+            },
+            {
+              "word": "Jaqbel perfettament.",
+              "means": "It matches perfectly.",
+              "formed": "From the verb qabel / jaqbel (to match / suit)."
+            },
+            {
+              "word": "Veru.",
+              "means": "True / Really.",
+              "formed": "Used to agree with what someone just said."
+            }
+          ]
+        },
+        {
+          "title": "Car Breakdown & Getting Help",
+          "items": [
+            {
+              "word": "Waqfitli l-karozza.",
+              "means": "My car stopped / broke down.",
+              "formed": "From waqaf (to stop) + -li (on me)."
+            },
+            {
+              "word": "F'daqqa waħda.",
+              "means": "Suddenly / All at once.",
+              "formed": "Common narrative phrase for unexpected events."
+            },
+            {
+              "word": "Hawn jidher li saħnet il-magna.",
+              "means": "It seems here that the engine overheated.",
+              "formed": "jidher li = it seems that."
+            },
+            {
+              "word": "Jimporta tiġu tirmunkawni, jekk jgħoġobkom?",
+              "means": "Would you mind coming to tow me, please?",
+              "formed": "Polite request to tal-irmunkar (tow truck service)."
+            },
+            {
+              "word": "Hekk ħa nagħmel.",
+              "means": "I will do that.",
+              "formed": "ħa = informal future marker ('going to')."
+            },
+            {
+              "word": "Grazzi tal-għajnuna.",
+              "means": "Thanks for your help.",
+              "formed": "Reply with M'hemmx imniex (You're welcome)."
+            },
+            {
+              "word": "Nistenniek għada fis-6am quddiem id-dar.",
+              "means": "I'll wait for you tomorrow at 6am in front of the house.",
+              "formed": "Useful for arranging a pick-up time and place."
+            }
+          ]
         }
       ]
     },
@@ -1932,6 +2416,22 @@
           "feminine": "volpi",
           "plural": "volpijiet",
           "image": "assets/animals/volpi.png"
+        },
+        {
+          "id": "puppy",
+          "english": "Puppy",
+          "masculine": "ġeru",
+          "feminine": "ġerwa",
+          "plural": "ġriewi",
+          "image": "assets/animals/geru.png"
+        },
+        {
+          "id": "guinea-pig",
+          "english": "Guinea Pig",
+          "masculine": "fenek tal-Indi",
+          "feminine": "fenka tal-Indi",
+          "plural": "fniek tal-Indi",
+          "image": "assets/animals/fenek-tal-indi.png"
         }
       ]
     },
@@ -2675,7 +3175,7 @@
     {
       "id": "house",
       "title": "The House & Objects",
-      "blurb": "Rooms, objects, and place prepositions.",
+      "blurb": "Rooms, objects, place prepositions & traditional Maltese homes.",
       "kind": "groups",
       "lead": "Rooms and everyday objects—great for practicing gender, plurals, and prepositions of place.",
       "groups": [
@@ -2770,6 +3270,143 @@
               "means": "next to / near",
               "example": "ħdejn il-bieb — next to the door",
               "image": "assets/ref/house-next-crop.jpg"
+            }
+          ]
+        },
+        {
+          "title": "Typical Maltese House (Dar Tipika Maltija)",
+          "items": [
+            {
+              "word": "gallarija",
+              "means": "traditional wooden balcony (f.)",
+              "example": "gallarija Maltija — a Maltese balcony"
+            },
+            {
+              "word": "ħabbata",
+              "means": "door knocker (f.)",
+              "example": "ħabbata tar-ram — a brass door knocker"
+            },
+            {
+              "word": "antiporta",
+              "means": "inner glazed entrance door (f.)",
+              "example": "wara l-bieb hemm l-antiporta — behind the door is the inner door"
+            },
+            {
+              "word": "madum",
+              "means": "traditional patterned Maltese tiles (coll.)",
+              "example": "madum ikkulurit — colourful Maltese tiles"
+            },
+            {
+              "word": "taraġ",
+              "means": "stairs / staircase (m.)",
+              "example": "taraġ tal-ġebel — a stone staircase"
+            },
+            {
+              "word": "niċċa",
+              "means": "street-corner statue niche (f.)",
+              "example": "niċċa mal-ħajt — a corner niche on the wall"
+            }
+          ]
+        },
+        {
+          "title": "More Rooms & Spaces (Fid-Dar)",
+          "items": [
+            {
+              "word": "bejt",
+              "means": "flat roof (m.) · pl. bjut"
+            },
+            {
+              "word": "bitħa",
+              "means": "courtyard / yard (f.) · pl. btieħi"
+            },
+            {
+              "word": "garaxx",
+              "means": "garage (m.) · pl. garaxxijiet"
+            },
+            {
+              "word": "intrata",
+              "means": "entrance hallway (f.)"
+            },
+            {
+              "word": "kamra tal-ikel",
+              "means": "dining room (f.)"
+            },
+            {
+              "word": "kantina",
+              "means": "cellar / basement (f.)"
+            },
+            {
+              "word": "terrazzin",
+              "means": "terrace (m.)"
+            },
+            {
+              "word": "pixxina",
+              "means": "swimming pool (f.)"
+            },
+            {
+              "word": "lift",
+              "means": "lift / elevator (m.)"
+            },
+            {
+              "word": "ċavetta",
+              "means": "key (f.) · pl. ċwievet"
+            }
+          ]
+        },
+        {
+          "title": "Kitchen, Bathroom & Garage Essentials",
+          "items": [
+            {
+              "word": "bank tal-kċina",
+              "means": "kitchen counter (kċina)"
+            },
+            {
+              "word": "forn",
+              "means": "oven (kċina)"
+            },
+            {
+              "word": "friġġ · friżer",
+              "means": "fridge · freezer (kċina)"
+            },
+            {
+              "word": "kitla · magna tal-kafè",
+              "means": "kettle · coffee machine (kċina)"
+            },
+            {
+              "word": "kuker · sink",
+              "means": "cooker / hob · sink (kċina)"
+            },
+            {
+              "word": "plakka · swiċċ",
+              "means": "plug · light switch (kċina)"
+            },
+            {
+              "word": "banju · xawer · tojlit",
+              "means": "bathtub · shower · toilet (banju)"
+            },
+            {
+              "word": "mera · vit · xugaman",
+              "means": "mirror · tap · towel (banju)"
+            },
+            {
+              "word": "sapuna · giżer · ħiter",
+              "means": "soap · water heater · heater (banju)"
+            },
+            {
+              "word": "xkupa · mopp · barmil",
+              "means": "broom · mop · bucket (garaxx)"
+            },
+            {
+              "word": "salvavita · pajp",
+              "means": "circuit breaker · hosepipe (garaxx)"
+            },
+            {
+              "word": "arloġġ tad-dawl / tal-ilma",
+              "means": "electricity / water meter (garaxx)"
+            },
+            {
+              "word": "xkaffa · kaxxa · imbarazz",
+              "means": "shelf · box · clutter (garaxx)"
             }
           ]
         }

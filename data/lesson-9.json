@@ -1,0 +1,440 @@
+{
+  "lesson_id": 9,
+  "title": "Lesson 9: Il-Plural u l-Annimali",
+  "learn": {
+    "mascot": "merill",
+    "readTime": "4 min",
+    "welcome": "In Lesson 9 you'll learn how Maltese turns singular nouns into plurals (both suffix plurals and broken plurals!), meet dozens of zoo and island animals, and practice making an emergency 112 phone call in Malta.",
+    "goals": [
+      "Form Sound Plurals by adding endings (-in, -a, -i, -at, -s, -iet, -ijiet)",
+      "Recognize Broken Plurals that change the inside of the word (dar → djar, kelb → klieb)",
+      "Talk about animals and handle key 112 emergency & address phrases"
+    ],
+    "steps": [
+      {
+        "kicker": "Grammar · Method I (Sound Plurals)",
+        "title": "Adding Plural Suffixes",
+        "body": "Just like English adds -s, Maltese often forms a plural by adding a suffix to the end of the singular noun. If the noun ends in a vowel AND the suffix starts with a vowel, drop the noun's final vowel first!",
+        "patterns": [
+          { "left": "baħri / barri", "result": "baħrin / barrin", "note": "Adds -in (sailors / bulls)" },
+          { "left": "għalliem / student", "result": "għalliema / studenti", "note": "Adds -a or -i (teachers / students)" },
+          { "left": "tuffieħa / wejter", "result": "tuffieħat / wejters", "note": "Adds -at or -s (apples / waiters)" },
+          { "left": "ittra / kelma / siġġu", "result": "ittri / kelmiet / siġġijiet", "note": "Final vowel drops before -i / -iet / -ijiet!" }
+        ],
+        "tip": "Watch the vowel-drop rule: ittra loses -a before -i → ittri; kelma loses -a before -iet → kelmiet; siġġu loses -u before -ijiet → siġġijiet!",
+        "guideSectionIndices": [0]
+      },
+      {
+        "kicker": "Grammar · Method II (Broken Plurals)",
+        "title": "Breaking the Word Inside (Broken Plurals)",
+        "body": "The second Maltese way to form a plural breaks up the internal vowels of the singular word — just like English 'mouse → mice' or 'foot → feet'. Even adjectives and 'dan → dawn' change in plural sentences!",
+        "patterns": [
+          { "left": "dar / kelb / qattus", "result": "djar / klieb / qtates", "note": "houses / dogs / cats" },
+          { "left": "knisja / fekruna / żiemel", "result": "knejjes / fkieren / żwiemel", "note": "churches / turtles / horses" },
+          { "left": "ftira / storja / tapit / beritta", "result": "ftajjar / stejjer / twapet / brieret", "note": "ftiras / stories / carpets / caps" },
+          { "left": "Full sentence plural", "result": "Dan kelb sabiħ → Dawn klieb sbieħ", "note": "dan → dawn, kelb → klieb, sabiħ → sbieħ!" }
+        ],
+        "tip": "Notice how the whole sentence agrees in the plural: Dan qattus kbir → Dawn qtates kbar; Dan ġemel ikrah → Dawn iġmla koroh!",
+        "guideSectionIndices": [1, 2]
+      },
+      {
+        "kicker": "Speaking · Calling 112 & New Verbs",
+        "title": "Emergency Call to 112 & Useful Verbs",
+        "body": "In Malta and Gozo, 112 is the universal emergency number. Learn these clear questions and verbs from the 112 dialogue so you can give your locality, street, address, and ID number calmly:",
+        "phrases": [
+          { "mt": "F'liema lokalità? / F'liema triq?", "en": "In which locality? / On which road?", "tip": "Answer with Qiegħed / Qiegħda + place (e.g., Qiegħed San Lawrenz, Għawdex)." },
+          { "mt": "F'liema indirizz toqgħod?", "en": "What is your home address?", "tip": "Literally 'At which address do you live?'" },
+          { "mt": "X'inhu n-numru tal-karta tal-identità tiegħek?", "en": "What is your identity card number?", "tip": "karta tal-identità = ID card; Isem u kunjom = first name and surname." },
+          { "mt": "Dażgur. / Ma kien hemm ħadd.", "en": "Of course. / There was no one.", "tip": "Dażgur is a super common everyday Maltese word for 'of course / certainly'!" }
+        ],
+        "guideSectionIndices": [3, 4]
+      }
+    ],
+    "warmup": [
+      {
+        "prompt": "How do you write 'Dan kelb sabiħ.' (This is a beautiful dog) in the plural?",
+        "options": ["Dawn kelbs sabiħa.", "Dawn klieb sbieħ.", "Dan klieb sbieħ."],
+        "answer": "Dawn klieb sbieħ.",
+        "explain": "Prosit! Everything becomes plural: Dan → Dawn, kelb → klieb, sabiħ → sbieħ."
+      },
+      {
+        "prompt": "What does 'F'liema lokalità?' ask during a 112 call?",
+        "options": ["What is your name?", "In which locality?", "Is there a signpost?"],
+        "answer": "In which locality?",
+        "explain": "Spot on! F'liema lokalità? asks which town/village you are in."
+      }
+    ]
+  },
+  "guide": {
+    "sections": [
+      {
+        "title": "Method I: Plurals by Adding Suffixes (Il-Plural Sħiħ)",
+        "summary": "Add endings like -in, -a, -i, -at, -s, -iet, -ijiet. Drop the final vowel if the suffix also starts with a vowel.",
+        "headers": ["Singular", "Plural", "Suffix / Note", "English"],
+        "rows": [
+          ["baħri", "baħrin", "+ -in", "sailor → sailors"],
+          ["għalliem", "għalliema", "+ -a", "teacher → teachers"],
+          ["student", "studenti", "+ -i", "student → students"],
+          ["tuffieħa", "tuffieħat", "+ -at", "apple → apples"],
+          ["wejter", "wejters", "+ -s", "waiter → waiters"],
+          ["ittra", "ittri", "drop -a + -i", "letter → letters"],
+          ["kelma", "kelmiet", "drop -a + -iet", "word → words"],
+          ["siġġu", "siġġijiet", "drop -u + -ijiet", "chair → chairs"],
+          ["bieb", "bibien", "+ -ien", "door → doors"],
+          ["kaxxa", "kaxxi", "drop -a + -i", "box → boxes"],
+          ["barri", "barrin", "+ -in", "bull → bulls"],
+          ["kompjuter", "kompjuters", "+ -s", "computer → computers"],
+          ["klassi", "klassijiet", "drop -i + -ijiet", "class → classes"]
+        ]
+      },
+      {
+        "title": "Method II: Broken Plurals (Il-Plural Miksur)",
+        "summary": "These nouns change their internal vowel structure in the plural.",
+        "headers": ["Singular", "Plural", "English"],
+        "rows": [
+          ["dar", "djar", "house → houses"],
+          ["fekruna", "fkieren", "turtle → turtles"],
+          ["kelb", "klieb", "dog → dogs"],
+          ["knisja", "knejjes", "church → churches"],
+          ["qattus", "qtates", "cat → cats"],
+          ["żiemel", "żwiemel", "horse → horses"],
+          ["tapit", "twapet", "carpet → carpets"],
+          ["storja", "stejjer", "story → stories"],
+          ["sabiħa", "sbieħ", "beautiful (f. sg. → pl.)"],
+          ["ftira", "ftajjar", "Maltese ftira → ftiras"],
+          ["beritta", "brieret", "cap → caps"]
+        ]
+      },
+      {
+        "title": "Sentences in the Plural (Sentenzi fil-Plural)",
+        "summary": "Exercise 3 from the class notes: demonstratives, nouns, and adjectives all turn plural together.",
+        "headers": ["Singular", "Plural", "English"],
+        "rows": [
+          ["Dan kelb sabiħ.", "Dawn klieb sbieħ.", "These are beautiful dogs."],
+          ["Dan qattus kbir.", "Dawn qtates kbar.", "These are big cats."],
+          ["Dan żiemel.", "Dawn żwiemel.", "These are horses."],
+          ["Dan iljun kwiet.", "Dawn iljuni kwieti.", "These are quiet lions."],
+          ["Dan ġemel ikrah.", "Dawn iġmla koroh.", "These are ugly camels."]
+        ]
+      },
+      {
+        "title": "New Verbs (Telefonata lill-112)",
+        "summary": "7 key verbs from the 112 emergency dialogue with root (mamma), imperative, and consonantal root (għerq).",
+        "headers": ["Verb fid-djalogu", "Mamma", "Imperattiv", "Għerq", "Meaning"],
+        "rows": [
+          ["ħarab", "ħarab", "aħrab / aħarbu", "ħ-r-b", "to run away"],
+          ["ħbatt", "ħabat", "ħabbat / ħabbtu", "ħ-b-t", "to run into"],
+          ["jgħajjat", "għajjat", "għajjat / għajtu", "għ-j-t", "to cry / shout"],
+          ["qasam", "qasam", "aqsam / aqsmu", "q-s-m", "to cross"],
+          ["rrapporta", "irrapporta", "irrapporta / irrapportaw", "rapport", "to report"],
+          ["tajjart", "tajjar (tar)", "tajjar / tajru", "t-j-r", "to run over"],
+          ["toqgħod", "qagħad", "oqgħod / oqogħdu", "q-għ-d", "to live / stay"]
+        ]
+      },
+      {
+        "title": "Important Expressions (Espressjonijiet Importanti)",
+        "summary": "Essential 112 and personal-details questions from the dialogue.",
+        "headers": ["Maltese Expression", "English Translation"],
+        "rows": [
+          ["Dażgur.", "Of course."],
+          ["F'liema indirizz toqgħod?", "What is your home address?"],
+          ["F'liema lokalità?", "In which locality?"],
+          ["F'liema triq?", "On which road?"],
+          ["Isem u kunjom?", "First name and surname?"],
+          ["Ma kien hemm ħadd.", "There was no one."],
+          ["X'inhu n-numru tal-karta tal-identità tiegħek?", "What is your identity card number?"]
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    { "maltese": "fenek", "english": "rabbit", "image": "assets/animals/fenek.png" },
+    { "maltese": "ġeru", "english": "puppy", "image": "assets/animals/geru.png" },
+    { "maltese": "ġurdien", "english": "mouse", "image": "assets/animals/gurdien.png" },
+    { "maltese": "ħamiemu", "english": "pigeon / dove", "accept_english": ["pigeon", "dove"], "image": "assets/animals/hamiemu.png" },
+    { "maltese": "ħanżir", "english": "pig", "image": "assets/animals/hanzir.png" },
+    { "maltese": "ħmar", "english": "donkey", "image": "assets/animals/hmar.png" },
+    { "maltese": "kelb", "english": "dog", "image": "assets/animals/kelb.png" },
+    { "maltese": "nemlu", "english": "ant", "image": "assets/animals/nemlu.png" },
+    { "maltese": "papru", "english": "drake / duck", "accept_english": ["drake", "duck"], "image": "assets/animals/papru.png" },
+    { "maltese": "qattus", "english": "cat", "image": "assets/animals/qattus.png" },
+    { "maltese": "xadin", "english": "monkey", "image": "assets/animals/xadin.png" },
+    { "maltese": "barri", "english": "bull", "image": "assets/animals/barri.png" },
+    { "maltese": "bodbod", "english": "male goat", "accept_english": ["goat", "male goat"], "image": "assets/animals/bodbod.png" },
+    { "maltese": "muntun", "english": "ram / sheep", "accept_english": ["ram", "sheep"], "image": "assets/animals/muntun.png" },
+    { "maltese": "serduk", "english": "rooster / cockerel", "accept_english": ["rooster", "cockerel"], "image": "assets/animals/serduk.png" },
+    { "maltese": "żiemel", "english": "horse", "image": "assets/animals/ziemel.png" },
+    { "maltese": "pingwin", "english": "penguin", "image": "assets/animals/pingwin.png" },
+    { "maltese": "baqra", "english": "cow", "image": "assets/animals/baqra.png" },
+    { "maltese": "ħuta", "english": "fish", "image": "assets/animals/huta.png" },
+    { "maltese": "ors", "english": "bear", "image": "assets/animals/ors.png" },
+    { "maltese": "ljunfant", "english": "elephant", "accept_maltese": ["iljunfant"], "image": "assets/animals/ljunfant.png" },
+    { "maltese": "għasfur", "english": "bird", "image": "assets/animals/ghasfur.png" },
+    { "maltese": "żrinġ", "english": "frog", "image": "assets/animals/zring.png" },
+    { "maltese": "papra", "english": "duck", "image": "assets/animals/papra.png" },
+    { "maltese": "kokka", "english": "owl", "image": "assets/animals/kokka.png" },
+    { "maltese": "gremxula", "english": "lizard", "image": "assets/animals/gremxula.png" },
+    { "maltese": "qanfud", "english": "hedgehog", "image": "assets/animals/qanfud.png" },
+    { "maltese": "ġiraff", "english": "giraffe", "accept_maltese": ["ġiraffa"], "image": "assets/animals/giraff.png" },
+    { "maltese": "pappagall", "english": "parrot", "image": "assets/animals/pappagall.png" },
+    { "maltese": "brama", "english": "jellyfish", "image": "assets/animals/brama.png" },
+    { "maltese": "kelb il-baħar", "english": "shark", "image": "assets/animals/kelb-il-bahar.png" },
+    { "maltese": "ljun", "english": "lion", "accept_maltese": ["iljun"], "image": "assets/animals/ljun.png" },
+    { "maltese": "foka", "english": "seal", "image": "assets/animals/foka.png" },
+    { "maltese": "fenek tal-Indi", "english": "guinea pig", "image": "assets/animals/fenek-tal-indi.png" },
+    { "maltese": "skwiril", "english": "squirrel", "image": "assets/animals/skwiril.png" },
+    { "maltese": "ċerv", "english": "deer", "image": "assets/animals/cerv.png" },
+    { "maltese": "qarnita", "english": "octopus", "image": "assets/animals/qarnita.png" },
+    { "maltese": "tigra", "english": "tiger", "image": "assets/animals/tigra.png" },
+    { "maltese": "ġemel", "english": "camel", "image": "assets/animals/gemel.png" },
+    { "maltese": "żebra", "english": "zebra", "image": "assets/animals/zebra.png" },
+    { "maltese": "dażgur", "english": "of course" },
+    { "maltese": "għassa", "english": "police station" },
+    { "maltese": "sewwieq", "english": "driver" },
+    { "maltese": "tabella", "english": "signpost / sign", "accept_english": ["signpost", "sign"] },
+    { "maltese": "karta tal-identità", "english": "identity card / ID card", "accept_english": ["identity card", "id card"] },
+    { "maltese": "indirizz", "english": "address" }
+  ],
+  "multiple_choice": [
+    {
+      "id": "l9-m1",
+      "question": "What is the plural of “bieb” (door)?",
+      "options": ["bibien", "biebs", "biebi", "bweb"],
+      "answer": "bibien"
+    },
+    {
+      "id": "l9-m2",
+      "question": "What is the plural of “klassi” (class)?",
+      "options": ["klassijiet", "klassis", "klassien", "klassat"],
+      "answer": "klassijiet"
+    },
+    {
+      "id": "l9-m3",
+      "question": "What is the plural of “kaxxa” (box)?",
+      "options": ["kaxxi", "kaxxiet", "kaxxin", "kxax"],
+      "answer": "kaxxi"
+    },
+    {
+      "id": "l9-m4",
+      "question": "What is the plural of “barri” (bull)?",
+      "options": ["barrin", "barriet", "barris", "brari"],
+      "answer": "barrin"
+    },
+    {
+      "id": "l9-m5",
+      "question": "What is the broken plural of “tapit” (carpet)?",
+      "options": ["twapet", "tapiti", "tapitiet", "tapits"],
+      "answer": "twapet"
+    },
+    {
+      "id": "l9-m6",
+      "question": "What is the broken plural of “storja” (story)?",
+      "options": ["stejjer", "storji", "storjiet", "stwar"],
+      "answer": "stejjer"
+    },
+    {
+      "id": "l9-m7",
+      "question": "What is the broken plural of “ftira”?",
+      "options": ["ftajjar", "ftiri", "ftiriet", "ftirat"],
+      "answer": "ftajjar"
+    },
+    {
+      "id": "l9-m8",
+      "question": "What is the broken plural of “beritta” (cap)?",
+      "options": ["brieret", "beritti", "berittiet", "braret"],
+      "answer": "brieret"
+    },
+    {
+      "id": "l9-m9",
+      "question": "How do you write “Dan kelb sabiħ.” in the plural?",
+      "options": ["Dawn klieb sbieħ.", "Dawn kelbi sabiħa.", "Dan klieb sbieħ.", "Dawk klieb sabiħ."],
+      "answer": "Dawn klieb sbieħ."
+    },
+    {
+      "id": "l9-m10",
+      "question": "How do you write “Dan ġemel ikrah.” in the plural?",
+      "options": ["Dawn iġmla koroh.", "Dawn ġemels ikrah.", "Dawn ġemli koroh.", "Dan iġmla ikrah."],
+      "answer": "Dawn iġmla koroh."
+    },
+    {
+      "id": "l9-m11",
+      "question": "What does “F'liema indirizz toqgħod?” mean?",
+      "options": ["What is your home address?", "In which locality?", "On which road?", "What is your identity card number?"],
+      "answer": "What is your home address?"
+    },
+    {
+      "id": "l9-m12",
+      "question": "What does the verb “ħarab” mean?",
+      "options": ["to run away", "to cross", "to report", "to cry"],
+      "answer": "to run away"
+    },
+    {
+      "id": "l9-m13",
+      "question": "Which animal is a “kelb il-baħar”?",
+      "options": ["shark", "seal", "octopus", "jellyfish"],
+      "answer": "shark"
+    },
+    {
+      "id": "l9-m14",
+      "question": "What does “Dażgur.” mean?",
+      "options": ["Of course.", "There was no one.", "Good night.", "Excuse me."],
+      "answer": "Of course."
+    }
+  ],
+  "fill_in_blank": [
+    {
+      "id": "l9-b1",
+      "sentence": "dar (house) → plural: ___",
+      "answer": "djar",
+      "hint": "Broken plural of dar"
+    },
+    {
+      "id": "l9-b2",
+      "sentence": "kelb (dog) → plural: ___",
+      "answer": "klieb",
+      "hint": "Broken plural of kelb"
+    },
+    {
+      "id": "l9-b3",
+      "sentence": "qattus (cat) → plural: ___",
+      "answer": "qtates",
+      "hint": "Broken plural of qattus"
+    },
+    {
+      "id": "l9-b4",
+      "sentence": "knisja (church) → plural: ___",
+      "answer": "knejjes",
+      "hint": "Broken plural of knisja"
+    },
+    {
+      "id": "l9-b5",
+      "sentence": "żiemel (horse) → plural: ___",
+      "answer": "żwiemel",
+      "hint": "Broken plural of żiemel"
+    },
+    {
+      "id": "l9-b6",
+      "sentence": "fekruna (turtle) → plural: ___",
+      "answer": "fkieren",
+      "hint": "Broken plural of fekruna"
+    },
+    {
+      "id": "l9-b7",
+      "sentence": "kelma (word) → plural: ___",
+      "answer": "kelmiet",
+      "hint": "Drop final -a and add -iet"
+    },
+    {
+      "id": "l9-b8",
+      "sentence": "siġġu (chair) → plural: ___",
+      "answer": "siġġijiet",
+      "hint": "Drop final -u and add -ijiet"
+    },
+    {
+      "id": "l9-b9",
+      "sentence": "Dan qattus kbir. → Dawn ___ kbar.",
+      "answer": "qtates",
+      "hint": "Plural of qattus"
+    },
+    {
+      "id": "l9-b10",
+      "sentence": "Ma kien hemm ___. (There was no one.)",
+      "answer": "ħadd",
+      "hint": "no one / nobody"
+    }
+  ],
+  "comprehension": [
+    {
+      "title": "Messaġġ fuq Facebook: Iż-Żoo",
+      "text": "Ħelow Mark!\nKif int? Nispera li qattajt ġurnata tajba l-iskola llum. Jiena kelli ħarġa ma' tal-iskola. Morna ż-żoo u rajna ħafna annimali sbieħ, uħud kbar u oħrajn żgħar. Rajna ljuni, tigri, xadini, iljunfanti, papri, pappagalli, żebras, iġmla, żwiemel, ħmir u kif ukoll ħafna ħut differenti. L-iktar li għoġbuni kienu x-xadini għax bdew idaħħkuna bil-praspar tagħhom! Il-ħaddiema taż-żoo qalulna wkoll biex ma nagħtux ikel lill-annimali.\nInsomma, għada waqt il-brejk nirrakkontalek aktar. Il-lejl it-tajjeb.\nDavid.",
+      "text_en": "Hello Mark!\nHow are you? I hope you had a good day at school today. I had a school outing. We went to the zoo and saw many beautiful animals; some big and some small. We saw lions, tigers, monkeys, elephants, ducks, parrots, zebras, camels, horses, donkeys and also many different fish. I liked the monkeys most because they made us laugh with their pranks! The workers at the zoo also told us not to give food to the animals.\nAnyway, tomorrow during break I will tell you more. Good night.\nDavid.",
+      "questions": [
+        {
+          "id": "l9-c1",
+          "question": "Where did David go on his school outing?",
+          "options": ["To the zoo (iż-żoo)", "To the beach", "To the library", "To Gozo"],
+          "answer": "To the zoo (iż-żoo)"
+        },
+        {
+          "id": "l9-c2",
+          "question": "Which animals did David like the most?",
+          "options": ["The monkeys (ix-xadini)", "The lions (il-ljuni)", "The elephants (l-iljunfanti)", "The parrots (il-pappagalli)"],
+          "answer": "The monkeys (ix-xadini)"
+        },
+        {
+          "id": "l9-c3",
+          "question": "Why did David like them the most?",
+          "options": ["Because they made them laugh with their pranks", "Because they were very big", "Because they could talk", "Because they swam fast"],
+          "answer": "Because they made them laugh with their pranks"
+        },
+        {
+          "id": "l9-c4",
+          "question": "What did the zoo workers tell the students?",
+          "options": ["Not to give food to the animals", "To take lots of photos", "To stay quiet", "To buy tickets"],
+          "answer": "Not to give food to the animals"
+        }
+      ]
+    },
+    {
+      "title": "Telefonata lill-112",
+      "text": "Sewwieq ċempel 112, in-numru tal-emerġenza ta' Malta.\nKelliema: Ħelow. X'inhi l-emerġenza li għandek?\nSewwieq: Ħelow. Qasamli kelb u tajjartu.\nKelliema: F'liema lokalità?\nSewwieq: Qiegħed San Lawrenz, Għawdex.\nKelliema: F'liema triq?\nSewwieq: Qiegħed fi Triq it-Torri, inti u sejjer lejn il-Blata tal-Ġeneral.\nKelliema: X'inhu n-numru tal-karta tal-identità tiegħek?\nSewwieq: Wieħed (1), tlieta (3), ħamsa (5), tmienja (8), disgħa (9), M.\nKelliema: Isem u kunjom?\nSewwieq: John Smith.\nKelliema: F'liema indirizz toqgħod?\nSewwieq: Wieħed u tletin (31), Triq ix-Xemx, Xagħra, Għawdex.\nKelliema: Tajjeb. Il-kelb għadu hemm?\nSewwieq: Le. Malli ħbatt miegħu beda jgħajjat bl-uġigħ u ħarrab.\nKelliema: Rajtu lil sidu?\nSewwieq: Le, ma kien hemm ħadd.\nKelliema: Owkej. Jekk jogħġbok, mur l-għassa ta' San Lawrenz u rrapporta kollox lill-Pulizija.\nSewwieq: Fejn qiegħda?\nKelliema: Ħdejn il-pjazza tar-raħal.\nSewwieq: Hemm xi tabella?\nKelliema: Dażgur. Inti malli tasal il-pjazza tista' tistaqsi wkoll lil xi ħadd.\nSewwieq: Grazzi ħafna.",
+      "text_en": "A driver phoned 112, the emergency number in Malta.\nKelliema: Hello. What is your emergency?\nSewwieq: Hello. A dog crossed the road, and I ran over it.\nKelliema: In which locality?\nSewwieq: I am in San Lawrenz, Gozo.\nKelliema: On which road?\nSewwieq: I am on Tower Road, on the way to Fungus Rock.\nKelliema: What is your identity card number?\nSewwieq: One (1), three (3), five (5), eight (8), nine (9), M.\nKelliema: First name and surname?\nSewwieq: John Smith.\nKelliema: What is your home address?\nSewwieq: Thirty-one (31), Sun Road, Xagħra, Gozo.\nKelliema: Good. Is the dog still there?\nSewwieq: No. When my car hit him, he cried out in pain and fled.\nKelliema: Did you see his owner?\nSewwieq: No, there was no one.\nKelliema: Ok. Please go to the San Lawrenz Police Station and report everything to the police.\nSewwieq: Where is it?\nKelliema: Near the village square.\nSewwieq: Is there a signpost?\nKelliema: Of course. When you arrive in the square, you can also ask someone.\nSewwieq: Thank you very much.",
+      "questions": [
+        {
+          "id": "l9-c5",
+          "question": "Why did the driver call 112?",
+          "options": ["A dog crossed the road and he ran over it", "He lost his identity card", "His car broke down", "He was lost in Valletta"],
+          "answer": "A dog crossed the road and he ran over it"
+        },
+        {
+          "id": "l9-c6",
+          "question": "In which locality did the accident happen?",
+          "options": ["San Lawrenz, Gozo", "Xagħra, Gozo", "Mellieħa, Malta", "Ħaż-Żebbuġ, Malta"],
+          "answer": "San Lawrenz, Gozo"
+        },
+        {
+          "id": "l9-c7",
+          "question": "What happened to the dog after it was hit?",
+          "options": ["It cried out in pain and ran away", "It stayed on the road", "Its owner took it home", "The police picked it up"],
+          "answer": "It cried out in pain and ran away"
+        },
+        {
+          "id": "l9-c8",
+          "question": "Where is the San Lawrenz Police Station located?",
+          "options": ["Near the village square (ħdejn il-pjazza tar-raħal)", "On Tower Road", "In Xagħra", "Next to Fungus Rock"],
+          "answer": "Near the village square (ħdejn il-pjazza tar-raħal)"
+        }
+      ]
+    }
+  ],
+  "revision": [
+    {
+      "id": "l9-r1",
+      "kind": "choice",
+      "question": "From Lesson 8: What is the feminine form of “żiemel” (horse)?",
+      "options": ["debba", "żiemla", "baqra", "mara"],
+      "answer": "debba"
+    },
+    {
+      "id": "l9-r2",
+      "kind": "choice",
+      "question": "From Lesson 7: When is Jum il-Ħelsien (Freedom Day)?",
+      "options": ["31 ta' Marzu", "7 ta' Ġunju", "8 ta' Settembru", "13 ta' Diċembru"],
+      "answer": "31 ta' Marzu"
+    },
+    {
+      "id": "l9-r3",
+      "kind": "choice",
+      "question": "From Lesson 4: Choose the plural demonstrative for items close to you (“___ klieb sbieħ”).",
+      "options": ["Dawn", "Dawk", "Dan", "Din"],
+      "answer": "Dawn"
+    },
+    {
+      "id": "l9-r4",
+      "kind": "choice",
+      "question": "From Lesson 3: What does “ta' + l-” fuse into?",
+      "options": ["tal-", "mal-", "mill-", "fil-"],
+      "answer": "tal-"
+    }
+  ]
+}

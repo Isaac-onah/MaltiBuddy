@@ -3900,6 +3900,1567 @@
           ]
         }
       ]
+    },
+    {
+      "level": 17,
+      "lesson": 9,
+      "title": "Sound & Broken Plurals",
+      "subtitle": "Suffixes, internal changes & zoo trip",
+      "mascot": "david",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Suffix Plurals",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match each singular noun to its suffix plural!",
+              "pairs": [
+                {
+                  "mt": "bieb → bibien",
+                  "en": "door → doors"
+                },
+                {
+                  "mt": "kaxxa → kaxxi",
+                  "en": "box → boxes"
+                },
+                {
+                  "mt": "barri → barrin",
+                  "en": "bull → bulls"
+                },
+                {
+                  "mt": "klassi → klassijiet",
+                  "en": "class → classes"
+                },
+                {
+                  "mt": "kelma → kelmiet",
+                  "en": "word → words"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "david",
+              "say": "Morna ż-żoo u rajna ħafna annimali sbieħ",
+              "answer": [
+                "We",
+                "went",
+                "to",
+                "the",
+                "zoo",
+                "and",
+                "saw",
+                "many",
+                "beautiful",
+                "animals"
+              ],
+              "distractors": [
+                "small",
+                "food",
+                "school"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "david",
+              "say": "Teachers and students",
+              "answer": [
+                "Għalliema",
+                "u",
+                "studenti"
+              ],
+              "distractors": [
+                "baħrin",
+                "wejters",
+                "ittri"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "Broken Plurals Lab",
+          "rounds": [
+            {
+              "type": "sort-bins",
+              "title": "Sound vs. Broken Plural Sorter",
+              "prompt": "Does this plural add a suffix (Sound) or break the word inside (Broken)?",
+              "bins": [
+                "Sound (Suffix)",
+                "Broken (Internal)"
+              ],
+              "items": [
+                {
+                  "word": "djar (from dar)",
+                  "bin": 1,
+                  "explain": "dar → djar breaks the internal structure"
+                },
+                {
+                  "word": "studenti (from student)",
+                  "bin": 0,
+                  "explain": "Adds suffix -i"
+                },
+                {
+                  "word": "klieb (from kelb)",
+                  "bin": 1,
+                  "explain": "kelb → klieb is a broken plural"
+                },
+                {
+                  "word": "siġġijiet (from siġġu)",
+                  "bin": 0,
+                  "explain": "Drops -u and adds -ijiet"
+                },
+                {
+                  "word": "ftajjar (from ftira)",
+                  "bin": 1,
+                  "explain": "ftira → ftajjar is a broken plural"
+                },
+                {
+                  "word": "tuffieħat (from tuffieħa)",
+                  "bin": 0,
+                  "explain": "Adds suffix -at"
+                }
+              ]
+            },
+            {
+              "type": "drag-match",
+              "title": "Match the broken plurals from Exercise 2!",
+              "pairs": [
+                {
+                  "mt": "tapit → twapet",
+                  "en": "carpet → carpets"
+                },
+                {
+                  "mt": "storja → stejjer",
+                  "en": "story → stories"
+                },
+                {
+                  "mt": "ftira → ftajjar",
+                  "en": "ftira → ftiras"
+                },
+                {
+                  "mt": "beritta → brieret",
+                  "en": "cap → caps"
+                },
+                {
+                  "mt": "knisja → knejjes",
+                  "en": "church → churches"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "david",
+              "say": "These are beautiful dogs",
+              "answer": [
+                "Dawn",
+                "klieb",
+                "sbieħ"
+              ],
+              "distractors": [
+                "Dan",
+                "kelb",
+                "kbar"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "At the Zoo — Picture Match",
+          "rounds": [
+            {
+              "type": "visual-match",
+              "title": "Match the Zoo Animals!",
+              "prompt": "Drag each Maltese animal name onto its picture",
+              "items": [
+                {
+                  "mt": "ljun",
+                  "en": "lion",
+                  "img": "assets/animals/ljun.png"
+                },
+                {
+                  "mt": "tigra",
+                  "en": "tiger",
+                  "img": "assets/animals/tigra.png"
+                },
+                {
+                  "mt": "ljunfant",
+                  "en": "elephant",
+                  "img": "assets/animals/ljunfant.png"
+                },
+                {
+                  "mt": "żebra",
+                  "en": "zebra",
+                  "img": "assets/animals/zebra.png"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "david",
+              "say": "These are big cats",
+              "answer": [
+                "Dawn",
+                "qtates",
+                "kbar"
+              ],
+              "distractors": [
+                "Dan",
+                "qattus",
+                "żgħar"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "david",
+              "say": "L-iktar li għoġbuni kienu x-xadini",
+              "answer": [
+                "The",
+                "ones",
+                "I",
+                "liked",
+                "most",
+                "were",
+                "the",
+                "monkeys"
+              ],
+              "distractors": [
+                "lions",
+                "zebras",
+                "ducks"
+              ],
+              "hint": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "lesson": 9,
+      "title": "Calling 112 & Animal World",
+      "subtitle": "Emergency phrases, verbs & wild creatures",
+      "mascot": "rita",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Phone Call to 112",
+          "rounds": [
+            {
+              "type": "word-bank-en",
+              "char": "rita",
+              "say": "X'inhi l-emerġenza li għandek?",
+              "answer": [
+                "What",
+                "is",
+                "the",
+                "emergency",
+                "you",
+                "have?"
+              ],
+              "distractors": [
+                "road",
+                "locality",
+                "police"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "rita",
+              "say": "What is your home address?",
+              "answer": [
+                "F'liema",
+                "indirizz",
+                "toqgħod?"
+              ],
+              "distractors": [
+                "lokalità",
+                "triq",
+                "kunjom"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "drag-match",
+              "title": "Match the 112 dialogue verbs!",
+              "pairs": [
+                {
+                  "mt": "ħarab",
+                  "en": "to run away"
+                },
+                {
+                  "mt": "ħabat",
+                  "en": "to run into"
+                },
+                {
+                  "mt": "għajjat",
+                  "en": "to cry / shout"
+                },
+                {
+                  "mt": "qasam",
+                  "en": "to cross"
+                },
+                {
+                  "mt": "irrapporta",
+                  "en": "to report"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "david",
+              "say": "Le, ma kien hemm ħadd",
+              "answer": [
+                "No,",
+                "there",
+                "was",
+                "no",
+                "one"
+              ],
+              "distractors": [
+                "someone",
+                "dog",
+                "yes"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "Sea & Wild Animals Match",
+          "rounds": [
+            {
+              "type": "visual-match",
+              "title": "Sea Creatures & Wild Friends!",
+              "prompt": "Drag each Maltese animal onto its picture",
+              "items": [
+                {
+                  "mt": "kelb il-baħar",
+                  "en": "shark",
+                  "img": "assets/animals/kelb-il-bahar.png"
+                },
+                {
+                  "mt": "qarnita",
+                  "en": "octopus",
+                  "img": "assets/animals/qarnita.png"
+                },
+                {
+                  "mt": "pingwin",
+                  "en": "penguin",
+                  "img": "assets/animals/pingwin.png"
+                },
+                {
+                  "mt": "kokka",
+                  "en": "owl",
+                  "img": "assets/animals/kokka.png"
+                }
+              ]
+            },
+            {
+              "type": "visual-match",
+              "title": "More Island & Forest Animals!",
+              "prompt": "Drag each Maltese name onto the matching animal",
+              "items": [
+                {
+                  "mt": "qanfud",
+                  "en": "hedgehog",
+                  "img": "assets/animals/qanfud.png"
+                },
+                {
+                  "mt": "skwiril",
+                  "en": "squirrel",
+                  "img": "assets/animals/skwiril.png"
+                },
+                {
+                  "mt": "ġeru",
+                  "en": "puppy",
+                  "img": "assets/animals/geru.png"
+                },
+                {
+                  "mt": "fenek tal-Indi",
+                  "en": "guinea pig",
+                  "img": "assets/animals/fenek-tal-indi.png"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "rita",
+              "say": "Near the village square",
+              "answer": [
+                "Ħdejn",
+                "il-pjazza",
+                "tar-raħal"
+              ],
+              "distractors": [
+                "tabella",
+                "għassa",
+                "triq"
+              ],
+              "hint": ""
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Lesson 9 Grand Boss",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match the 112 important expressions!",
+              "pairs": [
+                {
+                  "mt": "Dażgur.",
+                  "en": "Of course."
+                },
+                {
+                  "mt": "F'liema lokalità?",
+                  "en": "In which locality?"
+                },
+                {
+                  "mt": "F'liema triq?",
+                  "en": "On which road?"
+                },
+                {
+                  "mt": "Isem u kunjom?",
+                  "en": "First name and surname?"
+                },
+                {
+                  "mt": "l-għassa",
+                  "en": "the police station"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "david",
+              "say": "These are ugly camels",
+              "answer": [
+                "Dawn",
+                "iġmla",
+                "koroh"
+              ],
+              "distractors": [
+                "Dan",
+                "ġemel",
+                "sbieħ"
+              ],
+              "hint": ""
+            },
+            {
+              "type": "word-bank-en",
+              "char": "rita",
+              "say": "Mur l-għassa u rrapporta kollox lill-Pulizija",
+              "answer": [
+                "Go",
+                "to",
+                "the",
+                "station",
+                "and",
+                "report",
+                "everything",
+                "to",
+                "the",
+                "Police"
+              ],
+              "distractors": [
+                "square",
+                "dog",
+                "home"
+              ],
+              "hint": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "lesson": 10,
+      "title": "Adjective Match-Up",
+      "subtitle": "Gender agreement, colors & Sun and Sea",
+      "mascot": "klara",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Feminine vs. Plural Adjectives",
+          "rounds": [
+            {
+              "type": "sort-bins",
+              "title": "Sort the Maltese Adjectives",
+              "prompt": "Drop each adjective into Feminine Singular (f.) or Plural (pl.)",
+              "bins": [
+                "Feminine Singular (f.)",
+                "Plural (pl.)"
+              ],
+              "items": [
+                {
+                  "word": "kbira",
+                  "bin": 0,
+                  "explain": "kbira is feminine singular (dar kbira = big house)."
+                },
+                {
+                  "word": "kbar",
+                  "bin": 1,
+                  "explain": "kbar is plural (djar kbar = big houses)."
+                },
+                {
+                  "word": "bajda",
+                  "bin": 0,
+                  "explain": "bajda is feminine singular (karozza bajda = white car)."
+                },
+                {
+                  "word": "bojod",
+                  "bin": 1,
+                  "explain": "bojod is plural (vetturi bojod = white vehicles)."
+                },
+                {
+                  "word": "ħelwa",
+                  "bin": 0,
+                  "explain": "ħelwa is feminine singular (tifla ħelwa = sweet girl)."
+                },
+                {
+                  "word": "ħelwin",
+                  "bin": 1,
+                  "explain": "ħelwin is plural (tfal ħelwin = sweet children)."
+                },
+                {
+                  "word": "safra",
+                  "bin": 0,
+                  "explain": "safra is feminine singular (malja safra = yellow swimsuit)."
+                },
+                {
+                  "word": "sofor",
+                  "bin": 1,
+                  "explain": "sofor is plural (fjuri sofor = yellow flowers)."
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "klara",
+              "say": "Marija u r-raġel tagħha joqogħdu f'dar kbira.",
+              "answer": [
+                "Marija",
+                "and",
+                "her",
+                "husband",
+                "live",
+                "in",
+                "a",
+                "big",
+                "house."
+              ],
+              "distractors": [
+                "small",
+                "work",
+                "brother"
+              ],
+              "hint": "f'dar kbira = in a big house"
+            },
+            {
+              "type": "drag-match",
+              "title": "Match each noun + adjective agreement!",
+              "pairs": [
+                {
+                  "mt": "mutur abjad",
+                  "en": "white motorbike"
+                },
+                {
+                  "mt": "karozza bajda",
+                  "en": "white car"
+                },
+                {
+                  "mt": "vetturi bojod",
+                  "en": "white vehicles"
+                },
+                {
+                  "mt": "skola kbira",
+                  "en": "big school"
+                },
+                {
+                  "mt": "lezzjonijiet twal",
+                  "en": "long lessons"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "Colors & Describing Things",
+          "rounds": [
+            {
+              "type": "visual-match",
+              "title": "Match the feminine color adjective to its brush!",
+              "prompt": "Drag each feminine color (as used with malja) onto the matching color.",
+              "items": [
+                {
+                  "mt": "ħamra",
+                  "en": "red (f.)",
+                  "img": "assets/ref/col-red.svg"
+                },
+                {
+                  "mt": "safra",
+                  "en": "yellow (f.)",
+                  "img": "assets/ref/col-yellow.svg"
+                },
+                {
+                  "mt": "ħadra",
+                  "en": "green (f.)",
+                  "img": "assets/ref/col-green.svg"
+                },
+                {
+                  "mt": "sewda",
+                  "en": "black (f.)",
+                  "img": "assets/ref/col-black.svg"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "marija",
+              "say": "She is married to a tall man.",
+              "answer": [
+                "Hi",
+                "miżżewġa",
+                "raġel",
+                "twil."
+              ],
+              "distractors": [
+                "qasir",
+                "mara",
+                "kbira"
+              ],
+              "hint": "twil = tall (masculine, after raġel)"
+            },
+            {
+              "type": "drag-match",
+              "title": "Match the descriptive phrases from Lesson 10!",
+              "pairs": [
+                {
+                  "mt": "Il-ġiraffa twila",
+                  "en": "The tall giraffe"
+                },
+                {
+                  "mt": "Il-lapes qasir",
+                  "en": "The short pencil"
+                },
+                {
+                  "mt": "It-tazza vojta",
+                  "en": "The empty glass"
+                },
+                {
+                  "mt": "Il-kaxxa mimlija",
+                  "en": "The full box"
+                },
+                {
+                  "mt": "Ix-xemx taħraq",
+                  "en": "The hot sun"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Sun & Sea Swimsuit Ad",
+          "rounds": [
+            {
+              "type": "word-bank-en",
+              "char": "rita",
+              "say": "Tridu malja sabiħa għal ħdejn il-baħar?",
+              "answer": [
+                "Do",
+                "you",
+                "want",
+                "a",
+                "beautiful",
+                "swimsuit",
+                "for",
+                "the",
+                "beach?"
+              ],
+              "distractors": [
+                "hat",
+                "ugly",
+                "winter"
+              ],
+              "hint": "malja = swimsuit; ħdejn il-baħar = by the sea / beach"
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "klara",
+              "say": "Summer is almost here!",
+              "answer": [
+                "Is-Sajf",
+                "dalwaqt",
+                "magħna!"
+              ],
+              "distractors": [
+                "Ix-Xitwa",
+                "ilbieraħ",
+                "kiesaħ"
+              ],
+              "hint": "dalwaqt magħna = almost with us / almost here"
+            },
+            {
+              "type": "drag-match",
+              "title": "Match the 'Sun and Sea' shopping vocabulary!",
+              "pairs": [
+                {
+                  "mt": "malja",
+                  "en": "swimsuit"
+                },
+                {
+                  "mt": "qies",
+                  "en": "size"
+                },
+                {
+                  "mt": "stil",
+                  "en": "style"
+                },
+                {
+                  "mt": "flus",
+                  "en": "money"
+                },
+                {
+                  "mt": "biċ-ċingi",
+                  "en": "with straps"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "lesson": 10,
+      "title": "Fuq il-Monti & Opposites",
+      "subtitle": "12 opposite pairs & open-market bargaining",
+      "mascot": "wejter",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Opposite Pairs Sprint",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match the first 6 opposite adjective pairs!",
+              "pairs": [
+                {
+                  "mt": "kbir ↔ żgħir",
+                  "en": "big ↔ small"
+                },
+                {
+                  "mt": "sabiħ ↔ ikrah",
+                  "en": "beautiful ↔ ugly"
+                },
+                {
+                  "mt": "nadif ↔ maħmuġ",
+                  "en": "clean ↔ dirty"
+                },
+                {
+                  "mt": "faċli ↔ diffiċli",
+                  "en": "easy ↔ difficult"
+                },
+                {
+                  "mt": "irħis ↔ għoli",
+                  "en": "cheap ↔ expensive"
+                },
+                {
+                  "mt": "ġdid ↔ antik",
+                  "en": "new ↔ old"
+                }
+              ]
+            },
+            {
+              "type": "drag-match",
+              "title": "Match the next 6 opposite adjective pairs!",
+              "pairs": [
+                {
+                  "mt": "tond ↔ kwadru",
+                  "en": "round ↔ square"
+                },
+                {
+                  "mt": "twil ↔ qasir",
+                  "en": "long ↔ short"
+                },
+                {
+                  "mt": "sħun ↔ kiesaħ",
+                  "en": "hot ↔ cold"
+                },
+                {
+                  "mt": "oħxon ↔ irqiq",
+                  "en": "thick ↔ thin"
+                },
+                {
+                  "mt": "wiesgħa ↔ dejjaq",
+                  "en": "wide ↔ narrow"
+                },
+                {
+                  "mt": "għoli ↔ baxx",
+                  "en": "high ↔ low"
+                }
+              ]
+            },
+            {
+              "type": "sort-bins",
+              "title": "Positive or Opposite?",
+              "prompt": "Sort each adjective into Clean / Easy / Nice vs. Dirty / Hard / Ugly",
+              "bins": [
+                "Clean · Easy · Nice",
+                "Dirty · Hard · Ugly"
+              ],
+              "items": [
+                {
+                  "word": "nadif",
+                  "bin": 0,
+                  "explain": "nadif = clean"
+                },
+                {
+                  "word": "maħmuġ",
+                  "bin": 1,
+                  "explain": "maħmuġ = dirty"
+                },
+                {
+                  "word": "sabiħ",
+                  "bin": 0,
+                  "explain": "sabiħ = beautiful / nice"
+                },
+                {
+                  "word": "ikrah",
+                  "bin": 1,
+                  "explain": "ikrah = ugly"
+                },
+                {
+                  "word": "faċli",
+                  "bin": 0,
+                  "explain": "faċli = easy"
+                },
+                {
+                  "word": "diffiċli",
+                  "bin": 1,
+                  "explain": "diffiċli = difficult"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "Bargaining on il-Monti",
+          "rounds": [
+            {
+              "type": "word-bank-en",
+              "char": "klara",
+              "say": "Skużani. Kemm hu dan il-kappell?",
+              "answer": [
+                "Excuse",
+                "me.",
+                "How",
+                "much",
+                "is",
+                "this",
+                "hat?"
+              ],
+              "distractors": [
+                "dress",
+                "green",
+                "where"
+              ],
+              "hint": "Kemm hu? = How much is it? (m.)"
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "klara",
+              "say": "Oh no, it is not worth that amount.",
+              "answer": [
+                "U",
+                "le,",
+                "dan",
+                "ma",
+                "jiswiehomx."
+              ],
+              "distractors": [
+                "iva",
+                "irħis",
+                "għandi"
+              ],
+              "hint": "jiswa → ma jiswiehomx (not worth that much)"
+            },
+            {
+              "type": "word-bank-en",
+              "char": "marija",
+              "say": "Għandek bħal dan il-karkur qies 39?",
+              "answer": [
+                "Do",
+                "you",
+                "have",
+                "sandals",
+                "like",
+                "these",
+                "in",
+                "size",
+                "39?"
+              ],
+              "distractors": [
+                "yellow",
+                "shirt",
+                "hat"
+              ],
+              "hint": "karkur = sandals; qies = size"
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "marija",
+              "say": "Never mind; I'll take the green one then.",
+              "answer": [
+                "Ma",
+                "jimpurtax;",
+                "mela",
+                "nieħdu",
+                "l-aħdar."
+              ],
+              "distractors": [
+                "l-aħmar",
+                "isfar",
+                "skużani"
+              ],
+              "hint": "Ma jimpurtax = Never mind"
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Market Boss Challenge",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match the 5 key verbs from Fuq il-Monti!",
+              "pairs": [
+                {
+                  "mt": "għoġob",
+                  "en": "to please / like"
+                },
+                {
+                  "mt": "iduru",
+                  "en": "to roam around"
+                },
+                {
+                  "mt": "jaqbel",
+                  "en": "to match / suit"
+                },
+                {
+                  "mt": "jiswa",
+                  "en": "to be worth / cost"
+                },
+                {
+                  "mt": "tilbes",
+                  "en": "to wear / dress"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "wejter",
+              "say": "Iva, mela. Għandi aħmar jew aħdar.",
+              "answer": [
+                "Yes,",
+                "of",
+                "course.",
+                "I",
+                "have",
+                "red",
+                "or",
+                "green."
+              ],
+              "distractors": [
+                "yellow",
+                "blue",
+                "never"
+              ],
+              "hint": "Iva, mela = Yes, of course"
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "wejter",
+              "say": "Eight euro, madam.",
+              "answer": [
+                "Tmien",
+                "ewro",
+                "sinjura."
+              ],
+              "distractors": [
+                "Ħames",
+                "sebgħa",
+                "raġel"
+              ],
+              "hint": "tmien = eight (before a noun)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 21,
+      "lesson": 11,
+      "title": "Particles & Prepositions",
+      "subtitle": "Adverbs, conjunctions, interjections & place",
+      "mascot": "ganni",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Where Is It? (Place Match)",
+          "rounds": [
+            {
+              "type": "visual-match",
+              "title": "Match each Maltese place preposition to its scene!",
+              "prompt": "Drag each preposition onto the picture that shows it.",
+              "items": [
+                {
+                  "mt": "fuq",
+                  "en": "on / above",
+                  "img": "assets/ref/house-on.jpg"
+                },
+                {
+                  "mt": "taħt",
+                  "en": "under",
+                  "img": "assets/ref/house-under.jpg"
+                },
+                {
+                  "mt": "ġo",
+                  "en": "inside / in",
+                  "img": "assets/ref/house-in.jpg"
+                },
+                {
+                  "mt": "ħdejn",
+                  "en": "next to / near",
+                  "img": "assets/ref/house-next-crop.jpg"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "ganni",
+              "say": "Il-kitarra qiegħda bejn il-pjanta u l-lampa.",
+              "answer": [
+                "The",
+                "guitar",
+                "is",
+                "between",
+                "the",
+                "plant",
+                "and",
+                "the",
+                "lamp."
+              ],
+              "distractors": [
+                "under",
+                "box",
+                "sofa"
+              ],
+              "hint": "bejn = between"
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "mark",
+              "say": "In front of the house we have a garden.",
+              "answer": [
+                "Quddiem",
+                "id-dar",
+                "għandna",
+                "ġnien."
+              ],
+              "distractors": [
+                "Wara",
+                "Taħt",
+                "garaxx"
+              ],
+              "hint": "Quddiem = In front of"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "Time, Quantity & Connectors",
+          "rounds": [
+            {
+              "type": "sort-bins",
+              "title": "Time Adverb or Conjunction?",
+              "prompt": "Sort each Lesson 11 particle into Time Adverbs vs. Conjunctions",
+              "bins": [
+                "Time Adverbs (Ħin)",
+                "Conjunctions (Linkers)"
+              ],
+              "items": [
+                {
+                  "word": "ilbieraħ",
+                  "bin": 0,
+                  "explain": "ilbieraħ = yesterday (time adverb)"
+                },
+                {
+                  "word": "għax",
+                  "bin": 1,
+                  "explain": "għax = because (conjunction)"
+                },
+                {
+                  "word": "pitgħada",
+                  "bin": 0,
+                  "explain": "pitgħada = the day after tomorrow (time adverb)"
+                },
+                {
+                  "word": "iżda",
+                  "bin": 1,
+                  "explain": "iżda = however (conjunction)"
+                },
+                {
+                  "word": "dil-ġimgħa",
+                  "bin": 0,
+                  "explain": "dil-ġimgħa = this week (time adverb)"
+                },
+                {
+                  "word": "biex",
+                  "bin": 1,
+                  "explain": "biex = so that / in order to (conjunction)"
+                },
+                {
+                  "word": "illejla",
+                  "bin": 0,
+                  "explain": "illejla = tonight (time adverb)"
+                },
+                {
+                  "word": "imma",
+                  "bin": 1,
+                  "explain": "imma = but (conjunction)"
+                }
+              ]
+            },
+            {
+              "type": "drag-match",
+              "title": "Match the time & quantity adverbs!",
+              "pairs": [
+                {
+                  "mt": "ilbieraħ",
+                  "en": "yesterday"
+                },
+                {
+                  "mt": "illum",
+                  "en": "today"
+                },
+                {
+                  "mt": "għada",
+                  "en": "tomorrow"
+                },
+                {
+                  "mt": "pitgħada",
+                  "en": "day after tomorrow"
+                },
+                {
+                  "mt": "biżżejjed",
+                  "en": "enough"
+                },
+                {
+                  "mt": "iżżejjed",
+                  "en": "too much"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "marija",
+              "say": "Illum mhux ġejja oħti Caroline għax mardet.",
+              "answer": [
+                "Today",
+                "my",
+                "sister",
+                "Caroline",
+                "isn't",
+                "coming",
+                "because",
+                "she",
+                "got",
+                "sick."
+              ],
+              "distractors": [
+                "tomorrow",
+                "brother",
+                "sea"
+              ],
+              "hint": "għax mardet = because she fell sick"
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Interjections & Making Plans",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match the interjections & quantity particles!",
+              "pairs": [
+                {
+                  "mt": "ajma",
+                  "en": "ouch!"
+                },
+                {
+                  "mt": "jaħasra",
+                  "en": "what a pity!"
+                },
+                {
+                  "mt": "jaqq",
+                  "en": "yuck!"
+                },
+                {
+                  "mt": "biss",
+                  "en": "only"
+                },
+                {
+                  "mt": "anqas",
+                  "en": "less"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "rita",
+              "say": "Immorru ħdejn il-baħar u nieklu xi ħaġa hemm.",
+              "answer": [
+                "We'll",
+                "go",
+                "by",
+                "the",
+                "sea",
+                "and",
+                "eat",
+                "something",
+                "there."
+              ],
+              "distractors": [
+                "sleep",
+                "here",
+                "school"
+              ],
+              "hint": "ħdejn il-baħar = by the sea; xi ħaġa = something"
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "mark",
+              "say": "I'll wait for you tomorrow in front of the house.",
+              "answer": [
+                "Nistenniek",
+                "għada",
+                "quddiem",
+                "id-dar."
+              ],
+              "distractors": [
+                "ilbieraħ",
+                "wara",
+                "ġnien"
+              ],
+              "hint": "Nistenniek = I'll wait for you"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 22,
+      "lesson": 11,
+      "title": "Id-Dar Maltija & Breakdown",
+      "subtitle": "Maltese rooms, architecture & Waqfet il-karozza",
+      "mascot": "marija",
+      "stages": [
+        {
+          "stage": 1,
+          "title": "Tour the Maltese Rooms",
+          "rounds": [
+            {
+              "type": "visual-match",
+              "title": "Match each room name to its picture!",
+              "prompt": "Drag each Maltese room onto the right illustration.",
+              "items": [
+                {
+                  "mt": "kċina",
+                  "en": "kitchen",
+                  "img": "assets/ref/house-kitchen.webp"
+                },
+                {
+                  "mt": "kamra tas-sodda",
+                  "en": "bedroom",
+                  "img": "assets/ref/house-bedroom.webp"
+                },
+                {
+                  "mt": "kamra tal-banju",
+                  "en": "bathroom",
+                  "img": "assets/ref/house-bathroom.webp"
+                },
+                {
+                  "mt": "salott",
+                  "en": "living room",
+                  "img": "assets/ref/house-living.webp"
+                }
+              ]
+            },
+            {
+              "type": "visual-match",
+              "title": "Match the furniture & garden!",
+              "prompt": "Drag each Maltese word onto the matching house picture.",
+              "items": [
+                {
+                  "mt": "sodda",
+                  "en": "bed",
+                  "img": "assets/ref/house-bed-crop.jpg"
+                },
+                {
+                  "mt": "tieqa",
+                  "en": "window",
+                  "img": "assets/ref/house-window.webp"
+                },
+                {
+                  "mt": "mejda",
+                  "en": "table",
+                  "img": "assets/ref/house-table.webp"
+                },
+                {
+                  "mt": "ġnien",
+                  "en": "garden",
+                  "img": "assets/ref/house-garden.webp"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-en",
+              "char": "rita",
+              "say": "Bejn is-siġġu u s-sodda hemm tieqa kbira.",
+              "answer": [
+                "Between",
+                "the",
+                "chair",
+                "and",
+                "the",
+                "bed",
+                "there",
+                "is",
+                "a",
+                "big",
+                "window."
+              ],
+              "distractors": [
+                "small",
+                "carpet",
+                "mirror"
+              ],
+              "hint": "tieqa kbira = a big window"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "title": "Dar Tipika Maltija & Household Sort",
+          "rounds": [
+            {
+              "type": "drag-match",
+              "title": "Match the 6 hallmarks of a Dar Tipika Maltija!",
+              "pairs": [
+                {
+                  "mt": "gallarija",
+                  "en": "Maltese balcony"
+                },
+                {
+                  "mt": "ħabbata",
+                  "en": "door knocker"
+                },
+                {
+                  "mt": "antiporta",
+                  "en": "inner glazed door"
+                },
+                {
+                  "mt": "madum",
+                  "en": "patterned tiles"
+                },
+                {
+                  "mt": "taraġ",
+                  "en": "staircase"
+                },
+                {
+                  "mt": "niċċa",
+                  "en": "corner statue niche"
+                }
+              ]
+            },
+            {
+              "type": "sort-bins",
+              "title": "Kitchen or Bathroom?",
+              "prompt": "Sort each household item into Fil-Kċina or Fil-Kamra tal-Banju",
+              "bins": [
+                "Fil-Kċina (Kitchen)",
+                "Fil-Kamra tal-Banju"
+              ],
+              "items": [
+                {
+                  "word": "forn",
+                  "bin": 0,
+                  "explain": "forn = oven (kitchen)"
+                },
+                {
+                  "word": "xugaman",
+                  "bin": 1,
+                  "explain": "xugaman = towel (bathroom)"
+                },
+                {
+                  "word": "friġġ",
+                  "bin": 0,
+                  "explain": "friġġ = fridge (kitchen)"
+                },
+                {
+                  "word": "xawer",
+                  "bin": 1,
+                  "explain": "xawer = shower (bathroom)"
+                },
+                {
+                  "word": "kitla",
+                  "bin": 0,
+                  "explain": "kitla = kettle (kitchen)"
+                },
+                {
+                  "word": "sapuna",
+                  "bin": 1,
+                  "explain": "sapuna = soap (bathroom)"
+                },
+                {
+                  "word": "kuker",
+                  "bin": 0,
+                  "explain": "kuker = cooker / hob (kitchen)"
+                },
+                {
+                  "word": "mera",
+                  "bin": 1,
+                  "explain": "mera = mirror (bathroom)"
+                }
+              ]
+            },
+            {
+              "type": "drag-match",
+              "title": "Match the garage & house spaces!",
+              "pairs": [
+                {
+                  "mt": "bejt",
+                  "en": "flat roof"
+                },
+                {
+                  "mt": "bitħa",
+                  "en": "courtyard"
+                },
+                {
+                  "mt": "xkupa",
+                  "en": "broom"
+                },
+                {
+                  "mt": "salvavita",
+                  "en": "circuit breaker"
+                },
+                {
+                  "mt": "ċavetta",
+                  "en": "key"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "Waqfet il-Karozza (Boss!)",
+          "rounds": [
+            {
+              "type": "word-bank-en",
+              "char": "marija",
+              "say": "Waqfitli l-karozza fi Triq il-Forn.",
+              "answer": [
+                "My",
+                "car",
+                "stopped",
+                "on",
+                "Triq",
+                "il-Forn."
+              ],
+              "distractors": [
+                "overheated",
+                "started",
+                "garage"
+              ],
+              "hint": "Waqfitli l-karozza = My car stopped / broke down"
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "ganni",
+              "say": "It seems here that the engine overheated.",
+              "answer": [
+                "Hawn",
+                "jidher",
+                "li",
+                "saħnet",
+                "il-magna."
+              ],
+              "distractors": [
+                "petrol",
+                "waqfet",
+                "kiesaħ"
+              ],
+              "hint": "jidher li = it seems that; saħnet = overheated"
+            },
+            {
+              "type": "drag-match",
+              "title": "Match the Lesson 11 breakdown verbs & phrases!",
+              "pairs": [
+                {
+                  "mt": "insuq",
+                  "en": "to drive"
+                },
+                {
+                  "mt": "tirmunkaw",
+                  "en": "to tow"
+                },
+                {
+                  "mt": "waqfet",
+                  "en": "stopped"
+                },
+                {
+                  "mt": "F'daqqa waħda",
+                  "en": "Suddenly"
+                },
+                {
+                  "mt": "Hekk ħa nagħmel",
+                  "en": "I will do that"
+                }
+              ]
+            },
+            {
+              "type": "word-bank-mt",
+              "char": "marija",
+              "say": "Thanks for your help.",
+              "answer": [
+                "Grazzi",
+                "tal-għajnuna."
+              ],
+              "distractors": [
+                "imniex",
+                "saħħa",
+                "ġurnata"
+              ],
+              "hint": "għajnuna = help"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

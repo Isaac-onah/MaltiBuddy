@@ -7416,3 +7416,29 @@ a.game-stage-btn:hover {
     right: 0.9rem;
   }
 }
+
+.game-chapter.is-soon {
+  opacity: 0.72;
+}
+
+.game-chapter.is-soon .game-chapter-banner {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  color: var(--ink);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.game-chapter.is-soon .game-chapter-kicker {
+  color: var(--muted);
+}
+
+.game-chapter-soon-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--muted);
+  white-space: nowrap;
+}
