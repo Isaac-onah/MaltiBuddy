@@ -47,6 +47,11 @@ const state = {
   learnXpToast: false,
   signupOpen: false,
   signupDismissed: false,
+  authMode: "signin",
+  authBusy: "",
+  authMessage: null,
+  showPassword: false,
+  pendingOAuthUser: null,
   lastAnimScope: "",
   config: { leaderboardUrl: "", supabaseUrl: "", supabaseAnonKey: "" },
   account: null,
@@ -797,6 +802,11 @@ const ICONS = {
   flame: '<path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/>',
   keyboard: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h.01M12 13h.01M16 13h.01M7 16h10"/>',
   gamepad: '<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/>',
+  logIn: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>',
+  logOut: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff: '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/>',
 };
 
 const TOPIC_META = {
@@ -1080,11 +1090,16 @@ function settingsHtml() {
           <p class="kicker">Kont u Privatezza</p>
           <h2 class="dash-card-title">Account & Privacy</h2>
           <div class="set-identity-box">
-            <strong>${account ? "Cloud Account Connected" : "Local-First Identity Active"}</strong>
+            <strong>${account ? `Cloud Account Connected${account.provider ? ` · ${esc(account.provider)}` : ""}` : "Local-First Identity Active"}</strong>
             <p class="meta">${esc(email)}</p>
           </div>
           <div class="set-actions-col">
-            ${!account && cloudConfig() ? `<button type="button" class="btn btn-primary" data-action="open-signup">${icon("user", 16)}<span>Sign up to track progress</span></button>` : ""}
+            ${!account && cloudConfig() ? `
+              <div class="set-auth-pair">
+                <button type="button" class="btn btn-primary" data-action="open-signin">${icon("logIn", 16)}<span>Sign in</span></button>
+                <button type="button" class="btn" data-action="open-signup">${icon("user", 16)}<span>Sign up</span></button>
+              </div>` : ""}
+            ${account && cloudConfig() ? `<button type="button" class="btn" data-action="sign-out">${icon("logOut", 16)}<span>Sign out</span></button>` : ""}
             <a class="btn" href="#/progress">${icon("chart", 16)}<span>View progress charts</span></a>
             <button type="button" class="btn" data-action="export-json">${icon("download", 16)}<span>Export progress (JSON)</span></button>
             <button type="button" class="btn set-danger-btn" data-action="reset-local">${icon("rotate", 16)}<span>Reset course progress</span></button>
@@ -1097,44 +1112,243 @@ function settingsHtml() {
 function signupBannerHtml() {
   if (!cloudConfig() || state.account || state.deleteState === "done" || state.signupDismissed) return "";
   return `
-    <div class="signup-banner" role="region" aria-label="Sign up to track progress">
+    <div class="signup-banner" role="region" aria-label="Sign in or sign up to track progress">
       <div class="signup-banner-left">
         <span class="signup-banner-ico" aria-hidden="true">${icon("shield", 17)}</span>
         <p class="signup-banner-text">If you want to keep track of your progress throughout the course of your learning, sign up.</p>
       </div>
       <div class="signup-banner-actions">
+        <button type="button" class="btn signup-banner-btn-ghost" data-action="open-signin">Sign in</button>
         <button type="button" class="btn btn-primary signup-banner-btn" data-action="open-signup">Sign up</button>
         <button type="button" class="signup-banner-close" data-action="dismiss-signup" aria-label="Dismiss notice">${icon("x", 15)}</button>
       </div>
     </div>`;
 }
 
-function signupModalHtml() {
-  if (!state.signupOpen || !cloudConfig() || state.account) return "";
-  const error = typeof state.deleteState === "string" && !["idle", "saving", "done"].includes(state.deleteState)
-    ? state.deleteState
-    : "";
-  const body = state.deleteState === "saving"
-    ? `<p class="meta" id="record-status">Creating your account…</p>`
-    : `<form data-action="record-progress" autocomplete="on">
-        ${consentFields(error)}
+function socialIcon(provider) {
+  if (provider === "google") {
+    return `<svg class="social-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29a11.996 11.996 0 0 0 0 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>`;
+  }
+  if (provider === "apple") {
+    return `<svg class="social-ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>`;
+  }
+  if (provider === "facebook") {
+    return `<svg class="social-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07z"/></svg>`;
+  }
+  return "";
+}
+
+function socialButtonsHtml() {
+  const providers = [
+    ["google", "Google"],
+    ["apple", "Apple"],
+    ["facebook", "Facebook"],
+  ];
+  const busy = Boolean(state.authBusy);
+  return `
+    <div class="social-auth-grid" role="group" aria-label="Continue with a social account">
+      ${providers.map(([id, label]) => `
+        <button type="button" class="social-auth-btn is-${id}" data-action="social-auth" data-provider="${id}" ${busy ? "disabled" : ""}>
+          ${socialIcon(id)}
+          <span>${state.authBusy === id ? "Connecting…" : label}</span>
+        </button>`).join("")}
+    </div>
+    <div class="auth-divider" aria-hidden="true"><span>or continue with email</span></div>`;
+}
+
+function authMessageHtml() {
+  const msg = state.authMessage;
+  if (!msg?.text) return '<p class="form-note" id="record-status" tabindex="-1" hidden></p>';
+  const cls = msg.tone === "ok" ? "auth-notice is-ok" : "form-note";
+  return `<p class="${cls}" id="record-status" tabindex="-1" role="status">${esc(msg.text)}</p>`;
+}
+
+function authPanelBodyHtml(context) {
+  const mode = state.authMode || "signin";
+  const busy = Boolean(state.authBusy);
+  const pwType = state.showPassword ? "text" : "password";
+  const pwToggle = `
+    <button type="button" class="pw-toggle" data-action="toggle-pw" aria-label="${state.showPassword ? "Hide password" : "Show password"}">
+      ${icon(state.showPassword ? "eyeOff" : "eye", 16)}
+    </button>`;
+
+  if (mode === "complete-oauth" && state.pendingOAuthUser) {
+    const meta = state.pendingOAuthUser.user_metadata || {};
+    const parsed = splitFullName(meta.full_name || meta.name || "", meta.given_name, meta.family_name);
+    const email = state.pendingOAuthUser.email || "";
+    return `
+      <form data-action="auth-complete-oauth" autocomplete="on">
+        <div class="record-notice">
+          <span class="record-shield" aria-hidden="true">${icon("shield", 18)}</span>
+          <div>
+            <p>One last step to save your progress! Confirm your name and privacy consent so Luzzu can store your scores.</p>
+          </div>
+        </div>
+        <div class="record-row-2">
+          <div class="record-field">
+            <label class="field-label" for="auth-first-name">First name</label>
+            <input id="auth-first-name" name="first_name" class="record-input" value="${esc(parsed.firstName)}" placeholder="e.g. Marija" maxlength="80" autocomplete="given-name" required>
+          </div>
+          <div class="record-field">
+            <label class="field-label" for="auth-last-name">Last name</label>
+            <input id="auth-last-name" name="last_name" class="record-input" value="${esc(parsed.lastName)}" placeholder="e.g. Borg" maxlength="80" autocomplete="family-name" required>
+          </div>
+        </div>
+        <div class="record-field">
+          <label class="field-label" for="auth-email">Email</label>
+          <input id="auth-email" name="email" class="record-input" type="email" value="${esc(email)}" placeholder="you@example.com" maxlength="120" ${email ? "readonly" : ""} required>
+        </div>
+        <label class="consent">
+          <input name="gdpr" type="checkbox" value="yes">
+          <span>I agree. Keep my name, email, and scores only to track my progress.</span>
+        </label>
+        ${authMessageHtml()}
         <div class="actions">
-          <button class="btn btn-primary" type="submit" data-record-save disabled>Sign up</button>
-          <button class="btn" type="button" data-action="close-signup">Maybe later</button>
+          <button class="btn btn-primary" type="submit" data-record-save disabled>${state.authBusy === "complete" ? "Finishing…" : "Finish sign-in"}</button>
+          <button class="btn" type="button" data-action="sign-out">Cancel</button>
         </div>
       </form>`;
+  }
+
+  if (mode === "reset-password") {
+    return `
+      <form data-action="auth-update-password" autocomplete="on">
+        <p class="signup-modal-lede">Choose a new password for your Luzzu account.</p>
+        <div class="record-field">
+          <label class="field-label" for="auth-new-password">New password</label>
+          <div class="pw-wrap">
+            <input id="auth-new-password" name="password" class="record-input" type="${pwType}" placeholder="At least 6 characters" minlength="6" maxlength="128" autocomplete="new-password" required>
+            ${pwToggle}
+          </div>
+        </div>
+        ${authMessageHtml()}
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" ${busy ? "disabled" : ""}>${state.authBusy === "reset" ? "Updating…" : "Update password"}</button>
+          ${context === "modal" ? `<button class="btn" type="button" data-action="close-signup">Close</button>` : ""}
+        </div>
+      </form>`;
+  }
+
+  if (mode === "forgot") {
+    return `
+      <form data-action="auth-forgot" autocomplete="on">
+        <p class="signup-modal-lede">Enter your email address and we'll send you a link to reset your password.</p>
+        <div class="record-field">
+          <label class="field-label" for="auth-reset-email">Email</label>
+          <input id="auth-reset-email" name="email" class="record-input" type="email" placeholder="you@example.com" maxlength="120" autocomplete="email" required>
+        </div>
+        ${authMessageHtml()}
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" ${busy ? "disabled" : ""}>${state.authBusy === "forgot" ? "Sending…" : "Send reset link"}</button>
+          <button class="btn" type="button" data-action="auth-tab" data-mode="signin">Back to sign in</button>
+        </div>
+      </form>`;
+  }
+
+  const tabs = `
+    <div class="auth-mode-tabs" role="tablist" aria-label="Account mode">
+      <button type="button" class="auth-mode-tab${mode === "signin" ? " is-active" : ""}" role="tab" aria-selected="${mode === "signin" ? "true" : "false"}" data-action="auth-tab" data-mode="signin">Sign in</button>
+      <button type="button" class="auth-mode-tab${mode === "signup" ? " is-active" : ""}" role="tab" aria-selected="${mode === "signup" ? "true" : "false"}" data-action="auth-tab" data-mode="signup">Sign up</button>
+    </div>`;
+
+  if (mode === "signin") {
+    return `
+      ${tabs}
+      ${socialButtonsHtml()}
+      <form data-action="auth-signin" autocomplete="on">
+        <div class="record-field">
+          <label class="field-label" for="auth-email">Email</label>
+          <input id="auth-email" name="email" class="record-input" type="email" placeholder="you@example.com" maxlength="120" autocomplete="email" required>
+        </div>
+        <div class="record-field">
+          <div class="auth-label-row">
+            <label class="field-label" for="auth-password">Password</label>
+            <button type="button" class="auth-text-link" data-action="auth-tab" data-mode="forgot">Forgot password?</button>
+          </div>
+          <div class="pw-wrap">
+            <input id="auth-password" name="password" class="record-input" type="${pwType}" placeholder="Your password" minlength="6" maxlength="128" autocomplete="current-password" required>
+            ${pwToggle}
+          </div>
+        </div>
+        ${authMessageHtml()}
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" ${busy ? "disabled" : ""}>${state.authBusy === "email" ? "Signing in…" : "Sign in"}</button>
+          <button class="btn" type="button" data-action="auth-magic" ${busy ? "disabled" : ""}>${icon("mail", 15)}<span>${state.authBusy === "magic" ? "Sending…" : "Email magic link"}</span></button>
+          ${context === "modal" ? `<button class="btn" type="button" data-action="close-signup">Maybe later</button>` : ""}
+        </div>
+      </form>
+      <p class="auth-switch-foot">New to Luzzu? <button type="button" class="auth-text-link" data-action="auth-tab" data-mode="signup">Create an account</button></p>`;
+  }
+
+  return `
+    ${tabs}
+    ${socialButtonsHtml()}
+    <form data-action="${context === "result" ? "record" : "record-progress"}" autocomplete="on">
+      <div class="record-notice">
+        <span class="record-shield" aria-hidden="true">${icon("shield", 18)}</span>
+        <div>
+          <p>We store your name, email, and lesson scores <strong>only</strong> to track your progress and draw your chart — never for marketing or third parties.</p>
+          <p class="meta">You can sign out or delete your record anytime. Nothing is saved unless you tick the box below.</p>
+        </div>
+      </div>
+      <div class="record-row-2">
+        <div class="record-field">
+          <label class="field-label" for="first-name">First name</label>
+          <input id="first-name" name="first_name" class="record-input" placeholder="e.g. Marija" maxlength="80" autocomplete="given-name" required>
+        </div>
+        <div class="record-field">
+          <label class="field-label" for="last-name">Last name</label>
+          <input id="last-name" name="last_name" class="record-input" placeholder="e.g. Borg" maxlength="80" autocomplete="family-name" required>
+        </div>
+      </div>
+      <div class="record-field">
+        <label class="field-label" for="record-email">Email</label>
+        <input id="record-email" name="email" class="record-input" type="email" placeholder="you@example.com" maxlength="120" autocomplete="email" required>
+      </div>
+      <div class="record-field">
+        <label class="field-label" for="record-password">Password</label>
+        <div class="pw-wrap">
+          <input id="record-password" name="password" class="record-input" type="${pwType}" placeholder="At least 6 characters" minlength="6" maxlength="128" autocomplete="new-password" required>
+          ${pwToggle}
+        </div>
+      </div>
+      <label class="consent">
+        <input name="gdpr" type="checkbox" value="yes">
+        <span>I agree. Keep my name, email, and scores only to track my progress.</span>
+      </label>
+      ${authMessageHtml()}
+      <div class="actions">
+        <button class="btn btn-primary" type="submit" data-record-save disabled>${state.authBusy === "email" ? "Creating account…" : "Sign up"}</button>
+        ${context === "modal" ? `<button class="btn" type="button" data-action="close-signup">Maybe later</button>` : ""}
+        ${context === "result" ? `<button class="btn" type="button" data-action="record-close">Not now</button>` : ""}
+      </div>
+    </form>
+    <p class="auth-switch-foot">Already have an account? <button type="button" class="auth-text-link" data-action="auth-tab" data-mode="signin">Sign in</button></p>`;
+}
+
+function signupModalHtml() {
+  if (!state.signupOpen || !cloudConfig() || (state.account && state.authMode !== "reset-password")) return "";
+  const mode = state.authMode || "signin";
+  const titles = {
+    signin: ["Welcome back", "Sign in to Luzzu"],
+    signup: ["Track your progress", "Sign up for Luzzu"],
+    forgot: ["Account recovery", "Reset your password"],
+    "complete-oauth": ["Almost there", "Complete your profile"],
+    "reset-password": ["Account recovery", "Set a new password"],
+  };
+  const [kicker, heading] = titles[mode] || titles.signin;
   return `
     <div class="signup-modal-backdrop" data-action="close-signup-backdrop" role="dialog" aria-modal="true" aria-labelledby="signup-modal-title">
       <div class="signup-modal">
         <div class="signup-modal-head">
           <div>
-            <p class="kicker">Track your progress</p>
-            <h2 id="signup-modal-title" class="record-title">Sign up for Luzzu</h2>
+            <p class="kicker">${esc(kicker)}</p>
+            <h2 id="signup-modal-title" class="record-title">${esc(heading)}</h2>
           </div>
-          <button type="button" class="signup-modal-close" data-action="close-signup" aria-label="Close sign up">${icon("x", 18)}</button>
+          <button type="button" class="signup-modal-close" data-action="close-signup" aria-label="Close">${icon("x", 18)}</button>
         </div>
-        <p class="signup-modal-lede">If you want to keep track of your progress throughout the course of your learning, sign up.</p>
-        ${body}
+        ${mode === "signup" ? `<p class="signup-modal-lede">If you want to keep track of your progress throughout the course of your learning, sign up.</p>` : ""}
+        ${authPanelBodyHtml("modal")}
       </div>
     </div>`;
 }
@@ -3821,22 +4035,74 @@ function onClick(event) {
   if (action.startsWith("game-") && window.LuzzuGames?.handleAction(action, el)) {
     return;
   }
-  if (action === "open-signup") {
+  if (action === "open-signin") {
+    state.authMode = state.pendingOAuthUser ? "complete-oauth" : "signin";
     state.signupOpen = true;
+    state.authMessage = null;
+    state.showPassword = false;
     if (state.deleteState === "done") state.deleteState = "idle";
-    render({ focus: "#first-name" });
+    render({ focus: state.pendingOAuthUser ? "#auth-first-name" : "#auth-email" });
+    return;
+  }
+  if (action === "open-signup") {
+    state.authMode = state.pendingOAuthUser ? "complete-oauth" : "signup";
+    state.signupOpen = true;
+    state.authMessage = null;
+    state.showPassword = false;
+    if (state.deleteState === "done") state.deleteState = "idle";
+    render({ focus: state.pendingOAuthUser ? "#auth-first-name" : "#first-name" });
     return;
   }
   if (action === "close-signup") {
     state.signupOpen = false;
+    state.authMessage = null;
     render();
     return;
   }
   if (action === "close-signup-backdrop") {
     if (event.target === el) {
       state.signupOpen = false;
+      state.authMessage = null;
       render();
     }
+    return;
+  }
+  if (action === "auth-tab") {
+    const next = el.dataset.mode || "signin";
+    if (["signin", "signup", "forgot"].includes(next)) {
+      state.authMode = next;
+      state.authMessage = null;
+      state.showPassword = false;
+      render({ focus: next === "signup" ? "#first-name" : (next === "forgot" ? "#auth-reset-email" : "#auth-email") });
+    }
+    return;
+  }
+  if (action === "toggle-pw") {
+    const wrap = el.closest(".pw-wrap");
+    const input = wrap?.querySelector("input");
+    if (input) {
+      const reveal = input.type === "password";
+      input.type = reveal ? "text" : "password";
+      state.showPassword = reveal;
+      el.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+      el.innerHTML = icon(reveal ? "eyeOff" : "eye", 16);
+      input.focus();
+    }
+    return;
+  }
+  if (action === "social-auth") {
+    const provider = el.dataset.provider || "";
+    if (provider) void signInWithSocial(provider);
+    return;
+  }
+  if (action === "auth-magic") {
+    const form = el.closest("form");
+    const email = String(form?.querySelector("[name='email']")?.value || "").trim();
+    void sendMagicLink(email);
+    return;
+  }
+  if (action === "sign-out") {
+    void signOutAccount();
     return;
   }
   if (action === "dismiss-signup") {
@@ -4121,6 +4387,10 @@ function onSubmit(event) {
     return;
   }
   if (form.dataset.action === "share") void shareScore(form);
+  if (form.dataset.action === "auth-signin") void signInWithEmail(form);
+  if (form.dataset.action === "auth-forgot") void sendPasswordReset(form);
+  if (form.dataset.action === "auth-complete-oauth") void completeOAuthProfile(form);
+  if (form.dataset.action === "auth-update-password") void updatePassword(form);
   if (form.dataset.action === "record") void createRecord(form, "result");
   if (form.dataset.action === "record-progress") void createRecord(form, "progress");
 }
@@ -4163,7 +4433,15 @@ function cloudConfig() {
   return { url, key };
 }
 
+const PENDING_PROFILE_KEY = "ilmalti.pendingProfile";
+const AUTH_RETURN_HASH_KEY = "ilmalti.authReturnHash";
+
 let supabaseClient = null;
+let authListenerBound = false;
+
+function authRedirectUrl() {
+  return `${window.location.origin}${window.location.pathname}`;
+}
 
 async function cloud() {
   const config = cloudConfig();
@@ -4171,7 +4449,24 @@ async function cloud() {
   if (!supabaseClient) {
     const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
     supabaseClient = createClient(config.url, config.key, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "mh.auth" },
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        flowType: "pkce",
+        storageKey: "mh.auth",
+      },
+    });
+  }
+  if (!authListenerBound && supabaseClient) {
+    authListenerBound = true;
+    supabaseClient.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") {
+        state.authMode = "reset-password";
+        state.signupOpen = true;
+        state.authMessage = null;
+        render({ focus: "#auth-new-password" });
+      }
     });
   }
   return supabaseClient;
@@ -4181,11 +4476,46 @@ function personName(value) {
   return String(value || "").replace(/\s+/g, " ").trim().slice(0, 80);
 }
 
+function splitFullName(fullName, given, family) {
+  const g = personName(given);
+  const f = personName(family);
+  if (g && f) return { firstName: g, lastName: f };
+  const parts = personName(fullName).split(" ").filter(Boolean);
+  if (parts.length >= 2) {
+    return { firstName: g || parts[0], lastName: f || parts.slice(1).join(" ") };
+  }
+  return { firstName: g || parts[0] || "", lastName: f || "" };
+}
+
+function providerLabel(user) {
+  const raw = String(user?.app_metadata?.provider || "").toLowerCase();
+  if (raw === "google") return "Google";
+  if (raw === "apple") return "Apple";
+  if (raw === "facebook") return "Facebook";
+  if (raw === "email") return "Email";
+  return "";
+}
+
 function validEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || "").trim());
 }
 
-function setAccount(row) {
+function readPendingProfile() {
+  try {
+    return JSON.parse(localStorage.getItem(PENDING_PROFILE_KEY) || "null");
+  } catch {
+    return null;
+  }
+}
+
+function writePendingProfile(profile) {
+  try {
+    if (profile) localStorage.setItem(PENDING_PROFILE_KEY, JSON.stringify(profile));
+    else localStorage.removeItem(PENDING_PROFILE_KEY);
+  } catch {}
+}
+
+function setAccount(row, user) {
   if (!row?.gdpr_accepted) {
     state.account = null;
     return;
@@ -4195,27 +4525,145 @@ function setAccount(row) {
     firstName: row.first_name,
     lastName: row.last_name,
     email: row.email,
+    provider: providerLabel(user),
   };
+}
+
+async function syncRemoteToLocal(client, userId) {
+  try {
+    const { data, error } = await client
+      .from("scores")
+      .select("lesson_id, lesson_title, section, percent, stars, completed_at")
+      .eq("learner_id", userId)
+      .order("completed_at", { ascending: true });
+    if (error || !Array.isArray(data)) return;
+    state.remoteScores = data;
+    if (!data.length) return;
+    const store = loadStore();
+    let changed = false;
+    data.forEach((row) => {
+      const entry = lessonEntry(store, row.lesson_id);
+      const cur = entry.sections[row.section];
+      const pct = Number(row.percent) || 0;
+      const stars = Number(row.stars) || 0;
+      if (!cur || pct > (cur.bestPercent ?? -1)) {
+        entry.sections[row.section] = {
+          bestPercent: pct,
+          bestStars: Math.max(stars, cur?.bestStars || 0),
+          bestAt: row.completed_at || cur?.bestAt || new Date().toISOString(),
+          attempts: Math.max(1, cur?.attempts || 0),
+        };
+        changed = true;
+      }
+    });
+    if (changed) writeStore(store);
+  } catch {}
+}
+
+async function ensureLearnerRow(client, user, profile) {
+  const { error: profileError } = await client.from("learners").insert({
+    id: user.id,
+    first_name: profile.firstName,
+    last_name: profile.lastName,
+    email: profile.email,
+    gdpr_accepted: true,
+    gdpr_accepted_at: new Date().toISOString(),
+  });
+  if (profileError) throw profileError;
+  setAccount({
+    id: user.id,
+    first_name: profile.firstName,
+    last_name: profile.lastName,
+    email: profile.email,
+    gdpr_accepted: true,
+  }, user);
+  const rows = localBestRows(user.id);
+  if (rows.length) {
+    await client.from("scores").insert(rows).catch(() => null);
+  }
+  state.remoteScores = null;
+  writePendingProfile(null);
 }
 
 async function restoreAccount() {
   state.account = null;
   state.remoteScores = null;
+  state.pendingOAuthUser = null;
   const client = await cloud();
   if (!client) return;
+
+  // Handle OAuth / Magic Link error or return params cleanly before hash routing
+  const searchParams = new URLSearchParams(window.location.search);
+  const urlError = searchParams.get("error_description") || searchParams.get("error");
+  const hadAuthCallback = searchParams.has("code") || searchParams.has("token_hash") || /[&#]access_token=/.test(window.location.hash || "");
+  const isRecovery = searchParams.get("type") === "recovery" || /[&#]type=recovery/.test(window.location.hash || "");
+
+  if (urlError) {
+    const cleanHash = (() => { try { return sessionStorage.getItem(AUTH_RETURN_HASH_KEY) || "#/"; } catch { return "#/"; } })();
+    try { history.replaceState(null, "", `${window.location.pathname}${cleanHash}`); } catch {}
+    state.authMode = "signin";
+    state.signupOpen = true;
+    state.authMessage = { tone: "error", text: authError({ message: urlError }) };
+    return;
+  }
+
   const { data } = await client.auth.getSession();
   const user = data?.session?.user;
+
+  if (hadAuthCallback) {
+    let returnHash = window.location.hash;
+    if (!returnHash || /access_token=|error=/.test(returnHash)) {
+      try { returnHash = sessionStorage.getItem(AUTH_RETURN_HASH_KEY) || "#/"; } catch { returnHash = "#/"; }
+    }
+    try { sessionStorage.removeItem(AUTH_RETURN_HASH_KEY); } catch {}
+    try { history.replaceState(null, "", `${window.location.pathname}${returnHash}`); } catch {}
+  }
+
   if (!user) return;
+
+  if (isRecovery) {
+    state.authMode = "reset-password";
+    state.signupOpen = true;
+    state.authMessage = null;
+  }
+
   const { data: row, error } = await client
     .from("learners")
     .select("id, first_name, last_name, email, gdpr_accepted")
     .eq("id", user.id)
     .maybeSingle();
-  if (error || !row?.gdpr_accepted) {
+
+  if (!error && row?.gdpr_accepted) {
+    setAccount(row, user);
+    await syncRemoteToLocal(client, user.id);
+    return;
+  }
+
+  // If user just confirmed email after signing up with GDPR consent, create their learner row automatically
+  const pending = readPendingProfile();
+  if (pending?.gdprAccepted && pending.firstName && pending.lastName && user.email && pending.email?.toLowerCase() === user.email.toLowerCase()) {
+    try {
+      await ensureLearnerRow(client, user, {
+        firstName: pending.firstName,
+        lastName: pending.lastName,
+        email: user.email,
+      });
+      await syncRemoteToLocal(client, user.id);
+      return;
+    } catch {}
+  }
+
+  // Incomplete anonymous session from older flow — sign out cleanly
+  if (user.is_anonymous) {
     await client.auth.signOut();
     return;
   }
-  setAccount(row);
+
+  // First-time social or email-link user without a learners row yet: prompt 1-step profile + GDPR confirmation
+  state.pendingOAuthUser = user;
+  state.authMode = "complete-oauth";
+  state.signupOpen = true;
+  state.authMessage = null;
 }
 
 function lessonTitleFor(id) {
@@ -4243,16 +4691,267 @@ function localBestRows(learnerId) {
   return rows;
 }
 
-function recordError(error) {
+function authError(error, providerName) {
   const text = String(error?.message || "");
   const code = String(error?.code || "");
-  if (code === "23505" || /duplicate/i.test(text)) {
-    return "That email already has a record. This score is still saved on this device.";
+  if (/unsupported provider|provider is not enabled/i.test(text)) {
+    const label = providerName ? `${providerName[0].toUpperCase()}${providerName.slice(1)}` : "That social";
+    return `${label} sign-in isn't enabled yet in your Supabase project (Authentication → Providers). Turn it on there, or continue with email below.`;
+  }
+  if (/invalid login credentials/i.test(text)) {
+    return "Incorrect email or password. Try again, or use Forgot password / Email magic link.";
+  }
+  if (/email not confirmed/i.test(text)) {
+    return "Please check your inbox and confirm your email address before signing in.";
+  }
+  if (/user already registered|already exists/i.test(text) || code === "23505" || /duplicate/i.test(text)) {
+    return "An account with that email already exists. Switch to Sign in to access your saved progress.";
+  }
+  if (/password.*6|weak password/i.test(text)) {
+    return "Please choose a password with at least 6 characters.";
+  }
+  if (/rate limit|too many requests|for security purposes/i.test(text)) {
+    return "Too many attempts right now — please wait a moment and try again.";
+  }
+  if (/signups not allowed|signup.*disabled/i.test(text)) {
+    return "Email sign-up is currently disabled in Supabase Authentication settings.";
   }
   if (/anonymous/i.test(text)) {
-    return "The score is still saved on this device. Anonymous sign-in is turned off in Supabase.";
+    return "The score is still saved on this device. Please sign in or create an account to sync.";
   }
-  return "The score is still saved on this device. The record could not be saved.";
+  return text || "Something went wrong. Your progress is still saved on this device.";
+}
+
+function recordError(error) {
+  return authError(error);
+}
+
+async function signInWithSocial(provider) {
+  if (state.authBusy) return;
+  state.authBusy = provider;
+  state.authMessage = null;
+  render();
+  try {
+    const client = await cloud();
+    if (!client) throw new Error("Cloud account configuration is missing.");
+    try { sessionStorage.setItem(AUTH_RETURN_HASH_KEY, window.location.hash || "#/"); } catch {}
+    const { data, error } = await client.auth.signInWithOAuth({
+      provider,
+      options: {
+        redirectTo: authRedirectUrl(),
+        queryParams: provider === "google" ? { prompt: "select_account" } : undefined,
+      },
+    });
+    if (error) throw error;
+    if (data?.url) {
+      window.location.assign(data.url);
+      return;
+    }
+  } catch (error) {
+    state.authBusy = "";
+    state.authMessage = { tone: "error", text: authError(error, provider) };
+    render({ focus: "#record-status" });
+  }
+}
+
+async function signInWithEmail(form) {
+  if (state.authBusy) return;
+  const fd = new FormData(form);
+  const email = String(fd.get("email") || "").trim().slice(0, 120);
+  const password = String(fd.get("password") || "");
+  if (!validEmail(email)) {
+    state.authMessage = { tone: "error", text: "Please enter a valid email address." };
+    render({ focus: "#record-status" });
+    return;
+  }
+  if (password.length < 6) {
+    state.authMessage = { tone: "error", text: "Please enter your password (at least 6 characters)." };
+    render({ focus: "#record-status" });
+    return;
+  }
+  state.authBusy = "email";
+  state.authMessage = null;
+  render();
+  try {
+    const client = await cloud();
+    if (!client) throw new Error("Cloud account configuration is missing.");
+    const { data, error } = await client.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    const user = data?.user;
+    if (!user) throw new Error("Sign in could not be completed.");
+
+    const { data: row } = await client
+      .from("learners")
+      .select("id, first_name, last_name, email, gdpr_accepted")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (row?.gdpr_accepted) {
+      setAccount(row, user);
+      await syncRemoteToLocal(client, user.id);
+      state.signupOpen = false;
+      state.authMessage = null;
+      state.deleteState = "idle";
+      if (state.quiz?.finished && state.quiz.record?.mode === "ask") {
+        void saveAttempt();
+      }
+    } else {
+      const pending = readPendingProfile();
+      if (pending?.gdprAccepted && pending.firstName && pending.lastName && pending.email?.toLowerCase() === email.toLowerCase()) {
+        await ensureLearnerRow(client, user, { firstName: pending.firstName, lastName: pending.lastName, email });
+        await syncRemoteToLocal(client, user.id);
+        state.signupOpen = false;
+        state.authMessage = null;
+        state.deleteState = "idle";
+        if (state.quiz?.finished && state.quiz.record?.mode === "ask") {
+          void saveAttempt();
+        }
+      } else {
+        state.pendingOAuthUser = user;
+        state.authMode = "complete-oauth";
+        state.signupOpen = true;
+        state.authMessage = null;
+      }
+    }
+  } catch (error) {
+    state.authMessage = { tone: "error", text: authError(error) };
+  }
+  state.authBusy = "";
+  render({ focus: state.authMessage ? "#record-status" : "" });
+}
+
+async function sendMagicLink(email) {
+  if (state.authBusy) return;
+  if (!validEmail(email)) {
+    state.authMessage = { tone: "error", text: "Enter your email address above first, then click Email magic link." };
+    render({ focus: "#auth-email" });
+    return;
+  }
+  state.authBusy = "magic";
+  state.authMessage = null;
+  render();
+  try {
+    const client = await cloud();
+    if (!client) throw new Error("Cloud account configuration is missing.");
+    try { sessionStorage.setItem(AUTH_RETURN_HASH_KEY, window.location.hash || "#/"); } catch {}
+    const { error } = await client.auth.signInWithOtp({
+      email,
+      options: { emailRedirectTo: authRedirectUrl() },
+    });
+    if (error) throw error;
+    state.authMessage = { tone: "ok", text: `Magic sign-in link sent to ${email}. Open your inbox to sign in!` };
+  } catch (error) {
+    state.authMessage = { tone: "error", text: authError(error) };
+  }
+  state.authBusy = "";
+  render({ focus: "#record-status" });
+}
+
+async function sendPasswordReset(form) {
+  if (state.authBusy) return;
+  const email = String(new FormData(form).get("email") || "").trim().slice(0, 120);
+  if (!validEmail(email)) {
+    state.authMessage = { tone: "error", text: "Please enter a valid email address." };
+    render({ focus: "#record-status" });
+    return;
+  }
+  state.authBusy = "forgot";
+  state.authMessage = null;
+  render();
+  try {
+    const client = await cloud();
+    if (!client) throw new Error("Cloud account configuration is missing.");
+    const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: authRedirectUrl() });
+    if (error) throw error;
+    state.authMessage = { tone: "ok", text: `Password reset link sent to ${email}. Check your inbox!` };
+  } catch (error) {
+    state.authMessage = { tone: "error", text: authError(error) };
+  }
+  state.authBusy = "";
+  render({ focus: "#record-status" });
+}
+
+async function updatePassword(form) {
+  if (state.authBusy) return;
+  const password = String(new FormData(form).get("password") || "");
+  if (password.length < 6) {
+    state.authMessage = { tone: "error", text: "Choose a new password with at least 6 characters." };
+    render({ focus: "#record-status" });
+    return;
+  }
+  state.authBusy = "reset";
+  state.authMessage = null;
+  render();
+  try {
+    const client = await cloud();
+    if (!client) throw new Error("Cloud account configuration is missing.");
+    const { error } = await client.auth.updateUser({ password });
+    if (error) throw error;
+    state.authMode = "signin";
+    state.signupOpen = false;
+    state.authMessage = null;
+    await restoreAccount();
+  } catch (error) {
+    state.authMessage = { tone: "error", text: authError(error) };
+  }
+  state.authBusy = "";
+  render({ focus: state.authMessage ? "#record-status" : "" });
+}
+
+async function completeOAuthProfile(form) {
+  if (state.authBusy || !state.pendingOAuthUser) return;
+  const fd = new FormData(form);
+  const agreed = form.querySelector("[name='gdpr']")?.checked === true;
+  const firstName = personName(fd.get("first_name"));
+  const lastName = personName(fd.get("last_name"));
+  const email = String(fd.get("email") || state.pendingOAuthUser.email || "").trim().slice(0, 120);
+  if (!agreed) {
+    state.authMessage = { tone: "error", text: "Tick the privacy consent box before continuing." };
+    render({ focus: "#record-status" });
+    return;
+  }
+  if (!firstName || !lastName) {
+    state.authMessage = { tone: "error", text: "Please enter both your first name and last name." };
+    render({ focus: "#record-status" });
+    return;
+  }
+  if (!validEmail(email)) {
+    state.authMessage = { tone: "error", text: "Please enter a valid email address." };
+    render({ focus: "#record-status" });
+    return;
+  }
+  state.authBusy = "complete";
+  state.authMessage = null;
+  render();
+  try {
+    const client = await cloud();
+    if (!client) throw new Error("Cloud account configuration is missing.");
+    await ensureLearnerRow(client, state.pendingOAuthUser, { firstName, lastName, email });
+    await syncRemoteToLocal(client, state.pendingOAuthUser.id);
+    state.pendingOAuthUser = null;
+    state.signupOpen = false;
+    state.authMode = "signin";
+    state.deleteState = "idle";
+  } catch (error) {
+    state.authMessage = { tone: "error", text: authError(error) };
+  }
+  state.authBusy = "";
+  render({ focus: state.authMessage ? "#record-status" : "" });
+}
+
+async function signOutAccount() {
+  try {
+    const client = await cloud();
+    if (client) await client.auth.signOut();
+  } catch {}
+  state.account = null;
+  state.remoteScores = null;
+  state.pendingOAuthUser = null;
+  state.signupOpen = false;
+  state.authMessage = null;
+  state.authBusy = "";
+  state.deleteState = "idle";
+  render();
 }
 
 async function saveAttempt() {
@@ -4276,18 +4975,20 @@ async function saveAttempt() {
 }
 
 async function createRecord(form, source) {
-  if (form.dataset.busy === "1") return;
+  if (state.authBusy) return;
+  const fd = new FormData(form);
   const agreed = form.querySelector("[name='gdpr']")?.checked === true;
-  const firstName = personName(new FormData(form).get("first_name"));
-  const lastName = personName(new FormData(form).get("last_name"));
-  const email = String(new FormData(form).get("email") || "").trim().slice(0, 120);
+  const firstName = personName(fd.get("first_name"));
+  const lastName = personName(fd.get("last_name"));
+  const email = String(fd.get("email") || "").trim().slice(0, 120);
+  const password = String(fd.get("password") || "");
   const fail = (message) => {
+    state.authMessage = { tone: "error", text: message };
     if (source === "result" && state.quiz) state.quiz.record = { mode: "ask", error: message };
-    else state.deleteState = message;
     render({ focus: "#record-status" });
   };
   if (!agreed) {
-    fail("Tick the notice before a record can be created.");
+    fail("Tick the notice before creating an account.");
     return;
   }
   if (!firstName || !lastName) {
@@ -4295,86 +4996,61 @@ async function createRecord(form, source) {
     return;
   }
   if (!validEmail(email)) {
-    fail("Add an email address.");
+    fail("Add a valid email address.");
     return;
   }
-  form.dataset.busy = "1";
+  if (password.length < 6) {
+    fail("Choose a password with at least 6 characters.");
+    return;
+  }
+  state.authBusy = "email";
+  state.authMessage = null;
   if (source === "result" && state.quiz) state.quiz.record = { mode: "saving", error: "" };
-  else state.deleteState = "saving";
   render();
   try {
     const client = await cloud();
-    if (!client) throw new Error("missing config");
-    const { data, error } = await client.auth.signInAnonymously();
+    if (!client) throw new Error("Cloud account configuration is missing.");
+    try { sessionStorage.setItem(AUTH_RETURN_HASH_KEY, window.location.hash || "#/"); } catch {}
+    const { data, error } = await client.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: authRedirectUrl(),
+        data: { first_name: firstName, last_name: lastName, full_name: `${firstName} ${lastName}` },
+      },
+    });
     if (error) throw error;
     const user = data?.user;
-    if (!user) throw new Error("missing user");
-    const { error: profileError } = await client.from("learners").insert({
-      id: user.id,
-      first_name: firstName,
-      last_name: lastName,
-      email,
-      gdpr_accepted: true,
-      gdpr_accepted_at: new Date().toISOString(),
-    });
-    if (profileError) {
-      await client.auth.signOut();
-      throw profileError;
+    if (!user) throw new Error("Account creation could not be completed.");
+
+    // Supabase returns empty identities array when email is already registered
+    if (Array.isArray(user.identities) && user.identities.length === 0) {
+      throw new Error("User already registered");
     }
-    setAccount({ id: user.id, first_name: firstName, last_name: lastName, email, gdpr_accepted: true });
-    const rows = localBestRows(user.id);
-    if (rows.length) {
-      const { error: scoreError } = await client.from("scores").insert(rows);
-      if (scoreError) {
-        state.remoteScores = null;
-        const message = "Your name is saved. The scores could not be added yet.";
-        if (source === "result" && state.quiz) state.quiz.record = { mode: "error", error: message };
-        else state.deleteState = message;
-        render({ focus: "#record-status" });
-        return;
-      }
+
+    if (data.session) {
+      await ensureLearnerRow(client, user, { firstName, lastName, email });
+      state.deleteState = "idle";
+      state.signupOpen = false;
+      state.authMessage = null;
+      if (source === "result" && state.quiz) state.quiz.record = { mode: "saved", error: "" };
+    } else {
+      // Email confirmation required — store pending profile so first login completes learners row seamlessly
+      writePendingProfile({ firstName, lastName, email, gdprAccepted: true });
+      state.authMessage = {
+        tone: "ok",
+        text: `Check your inbox (${email}) and click the confirmation link to finish signing up!`,
+      };
+      if (source === "result" && state.quiz) state.quiz.record = { mode: "ask", error: "" };
     }
-    state.remoteScores = null;
-    state.deleteState = "idle";
-    state.signupOpen = false;
-    if (source === "result" && state.quiz) state.quiz.record = { mode: "saved", error: "" };
   } catch (error) {
     if (!state.account) state.account = null;
-    const message = recordError(error);
+    const message = authError(error);
+    state.authMessage = { tone: "error", text: message };
     if (source === "result" && state.quiz) state.quiz.record = { mode: "ask", error: message };
-    else state.deleteState = message;
   }
+  state.authBusy = "";
   render({ focus: "#record-status" });
-}
-
-function consentFields(error) {
-  return `
-    <div class="record-notice">
-      <span class="record-shield" aria-hidden="true">${icon("shield", 18)}</span>
-      <div>
-        <p>We store your name, email, and lesson scores <strong>only</strong> to track your progress and draw your chart — never for marketing or third parties.</p>
-        <p class="meta">You can delete your record anytime (it moves to the archive and leaves the active list). Nothing is saved unless you tick the box below.</p>
-      </div>
-    </div>
-    <div class="record-row-2">
-      <div class="record-field">
-        <label class="field-label" for="first-name">First name</label>
-        <input id="first-name" name="first_name" class="record-input" placeholder="e.g. Marija" maxlength="80" autocomplete="given-name" required>
-      </div>
-      <div class="record-field">
-        <label class="field-label" for="last-name">Last name</label>
-        <input id="last-name" name="last_name" class="record-input" placeholder="e.g. Borg" maxlength="80" autocomplete="family-name" required>
-      </div>
-    </div>
-    <div class="record-field">
-      <label class="field-label" for="record-email">Email</label>
-      <input id="record-email" name="email" class="record-input" type="email" placeholder="you@example.com" maxlength="120" autocomplete="email" required>
-    </div>
-    <label class="consent">
-      <input name="gdpr" type="checkbox" value="yes">
-      <span>I agree. Keep my name, email, and scores only to track my progress.</span>
-    </label>
-    ${error ? `<p class="form-note" id="record-status" tabindex="-1">${esc(error)}</p>` : '<p class="form-note" id="record-status" tabindex="-1" hidden></p>'}`;
 }
 
 function recordPanel() {
@@ -4391,18 +5067,12 @@ function recordPanel() {
   if (record.mode === "error") {
     return `<section class="record"><p id="record-status" tabindex="-1">${esc(record.error)}</p></section>`;
   }
-  if (record.mode === "closed") return "";
+  if (record.mode === "closed" || state.signupOpen) return "";
   return `
     <section class="record">
-      <form data-action="record" autocomplete="on">
-        <p class="kicker">Optional record</p>
-        <h2 class="record-title">Keep this score?</h2>
-        ${consentFields(record.error)}
-        <div class="actions">
-          <button class="btn btn-primary" type="submit" data-record-save disabled>Save my score</button>
-          <button class="btn" type="button" data-action="record-close">Not now</button>
-        </div>
-      </form>
+      <p class="kicker">Optional record</p>
+      <h2 class="record-title">Keep this score?</h2>
+      ${authPanelBodyHtml("result")}
     </section>`;
 }
 
@@ -4422,12 +5092,13 @@ function recordStatusHtml() {
         </div>
       </div>`
     : `<div class="actions">
+        <button type="button" class="btn" data-action="sign-out">${icon("logOut", 15)}<span>Sign out</span></button>
         <button type="button" class="btn" data-action="delete-ask">${state.deleteState === "working" ? "Removing…" : "Delete my record"}</button>
       </div>
       ${typeof state.deleteState === "string" && !["idle", "confirm", "working", "done"].includes(state.deleteState) ? `<p class="form-note" id="record-status">${esc(state.deleteState)}</p>` : ""}`;
   return `
     <section class="record record-live">
-      <p class="kicker">Saved record</p>
+      <p class="kicker">Saved record${state.account.provider ? ` · ${esc(state.account.provider)}` : ""}</p>
       <h2 class="record-title">${esc(state.account.firstName)} ${esc(state.account.lastName)}</h2>
       <p class="meta">${esc(state.account.email)}</p>
       ${chart}
@@ -4437,23 +5108,14 @@ function recordStatusHtml() {
 
 function progressRecordForm() {
   if (!cloudConfig() || state.account || state.deleteState === "done" || state.signupOpen) return "";
-  const error = typeof state.deleteState === "string" && !["idle", "saving"].includes(state.deleteState)
-    ? state.deleteState
-    : "";
-  if (state.deleteState === "saving") {
-    return `<section class="record"><p id="record-status">Creating the record…</p></section>`;
-  }
+  const mode = state.authMode || "signin";
+  const heading = mode === "signup" ? "Sign up to save your progress" : (mode === "forgot" ? "Reset your password" : "Sign in to your account");
   return `
     <section class="record">
-      <form data-action="record-progress" autocomplete="on">
-        <p class="kicker">Track your progress</p>
-        <h2 class="record-title">Sign up to save your progress</h2>
-        <p class="signup-modal-lede">If you want to keep track of your progress throughout the course of your learning, sign up.</p>
-        ${consentFields(error)}
-        <div class="actions">
-          <button class="btn btn-primary" type="submit" data-record-save disabled>Sign up</button>
-        </div>
-      </form>
+      <p class="kicker">Track your progress</p>
+      <h2 class="record-title">${esc(heading)}</h2>
+      ${mode === "signup" ? `<p class="signup-modal-lede">If you want to keep track of your progress throughout the course of your learning, sign up.</p>` : ""}
+      ${authPanelBodyHtml("progress")}
     </section>`;
 }
 
