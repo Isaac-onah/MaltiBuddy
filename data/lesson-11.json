@@ -1,0 +1,421 @@
+{
+  "lesson_id": 11,
+  "title": "Lesson 11: Il-Partiċelli u d-Dar Maltija",
+  "learn": {
+    "mascot": "ganni",
+    "readTime": "5 min",
+    "welcome": "Welcome to Lesson 11! Today we tie sentences together with the four families of Maltese particles, tour every room of a traditional Maltese house (Dar tipika Maltija), and learn what to say if your car ever breaks down on the road.",
+    "goals": [
+      "Master the 4 particle families: Adverbs, Conjunctions, Interjections & Prepositions",
+      "Describe rooms, furniture & iconic Maltese house features (gallarija, ħabbata, madum)",
+      "Call for help, describe locations, and use breakdown phrases (Waqfet il-karozza)"
+    ],
+    "steps": [
+      {
+        "kicker": "Grammar · The 4 Particle Families",
+        "title": "Adverbs, Conjunctions, Interjections & Prepositions",
+        "body": "Maltese particles (il-partiċelli) are the glue that connects ideas, pinpoints time and place, and adds emotion to speech. Lesson 11 groups them into four clear families:",
+        "patterns": [
+          { "left": "Adverbs of Time", "result": "ilbieraħ · illum · għada · pitgħada", "note": "yesterday · today · tomorrow · day after tomorrow" },
+          { "left": "Adverbs of Quantity", "result": "aktar/iżjed · anqas · biżżejjed · iżżejjed", "note": "more · less · enough · too much (biss = only)" },
+          { "left": "Conjunctions", "result": "u · imma / iżda · għax · biex · jekk · jew", "note": "and · but/however · because · so that · if · or" },
+          { "left": "Interjections", "result": "ajma / aħħ · jaħasra · jaqq", "note": "ouch · what a pity · yuck / disgust" },
+          { "left": "Prepositions of Place", "result": "fuq · taħt · ġo · ħdejn · bejn · quddiem · wara", "note": "on · under · inside · near · between · in front of · behind" }
+        ],
+        "tip": "Notice how Maltese merges 'this' with time nouns: dil-ġimgħa (this week), dax-xahar (this month), dis-sena (this year)!",
+        "guideSectionIndices": [0, 1, 2]
+      },
+      {
+        "kicker": "Culture & Vocabulary · Id-Dar Maltija",
+        "title": "Rooms & Features of a Traditional Maltese House",
+        "body": "Traditional Maltese houses (Djar Maltin) are spacious, 2–3 storeys tall, with flat roofs (bejt — since it doesn't snow in Malta!) and a formal sitting room (salott) reserved for guests. Today, young couples often live in apartments or maisonettes, yet iconic street features remain everywhere:",
+        "patterns": [
+          { "left": "Outside & Entrance", "result": "ħabbata · antiporta · gallarija · niċċa", "note": "door knocker · inner glazed door · timber balcony · corner statue niche" },
+          { "left": "Inside & Floors", "result": "madum · taraġ · intrata · salott · bitħa · bejt", "note": "patterned tiles · stairs · hallway · sitting room · courtyard · flat roof" },
+          { "left": "Everyday Rooms", "result": "kċina · kamra tas-sodda · kamra tal-banju · garaxx", "note": "kitchen · bedroom · bathroom · garage" }
+        ],
+        "tip": "When describing a room, combine hemm (there is/are) with place prepositions: Fin-nofs hemm sodda · Bejn is-siġġu u s-sodda hemm tieqa kbira.",
+        "guideSectionIndices": [3]
+      },
+      {
+        "kicker": "Speaking · Real-Life Situations",
+        "title": "Making Plans & Calling the Tow Truck (Waqfet il-karozza)",
+        "body": "Whether arranging a morning trip to the sea or phoning roadside assistance when the engine overheats, these high-frequency Maltese phrases will save the day:",
+        "phrases": [
+          { "mt": "Waqfitli l-karozza fi Triq il-Forn.", "en": "My car broke down / stopped on Triq il-Forn.", "tip": "Waqfitli = it stopped on me (waqaf + -li)." },
+          { "mt": "F'daqqa waħda waqfet il-karozza.", "en": "Suddenly the car stopped.", "tip": "F'daqqa waħda = suddenly / all at once." },
+          { "mt": "Hekk ħa nagħmel. Grazzi tal-għajnuna.", "en": "I will do that. Thanks for your help.", "tip": "Reply politely with: M'hemmx imniex (You're welcome)." },
+          { "mt": "Nistenniek għada fis-6am quddiem id-dar.", "en": "I'll wait for you tomorrow at 6am in front of the house.", "tip": "Uses time adverb (għada) + preposition (quddiem)." }
+        ],
+        "guideSectionIndices": [4]
+      }
+    ],
+    "warmup": [
+      {
+        "prompt": "If today is the 15th (illum) and tomorrow is the 16th (għada), what is the 17th?",
+        "options": ["pitgħada", "ilbieraħ", "illejla"],
+        "answer": "pitgħada",
+        "explain": "Prosit! Ilbieraħ (yesterday) → illum (today) → għada (tomorrow) → pitgħada (the day after tomorrow)."
+      },
+      {
+        "prompt": "Which preposition means 'between' (e.g. ___ is-siġġu u s-sodda)?",
+        "options": ["bejn", "quddiem", "wara"],
+        "answer": "bejn",
+        "explain": "Spot on! Bejn = between, quddiem = in front of, wara = behind / after."
+      }
+    ]
+  },
+  "guide": {
+    "sections": [
+      {
+        "title": "Adverbs (Avverbji — Time, Place & Quantity)",
+        "summary": "Adverbs tell us when, where, or how much something happens.",
+        "headers": ["Category", "Maltese", "English"],
+        "rows": [
+          ["Time (Ħin)", "ilbieraħ · illum · illejla", "yesterday · today · tonight"],
+          ["Time (Ħin)", "għada · pitgħada", "tomorrow · the day after tomorrow"],
+          ["Time (Ħin)", "dil-ġimgħa · dax-xahar · dis-sena", "this week · this month · this year"],
+          ["Time (Ħin)", "ilu · imbagħad · xi darba", "ago · then · sometimes"],
+          ["Time (Ħin)", "meta · x'ħin? · xħin", "when · at what time? · when (conj.)"],
+          ["Place (Post)", "hawn · hemm · ġewwa · barra", "here · there · inside · outside"],
+          ["Place (Post)", "fuq · taħt", "upwards / on · under / downstairs"],
+          ["Quantity (Kwantità)", "aktar / iżjed · anqas · biss", "more · less · only"],
+          ["Quantity (Kwantità)", "bosta · biżżejjed · iżżejjed · kemm?", "much/many · enough · too much · how much?"]
+        ]
+      },
+      {
+        "title": "Conjunctions & Interjections (Konġunzjonijiet u Interjezzjonijiet)",
+        "summary": "Joining clauses together and expressing sudden feelings.",
+        "headers": ["Type", "Maltese", "English"],
+        "rows": [
+          ["Conjunction", "u · ukoll (wkoll)", "and · also"],
+          ["Conjunction", "imma · iżda", "but · however"],
+          ["Conjunction", "għax · biex", "because · so that / in order to"],
+          ["Conjunction", "jekk · jew · li · meta", "if · or · that · when"],
+          ["Interjection", "ajma · aħħ", "ouch! (pain)"],
+          ["Interjection", "jaħasra", "what a pity! / poor thing!"],
+          ["Interjection", "jaqq", "yuck! (expression of disgust)"]
+        ]
+      },
+      {
+        "title": "Prepositions of Place & Time (Prepożizzjonijiet)",
+        "summary": "Used constantly in Lesson 11 bedroom and living-room descriptions.",
+        "headers": ["Preposition", "English", "Example from Lesson 11"],
+        "rows": [
+          ["fuq", "on / above", "Il-qattus qiegħed fuq is-sufan."],
+          ["taħt", "under", "Taħt il-mejda hemm żewġt iklieb."],
+          ["bejn", "between", "Il-kitarra qiegħda bejn il-pjanta u l-lampa."],
+          ["ġo", "in / inside", "L-ajruplan qiegħed ġo kaxxa."],
+          ["ħdejn", "near / next to", "Il-basket qiegħed ħdejn il-pala tat-tennis."],
+          ["quddiem", "in front of", "Quddiem id-dar għandna ġnien."],
+          ["wara", "behind / after", "Il-kelb ġera wara kelb ieħor."],
+          ["fi · bi · minn · għal · qabel · isfel", "in · with · from · for · before · down", "Fi Triq il-Forn · Qabel is-sitta"]
+        ]
+      },
+      {
+        "title": "The Maltese House (Id-Dar u Dar Tipika Maltija)",
+        "summary": "Rooms, household items (garage, bathroom, kitchen) and traditional Maltese architectural hallmarks.",
+        "headers": ["Area", "Maltese Words", "English Meanings"],
+        "rows": [
+          ["Dar tipika Maltija", "ħabbata · antiporta · madum · taraġ · gallarija · niċċa", "door knocker · inner glazed door · patterned tiles · staircase · wooden balcony · corner niche"],
+          ["Fid-dar (Rooms)", "kċina · salott · kamra tas-sodda · kamra tal-banju · kamra tal-ikel", "kitchen · sitting room · bedroom · bathroom · dining room"],
+          ["Fid-dar (Spaces)", "bejt · bitħa · ġnien · garaxx · intrata · kantina · terrazzin · pixxina · lift · ċavetta", "flat roof · courtyard · garden · garage · hallway · cellar · terrace · pool · lift · key"],
+          ["Fil-kċina (Kitchen)", "bank tal-kċina · forn · friġġ · friżer · kitla · kuker · magna tal-kafè · plakka · swiċċ · sink", "counter · oven · fridge · freezer · kettle · hob · coffee machine · plug · switch · sink"],
+          ["Fil-kamra tal-banju", "banju · xawer · tojlit · mera · vit · xugaman · sapuna · giżer · ħiter · purtiera · tapit · xafra", "bathtub · shower · toilet · mirror · tap · towel · soap · water heater · heater · curtain · mat · razor"],
+          ["Fil-garaxx (Garage)", "arloġġ tad-dawl / tal-ilma · salvavita · xkupa · mopp · barmil · borża taż-żibel · kaxxa · pajp · xkaffa · imbarazz", "electric/water meter · circuit breaker · broom · mop · bucket · rubbish bag · box · hosepipe · shelf · clutter"]
+        ]
+      },
+      {
+        "title": "New Verbs & Important Expressions (Waqfet il-karozza)",
+        "summary": "Key verbs and set phrases from Marija's car breakdown dialogue.",
+        "headers": ["Verb / Expression", "Mamma & Imperattiv (Għerq)", "English Meaning"],
+        "rows": [
+          ["insuq", "saq · suq / suqu (s-w-q)", "to drive"],
+          ["jidher", "deher · idher / idhru (d-h-r)", "to seem / appear"],
+          ["tirmunkaw", "irmonka · irmonka / irmonkaw (rmonk)", "to tow"],
+          ["waqfet", "waqaf · ieqaf / ieqfu (w-q-f)", "to stop"],
+          ["Waqfitli l-karozza.", "Expression", "My car stopped / broke down."],
+          ["F'daqqa waħda.", "Expression", "Suddenly."],
+          ["Hekk ħa nagħmel.", "Expression", "I will do that."],
+          ["Grazzi tal-għajnuna.", "Expression", "Thanks for your help."]
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    { "maltese": "ilbieraħ", "english": "yesterday" },
+    { "maltese": "illum", "english": "today" },
+    { "maltese": "illejla", "english": "tonight" },
+    { "maltese": "għada", "english": "tomorrow" },
+    { "maltese": "pitgħada", "english": "the day after tomorrow" },
+    { "maltese": "dil-ġimgħa", "english": "this week" },
+    { "maltese": "imbagħad", "english": "then / afterwards" },
+    { "maltese": "biżżejjed", "english": "enough" },
+    { "maltese": "iżżejjed", "english": "too much" },
+    { "maltese": "aktar / iżjed", "english": "more", "accept_english": ["more"] },
+    { "maltese": "anqas", "english": "less" },
+    { "maltese": "biss", "english": "only" },
+    { "maltese": "għax", "english": "because" },
+    { "maltese": "biex", "english": "so that / in order to", "accept_english": ["so that", "in order to"] },
+    { "maltese": "imma / iżda", "english": "but / however", "accept_english": ["but", "however"] },
+    { "maltese": "jaħasra", "english": "what a pity!" },
+    { "maltese": "ajma", "english": "ouch!" },
+    { "maltese": "fuq", "english": "on / above", "image": "assets/ref/house-on.jpg" },
+    { "maltese": "taħt", "english": "under", "image": "assets/ref/house-under.jpg" },
+    { "maltese": "ġo", "english": "inside / in", "image": "assets/ref/house-in.jpg" },
+    { "maltese": "ħdejn", "english": "near / next to", "image": "assets/ref/house-next-crop.jpg" },
+    { "maltese": "bejn", "english": "between" },
+    { "maltese": "quddiem", "english": "in front of" },
+    { "maltese": "wara", "english": "behind / after" },
+    { "maltese": "kċina", "english": "kitchen", "image": "assets/ref/house-kitchen.webp" },
+    { "maltese": "kamra tas-sodda", "english": "bedroom", "image": "assets/ref/house-bedroom.webp" },
+    { "maltese": "kamra tal-banju", "english": "bathroom", "image": "assets/ref/house-bathroom.webp" },
+    { "maltese": "salott", "english": "living / formal sitting room", "image": "assets/ref/house-living.webp" },
+    { "maltese": "ġnien", "english": "garden", "image": "assets/ref/house-garden.webp" },
+    { "maltese": "mejda", "english": "table", "image": "assets/ref/house-table.webp" },
+    { "maltese": "siġġu", "english": "chair", "image": "assets/ref/house-chair.webp" },
+    { "maltese": "sodda", "english": "bed", "image": "assets/ref/house-bed-crop.jpg" },
+    { "maltese": "tieqa", "english": "window", "image": "assets/ref/house-window.webp" },
+    { "maltese": "bejt", "english": "flat roof" },
+    { "maltese": "bitħa", "english": "courtyard / yard" },
+    { "maltese": "garaxx", "english": "garage" },
+    { "maltese": "taraġ", "english": "stairs / staircase" },
+    { "maltese": "gallarija", "english": "traditional Maltese balcony", "accept_english": ["balcony", "Maltese balcony"] },
+    { "maltese": "ħabbata", "english": "door knocker" },
+    { "maltese": "antiporta", "english": "inner glazed entrance door", "accept_english": ["inner door", "antiporta"] },
+    { "maltese": "madum", "english": "traditional patterned Maltese tiles", "accept_english": ["tiles", "Maltese tiles"] },
+    { "maltese": "niċċa", "english": "corner statue niche" },
+    { "maltese": "mera", "english": "mirror" },
+    { "maltese": "xugaman", "english": "towel" },
+    { "maltese": "xkupa", "english": "broom" },
+    { "maltese": "salvavita", "english": "circuit breaker / RCD" }
+  ],
+  "multiple_choice": [
+    {
+      "id": "l11-m1",
+      "question": "Which group lists the 4 particle types taught in Lesson 11?",
+      "options": [
+        "Adverbs, Conjunctions, Interjections, Prepositions",
+        "Nouns, Verbs, Adjectives, Pronouns",
+        "Sun letters, Moon letters, Vowels, Diphthongs",
+        "Masculine, Feminine, Dual, Broken Plural"
+      ],
+      "answer": "Adverbs, Conjunctions, Interjections, Prepositions"
+    },
+    {
+      "id": "l11-m2",
+      "question": "Exercise 1: Complete — “Il-kitarra qiegħda ___ il-pjanta u l-lampa.” (between)",
+      "options": ["bejn", "taħt", "ġo", "quddiem"],
+      "answer": "bejn"
+    },
+    {
+      "id": "l11-m3",
+      "question": "Exercise 1: Complete — “L-ajruplan qiegħed ___ kaxxa.” (inside a box)",
+      "options": ["ġo", "fuq", "bejn", "wara"],
+      "answer": "ġo"
+    },
+    {
+      "id": "l11-m4",
+      "question": "Exercise 2: Complete — “Il-kelb ġera ___ kelb ieħor.” (after / behind)",
+      "options": ["wara", "quddiem", "fuq", "ġo"],
+      "answer": "wara"
+    },
+    {
+      "id": "l11-m5",
+      "question": "Exercise 2: Complete — “___ id-dar għandna ġnien.” (In front of the house)",
+      "options": ["Quddiem", "Wara", "Taħt", "Ġo"],
+      "answer": "Quddiem"
+    },
+    {
+      "id": "l11-m6",
+      "question": "Exercise 3: Complete — “Illum mhux ġejja oħti Caroline ___ mardet.” (because)",
+      "options": ["għax", "u", "jew", "biex"],
+      "answer": "għax"
+    },
+    {
+      "id": "l11-m7",
+      "question": "Exercise 3: Complete — “Missieri Felix kien ġej ___ ħabat.” (however / but)",
+      "options": ["iżda", "għax", "u", "ukoll"],
+      "answer": "iżda"
+    },
+    {
+      "id": "l11-m8",
+      "question": "Which interjection means “What a pity!” in Maltese?",
+      "options": ["jaħasra", "jaqq", "ajma", "biżżejjed"],
+      "answer": "jaħasra"
+    },
+    {
+      "id": "l11-m9",
+      "question": "What does the adverb of quantity “iżżejjed” mean?",
+      "options": ["too much", "enough", "only", "less"],
+      "answer": "too much"
+    },
+    {
+      "id": "l11-m10",
+      "question": "Why do traditional Maltese houses (Djar Maltin) have flat roofs (bejt)?",
+      "options": [
+        "Because it does not snow in Malta",
+        "Because houses only have one storey",
+        "Because they do not have windows",
+        "Because there are no gardens"
+      ],
+      "answer": "Because it does not snow in Malta"
+    },
+    {
+      "id": "l11-m11",
+      "question": "In a Dar tipika Maltija, what is a “ħabbata”?",
+      "options": ["A traditional door knocker", "A wooden balcony", "A patterned floor tile", "A corner statue niche"],
+      "answer": "A traditional door knocker"
+    },
+    {
+      "id": "l11-m12",
+      "question": "Which item belongs in the bathroom (fil-kamra tal-banju)?",
+      "options": ["xugaman (towel)", "friġġ (fridge)", "xkupa (broom)", "forn (oven)"],
+      "answer": "xugaman (towel)"
+    },
+    {
+      "id": "l11-m13",
+      "question": "What does “Waqfitli l-karozza.” mean?",
+      "options": ["My car stopped / broke down.", "I bought a new car.", "My car is clean.", "Drive straight ahead."],
+      "answer": "My car stopped / broke down."
+    },
+    {
+      "id": "l11-m14",
+      "question": "What does the verb “tirmunkaw” (mamma: irmonka) mean?",
+      "options": ["to tow", "to drive", "to seem", "to stop"],
+      "answer": "to tow"
+    }
+  ],
+  "fill_in_blank": [
+    { "id": "l11-b1", "sentence": "Il-qattus qiegħed ___ is-sufan. (on)", "answer": "fuq", "hint": "Preposition: on" },
+    { "id": "l11-b2", "sentence": "___ il-mejda hemm żewġt iklieb. (Under)", "answer": "Taħt", "hint": "Preposition: under" },
+    { "id": "l11-b3", "sentence": "Il-basket qiegħed ___ il-pala tat-tennis. (near / next to)", "answer": "ħdejn", "hint": "Preposition: near" },
+    { "id": "l11-b4", "sentence": "___ veru għandi x'nagħmel. (This week)", "answer": "Dil-ġimgħa", "hint": "din + il-ġimgħa" },
+    { "id": "l11-b5", "sentence": "___, l-15 tax-xahar, kelli laqgħa importanti fuq ix-xogħol. (Today)", "answer": "Illum", "hint": "Adverb: today" },
+    { "id": "l11-b6", "sentence": "___, l-14 ta' dan ix-xahar kelli konferenza Sqallija. (Yesterday)", "answer": "Ilbieraħ", "hint": "Adverb: yesterday" },
+    { "id": "l11-b7", "sentence": "___, is-16 tax-xahar se jkolli nsiefer l-Ingilterra. (Tomorrow)", "answer": "Għada", "hint": "Adverb: tomorrow" },
+    { "id": "l11-b8", "sentence": "___, is-17 nirritorna lura u għandi ikla tax-xogħol. (The day after tomorrow)", "answer": "Pitgħada", "hint": "Day after tomorrow" },
+    { "id": "l11-b9", "sentence": "Il-kuġin spiċċa ma ġiex ___ mar il-baħar. (but)", "answer": "imma", "hint": "Conjunction: but" },
+    { "id": "l11-b10", "sentence": "Id-dar tipika Maltija għandha ___ tal-injam barra. (traditional balcony)", "answer": "gallarija", "hint": "Balcony" }
+  ],
+  "comprehension": [
+    {
+      "title": "Deskrizzjoni: Il-kamra tas-sodda",
+      "text": "Din hija kamra tas-sodda. Fin-nofs hemm sodda, għal tnejn min-nies. L-injam huwa ta' kulur skur u d-disinn huwa sempliċi. Is-sodda hija mifruxa bil-lożor u fuqha hemm par kuxins, żewġ imħaded u gverta rqiqa. Fuq kull naħa tas-sodda hemm komodina żgħira. Fuq waħda minnhom hemm lampa ċkejkna u żveljarin. Mal-ħajt, fuq in-naħa tax-xellug, hemm gradenza b'erba' kxaxen. Eżattament fuqha hemm mera. Maġenb il-gradenza hemm ukoll siġġu. Bejn is-siġġu u s-sodda hemm tieqa kbira. Jidher li t-tieqa tagħti għal fuq xi ġnien. Quddiem is-sodda hemm tapit kbir isfar u mal-ħajt fuq is-sodda hemm stampa ħamra. Il-ħitan tal-kamra huma miżbugħin.",
+      "text_en": "This is a bedroom. There is a double bed in the middle. The wooden furniture is a dark colour and the design is simple. The bed has bed linens and there is a pair of cushions, two pillows and a thin cover on the bed. On each side of the bed, there is a small bedside table. On one of the tables, there is a small lamp and an alarm clock. On the wall on the left side of the room, there is a chest of drawers with four drawers. There is a mirror above the chest of drawers. Next to the chest of drawers there is a chair. Between the chair and the bed, there is a big window. It seems that the window looks over a garden. In front of the bed, there is a large yellow carpet and there is a red picture on the wall over the bed. The walls of the room are painted.",
+      "questions": [
+        {
+          "id": "l11-c1",
+          "question": "What is on one of the small bedside tables (komodina żgħira)?",
+          "options": ["A small lamp and an alarm clock", "A yellow carpet and a mirror", "Four drawers and a chair", "Two pillows and a thin cover"],
+          "answer": "A small lamp and an alarm clock"
+        },
+        {
+          "id": "l11-c2",
+          "question": "Where is the big window (tieqa kbira) located?",
+          "options": ["Between the chair and the bed", "In front of the bed", "On the left wall above the drawers", "Under the carpet"],
+          "answer": "Between the chair and the bed"
+        },
+        {
+          "id": "l11-c3",
+          "question": "What colours are the carpet and the picture on the wall?",
+          "options": ["Yellow carpet and red picture", "Red carpet and yellow picture", "Blue carpet and white picture", "Dark brown carpet and green picture"],
+          "answer": "Yellow carpet and red picture"
+        }
+      ]
+    },
+    {
+      "title": "Iddeskrivi l-kamra tas-sodda tiegħek",
+      "text": "Kelliem 1: Kif inhi l-kamra tas-sodda tiegħek?\nKelliem 2: Il-kamra tiegħi hi kbira. Fiha sodda, mejda u siġġu u komodina. Tiegħek kif inhi?\nKelliem 1: Tiegħi żgħira iżda fiha sodda, mejda u siġġu wkoll.\nKelliem 2: Prosit għandek kamra sabiħa.\nKelliem 1: Tiegħek ukoll sabiħa!",
+      "text_en": "Kelliem 1: What is your bedroom like?\nKelliem 2: My room is big. In it there is a bed, a table, a chair and a bedside table. What is yours like?\nKelliem 1: Mine is small, however it also has a bed, a table and a chair.\nKelliem 2: Well done, you have a lovely room.\nKelliem 1: Yours is lovely too!",
+      "questions": [
+        {
+          "id": "l11-c4",
+          "question": "Which extra piece of furniture does Speaker 2's bedroom have that Speaker 1 does not mention?",
+          "options": ["A bedside table (komodina)", "A bed (sodda)", "A table (mejda)", "A chair (siġġu)"],
+          "answer": "A bedside table (komodina)"
+        },
+        {
+          "id": "l11-c5",
+          "question": "How does Speaker 1 describe their own bedroom?",
+          "options": ["Small, however it has a bed, table and chair too", "Big with four drawers and a mirror", "Painted yellow with a large garden", "Very cold in winter"],
+          "answer": "Small, however it has a bed, table and chair too"
+        }
+      ]
+    },
+    {
+      "title": "Fi x'ħin ġej/ja għalija?",
+      "text": "Kelliem 1: X'ħin ġej/ja għalija?\nKelliem 2: Niġi għalik filgħodu kmieni.\nKelliem 1: Fejn se mmorru eżattament?\nKelliem 2: Immorru ħdejn il-baħar u nieklu u nixorbu xi ħaġa hemm. Tajjeb għalik?\nKelliem 1: Tajjeb ħafna. Nistenniek għada fis-6am quddiem id-dar.\nKelliem 2: Narak.",
+      "text_en": "Kelliem 1: What time are you coming for me?\nKelliem 2: I will come for you early in the morning.\nKelliem 1: Where are we going exactly?\nKelliem 2: We'll go by the sea and eat and drink something there. Good for you?\nKelliem 1: Very good. I'll wait for you tomorrow at 6am in front of the house.\nKelliem 2: See you.",
+      "questions": [
+        {
+          "id": "l11-c6",
+          "question": "Where are the two speakers planning to go?",
+          "options": ["By the sea (ħdejn il-baħar) to eat and drink something", "To the open market (fuq il-monti)", "To a conference in Sicily", "To the mechanic in Ħal Far"],
+          "answer": "By the sea (ħdejn il-baħar) to eat and drink something"
+        },
+        {
+          "id": "l11-c7",
+          "question": "When and where will Speaker 1 wait?",
+          "options": ["Tomorrow at 6am in front of the house", "Tonight at 8pm at the square", "The day after tomorrow inside the kitchen", "Yesterday afternoon near the school"],
+          "answer": "Tomorrow at 6am in front of the house"
+        }
+      ]
+    },
+    {
+      "title": "Waqfet il-karozza",
+      "text": "Raġel: Bonġu sinjura. Xi ġralek?\nMarija: Kont qed insuq normali imma f'daqqa waħda waqfet il-karozza.\nRaġel: Ħa nara ftit il-magna ... Iċċekkjajt fihiex petrol?\nMarija: Iva, fiha żgur għax tajtha lbieraħ.\nRaġel: Hawn jidher li saħnet il-magna. L-aħjar ħaġa hi li ċċempel lil tal-irmunkar.\nMarija: Hekk ħa nagħmel. Grazzi tal-għajnuna.\nRaġel: M'hemmx imniex.\nMarija ċemplet lil tal-irmunkar.\nMarija: Ħelow. Waqfitli l-karozza fi Triq il-Forn, Ħal Muxi. Jimporta tiġu tirmunkawni, jekk jgħoġobkom?\nTal-irmunkar: Għidli n-numru tar-reġistrazzjoni tal-karozza u t-tip.\nMarija: FBJ sebgħa (7) tmienja (8) tnejn (2). Fiat.\nTal-irmunkar: X'jismek sinjura?\nMarija: Marija Grima.\nTal-irmunkar: Fejn trid li nieħdu l-karozza?\nMarija: Il-mekkanik tiegħi jaqdi Ħal Far.\nTal-irmunkar: Tajjeb, mela nieħdu l-karozza hemm ... Inwassluk xi mkien?\nMarija: Le, grazzi. Ġej ir-raġel għalija.\nTal-irmunkar: Tajjeb. Mela stenniena ħdejn il-karozza sakemm naslu. Grazzi ħafna.",
+      "text_en": "Raġel: Good morning madam. What happened to you?\nMarija: I was driving normally, but suddenly the car stopped.\nRaġel: Let me take a quick look at the engine ... Did you check whether it has petrol?\nMarija: Yes, it definitely does because I filled it up yesterday.\nRaġel: It seems here that the engine overheated. The best thing is to call the tow truck.\nMarija: I will do that. Thanks for your help.\nRaġel: You're welcome.\nMarija called the tow truck service.\nMarija: Hello. My car broke down on Triq il-Forn, Ħal Muxi. Would you mind coming to tow me, please?\nTal-irmunkar: Tell me the car's registration number and the make.\nMarija: FBJ seven (7) eight (8) two (2). Fiat.\nTal-irmunkar: What is your name, madam?\nMarija: Marija Grima.\nTal-irmunkar: Where do you want us to take the car?\nMarija: My mechanic works in Ħal Far.\nTal-irmunkar: Good, then we'll take the car there ... Shall we give you a lift somewhere?\nMarija: No, thank you. My husband is coming for me.\nTal-irmunkar: Alright. Then wait for us near the car until we arrive. Thank you very much.",
+      "questions": [
+        {
+          "id": "l11-c8",
+          "question": "Why did Marija's car stop according to the man who checked the engine?",
+          "options": ["The engine overheated (saħnet il-magna)", "It ran out of petrol", "It had a flat tyre", "She forgot the car key"],
+          "answer": "The engine overheated (saħnet il-magna)"
+        },
+        {
+          "id": "l11-c9",
+          "question": "Where did Marija ask the tow truck to take her Fiat (FBJ 782)?",
+          "options": ["To her mechanic in Ħal Far", "To Triq ir-Repubblika, Valletta", "To her house in Ħal Muxi", "To the petrol station"],
+          "answer": "To her mechanic in Ħal Far"
+        },
+        {
+          "id": "l11-c10",
+          "question": "Why did Marija decline a lift from the tow-truck driver?",
+          "options": ["Her husband is coming to pick her up (Ġej ir-raġel għalija)", "She lives right next door", "She prefers taking the bus", "Her sister Caroline is driving her"],
+          "answer": "Her husband is coming to pick her up (Ġej ir-raġel għalija)"
+        }
+      ]
+    }
+  ],
+  "revision": [
+    {
+      "id": "l11-r1",
+      "kind": "choice",
+      "question": "From Lesson 10: What is the opposite of “irħis” (cheap)?",
+      "options": ["għoli", "nadif", "qasir", "faċli"],
+      "answer": "għoli"
+    },
+    {
+      "id": "l11-r2",
+      "kind": "choice",
+      "question": "From Lesson 10: Choose the plural adjective for “qomos” (red shirts):",
+      "options": ["ħomor", "aħmar", "ħamra", "ħamrin"],
+      "answer": "ħomor"
+    },
+    {
+      "id": "l11-r3",
+      "kind": "choice",
+      "question": "From Lesson 9: What is the plural of “kelb” (dog)?",
+      "options": ["klieb", "kelbi", "kelbiet", "klieba"],
+      "answer": "klieb"
+    },
+    {
+      "id": "l11-r4",
+      "kind": "choice",
+      "question": "From Lesson 7: Which Maltese season is “is-Sajf”?",
+      "options": ["Summer", "Winter", "Spring", "Autumn"],
+      "answer": "Summer"
+    }
+  ]
+}

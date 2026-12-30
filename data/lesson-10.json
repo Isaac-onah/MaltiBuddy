@@ -1,0 +1,358 @@
+{
+  "lesson_id": 10,
+  "title": "Lesson 10: L-Aġġettivi u Fuq il-Monti",
+  "learn": {
+    "mascot": "klara",
+    "readTime": "4 min",
+    "welcome": "Ready to describe everything around you — and bargain like a local at a Maltese open market (il-monti)? In Lesson 10 you'll master Maltese adjectives, opposites, colors, and shopping expressions!",
+    "goals": [
+      "Place adjectives after the noun and match them for gender & plural",
+      "Use 12 essential pairs of opposite adjectives (kbir/żgħir, sabiħ/ikrah, irħis/għoli…)",
+      "Bargain, ask prices, and request sizes at a Maltese open market (il-monti)"
+    ],
+    "steps": [
+      {
+        "kicker": "Grammar · How Adjectives Work",
+        "title": "After the Noun + Gender & Plural Agreement",
+        "body": "In Maltese, adjectives come AFTER the noun (raġel dħuli = a friendly man). They must agree with the noun in BOTH gender (masculine/feminine) and number (singular/plural). Most masculine adjectives turn feminine by adding -a!",
+        "patterns": [
+          { "left": "Add -a for feminine", "result": "kbir → kbira · żgħir → żgħira · xiħ → xiħa", "note": "tifel kwiet (m.) → tifla kwieta (f.)" },
+          { "left": "Agree in plural too", "result": "raġel dħuli → irġiel dħulin", "note": "qmis ħamra → qomos ħomor (red shirts)" },
+          { "left": "Colors are adjectives!", "result": "mutur abjad · karozza bajda · vetturi bojod", "note": "Colors also change for m. / f. / pl.!" }
+        ],
+        "tip": "Always check the noun first: qattus (m.) → kwiet, qattusa (f.) → kwieta, qtates (pl.) → kwieti!",
+        "guideSectionIndices": [0, 1]
+      },
+      {
+        "kicker": "Vocabulary · Opposites",
+        "title": "12 Essential Opposite Pairs (Aġġettivi Oppostti)",
+        "body": "Learning adjectives in opposite pairs doubles your vocabulary fast. Watch out for 'għoli' — it can mean BOTH 'tall/high' (opposite: baxx) AND 'expensive' (opposite: irħis)!",
+        "patterns": [
+          { "left": "Size & Height", "result": "kbir ↔ żgħir · twil ↔ qasir · għoli ↔ baxx", "note": "big/small · long/short · high/low" },
+          { "left": "Look & Feel", "result": "sabiħ ↔ ikrah · nadif ↔ maħmuġ · sħun ↔ kiesaħ", "note": "beautiful/ugly · clean/dirty · hot/cold" },
+          { "left": "Difficulty, Age & Price", "result": "faċli ↔ diffiċli · ġdid ↔ antik · irħis ↔ għoli", "note": "easy/hard · new/old · cheap/expensive" },
+          { "left": "Shape & Width", "result": "tond ↔ kwadru · oħxon ↔ irqiq · dejjaq ↔ wiesgħa", "note": "round/square · thick/thin · narrow/wide" }
+        ],
+        "guideSectionIndices": [2]
+      },
+      {
+        "kicker": "Speaking · At the Open Market (Fuq il-Monti)",
+        "title": "Bargaining, Asking Sizes & Sea Culture",
+        "body": "Malta and Gozo are purely Mediterranean — Sundays are made for swimming, boathouses in Dwejra, and strolling the open-air market (il-monti). Use these natural phrases when shopping:",
+        "phrases": [
+          { "mt": "Skużani. Kemm hu dan il-kappell?", "en": "Excuse me. How much is this hat?", "tip": "Kemm hu? (m.) / Kemm hi? (f.) = How much does it cost?" },
+          { "mt": "U le, dan ma jiswiehomx. Nagħtik sebgħa ewro.", "en": "Oh no, it's not worth that much. I'll give you €7.", "tip": "Classic friendly bargaining on il-monti!" },
+          { "mt": "Għandek bħal dan il-karkur qies 39?", "en": "Do you have sandals like these in size 39?", "tip": "qies = size; karkur = sandals / flip-flops." },
+          { "mt": "Ma jimpurtax; mela nieħdu l-aħdar.", "en": "Never mind; I'll take the green one then.", "tip": "Ma jimpurtax = no worries / doesn't matter." }
+        ],
+        "guideSectionIndices": [3, 4]
+      }
+    ],
+    "warmup": [
+      {
+        "prompt": "Which adjective matches the feminine noun 'karozza' (car)?",
+        "options": ["abjad", "bajda", "bojod"],
+        "answer": "bajda",
+        "explain": "Spot on! Karozza is feminine singular → karozza bajda (mutur abjad = m., vetturi bojod = pl.)."
+      },
+      {
+        "prompt": "What is the opposite of 'maħmuġ' (dirty)?",
+        "options": ["nadif", "irħis", "qasir"],
+        "answer": "nadif",
+        "explain": "Prosit! Maħmuġ (dirty) ↔ nadif (clean)."
+      }
+    ]
+  },
+  "guide": {
+    "sections": [
+      {
+        "title": "Adjective Agreement Table (Maskil · Femminil · Plural)",
+        "summary": "Exercise 1 from Lesson 10: Maltese adjectives change shape to match masculine, feminine, and plural nouns.",
+        "headers": ["Maskil", "Femminil", "Plural", "English"],
+        "rows": [
+          ["isfar", "safra", "sofor", "yellow"],
+          ["tajjeb", "tajba", "tajbin", "good"],
+          ["kburi", "kburija", "kburin", "proud"],
+          ["ħelu", "ħelwa", "ħelwin", "sweet / cute"],
+          ["realistiku", "realistika", "realistiċi", "realistic"],
+          ["kwiet", "kwieta", "kwieti", "quiet"],
+          ["abjad", "bajda", "bojod", "white"],
+          ["dħuli", "dħulija", "dħulin", "friendly"],
+          ["aħmar", "ħamra", "ħomor", "red"],
+          ["kbir", "kbira", "kbar", "big"],
+          ["żgħir", "żgħira", "żgħar", "small"],
+          ["xiħ", "xiħa", "xjuħ", "old (person)"]
+        ]
+      },
+      {
+        "title": "Noun + Adjective Agreement Examples",
+        "summary": "Exercises 2, 3 & 10 from Lesson 10.",
+        "headers": ["Maltese", "English"],
+        "rows": [
+          ["qattus kwiet · qattusa kwieta · qtates kwieti", "quiet cat (m. / f. / pl.)"],
+          ["mutur abjad · karozza bajda · vetturi bojod", "white motorbike / car / vehicles"],
+          ["taraġ wieqaf · skola kbira · lezzjonijiet twal", "steep stairs · big school · long lessons"],
+          ["Dik il-mara jisimha Marija.", "That woman's name is Marija."],
+          ["Hi miżżewġa raġel twil.", "She is married to a tall man."],
+          ["Marija u r-raġel tagħha joqogħdu f'dar kbira.", "Marija and her husband live in a big house."],
+          ["Huma għandhom kelb mans.", "They have a gentle/tame dog."],
+          ["Il-lapes qasir · Il-ġiraffa twila · It-tazza vojta", "The short pencil · The tall giraffe · The empty glass"],
+          ["Ix-xemx taħraq · Il-borra kiesħa · Il-kaxxa mimlija", "The hot sun · The cold snow · The full box"]
+        ]
+      },
+      {
+        "title": "Opposite Adjectives (Aġġettivi Oppostti)",
+        "summary": "All 12 opposite pairs from page 89.",
+        "headers": ["Adjective", "Opposite", "English Pair"],
+        "rows": [
+          ["tond", "kwadru", "round ↔ square"],
+          ["kbir", "żgħir", "big ↔ small"],
+          ["għoli", "baxx", "high / tall ↔ low / short"],
+          ["diffiċli", "faċli", "difficult ↔ easy"],
+          ["sabiħ", "ikrah", "beautiful ↔ ugly"],
+          ["antik", "ġdid", "old / ancient ↔ new"],
+          ["twil", "qasir", "long / tall ↔ short"],
+          ["kiesaħ", "sħun", "cold ↔ hot"],
+          ["maħmuġ", "nadif", "dirty ↔ clean"],
+          ["oħxon", "irqiq", "thick / fat ↔ thin"],
+          ["irħis", "għoli", "cheap ↔ expensive"],
+          ["dejjaq", "wiesgħa", "narrow ↔ wide"]
+        ]
+      },
+      {
+        "title": "New Verbs (Fuq il-Monti)",
+        "summary": "5 key verbs from the open-market dialogue.",
+        "headers": ["Verb fid-djalogu", "Mamma", "Imperattiv", "Għerq", "Meaning"],
+        "rows": [
+          ["għoġob", "għoġob", "ogħġob / ogħġbu", "għ-ġ-b", "to please / like"],
+          ["iduru", "dar", "dur / duru", "d-w-r", "to roam around"],
+          ["jaqbel", "qabel", "aqbel / aqblu", "q-b-l", "to match / suit"],
+          ["jiswa", "sewa", "sewwi / sewwu", "s-w-j", "to be worth / cost"],
+          ["tilbes", "libes", "ilbes / ilbsu", "l-b-s", "to wear / dress"]
+        ]
+      },
+      {
+        "title": "Important Expressions & Cultural Note",
+        "summary": "Key market phrases plus Malta & Gozo's seaside lifestyle (Buġibba, Qawra, St. Paul's Bay, Marsalforn, Xlendi, Dwejra boathouses).",
+        "headers": ["Maltese Expression", "English Translation"],
+        "rows": [
+          ["Dan ma jiswiehomx.", "It is not worth that amount."],
+          ["Għandek bħal dan…?", "Do you have … like this?"],
+          ["Iva, mela.", "Yes, of course."],
+          ["Kemm hu?", "How much does it cost?"],
+          ["Veru.", "True."]
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    { "maltese": "sabiħ", "english": "beautiful / nice (m.)" },
+    { "maltese": "ikrah", "english": "ugly (m.)" },
+    { "maltese": "kbir", "english": "big (m.)" },
+    { "maltese": "żgħir", "english": "small (m.)" },
+    { "maltese": "twil", "english": "tall / long (m.)" },
+    { "maltese": "qasir", "english": "short (m.)" },
+    { "maltese": "oħxon", "english": "thick / fat (m.)" },
+    { "maltese": "irqiq", "english": "thin (m.)" },
+    { "maltese": "dħuli", "english": "friendly / approachable (m.)" },
+    { "maltese": "gustuż", "english": "cute / nice (m.)" },
+    { "maltese": "sinċiera", "english": "sincere (f.)" },
+    { "maltese": "kwiet", "english": "quiet (m.)" },
+    { "maltese": "kburi", "english": "proud (m.)" },
+    { "maltese": "ħelu", "english": "sweet / lovely (m.)" },
+    { "maltese": "xiħ", "english": "old (person, m.)" },
+    { "maltese": "tond", "english": "round" },
+    { "maltese": "kwadru", "english": "square" },
+    { "maltese": "għoli", "english": "high / tall / expensive" },
+    { "maltese": "baxx", "english": "low / short" },
+    { "maltese": "diffiċli", "english": "difficult" },
+    { "maltese": "faċli", "english": "easy" },
+    { "maltese": "antik", "english": "old / ancient" },
+    { "maltese": "maħmuġ", "english": "dirty" },
+    { "maltese": "nadif", "english": "clean" },
+    { "maltese": "irħis", "english": "cheap" },
+    { "maltese": "dejjaq", "english": "narrow" },
+    { "maltese": "wiesgħa", "english": "wide (f.)" },
+    { "maltese": "mimlija", "english": "full (f.)" },
+    { "maltese": "vojta", "english": "empty (f.)" },
+    { "maltese": "kuntenta", "english": "happy (f.)" },
+    { "maltese": "imdejjaq", "english": "sad (m.)" },
+    { "maltese": "taħraq", "english": "burning hot (f.)" },
+    { "maltese": "malja", "english": "swimsuit" },
+    { "maltese": "kappell tat-tiben", "english": "straw hat" },
+    { "maltese": "karkur", "english": "sandals / flip-flops", "accept_english": ["sandals", "flip-flops"] },
+    { "maltese": "il-monti", "english": "the open-air market", "accept_english": ["open market", "market"] },
+    { "maltese": "qies", "english": "size" },
+    { "maltese": "bejjiegħ", "english": "seller / vendor", "accept_english": ["seller", "vendor"] },
+    { "maltese": "qmis", "english": "shirt" },
+    { "maltese": "qalziet", "english": "trousers / pants", "accept_english": ["trousers", "pants"] }
+  ],
+  "multiple_choice": [
+    {
+      "id": "l10-m1",
+      "question": "Where are adjectives usually placed in Maltese?",
+      "options": ["After the noun", "Before the noun", "At the start of the sentence", "Only after verbs"],
+      "answer": "After the noun"
+    },
+    {
+      "id": "l10-m2",
+      "question": "Choose the matching adjective for the feminine noun “karozza” (car):",
+      "options": ["bajda", "abjad", "bojod", "abjadi"],
+      "answer": "bajda"
+    },
+    {
+      "id": "l10-m3",
+      "question": "Choose the matching adjective for the plural noun “qtates” (cats):",
+      "options": ["kwieti", "kwiet", "kwieta", "kwietu"],
+      "answer": "kwieti"
+    },
+    {
+      "id": "l10-m4",
+      "question": "Which group contains ONLY plural adjectives?",
+      "options": ["sofor, tajbin, kburin, ħelwin", "safra, tajba, kburija, ħelwa", "isfar, tajjeb, kburi, ħelu", "isfar, tajbin, ħelwa, sofor"],
+      "answer": "sofor, tajbin, kburin, ħelwin"
+    },
+    {
+      "id": "l10-m5",
+      "question": "What is the opposite of “irħis” (cheap)?",
+      "options": ["għoli", "baxx", "antik", "dejjaq"],
+      "answer": "għoli"
+    },
+    {
+      "id": "l10-m6",
+      "question": "What is the opposite of “maħmuġ” (dirty)?",
+      "options": ["nadif", "sħun", "faċli", "irqiq"],
+      "answer": "nadif"
+    },
+    {
+      "id": "l10-m7",
+      "question": "What is the opposite of “oħxon” (thick)?",
+      "options": ["irqiq", "qasir", "kwadru", "wiesgħa"],
+      "answer": "irqiq"
+    },
+    {
+      "id": "l10-m8",
+      "question": "What is the opposite of “diffiċli” (difficult)?",
+      "options": ["faċli", "ġdid", "nadif", "baxx"],
+      "answer": "faċli"
+    },
+    {
+      "id": "l10-m9",
+      "question": "Which adjective matches “It-tazza” (the empty glass, f.)?",
+      "options": ["vojta", "qasir", "imdejjaq", "kbir"],
+      "answer": "vojta"
+    },
+    {
+      "id": "l10-m10",
+      "question": "Which adjective matches “Ix-xemx” (the hot sun, f.)?",
+      "options": ["taħraq", "kiesħa", "vojta", "qasir"],
+      "answer": "taħraq"
+    },
+    {
+      "id": "l10-m11",
+      "question": "What does “Dan ma jiswiehomx.” mean on il-monti?",
+      "options": ["It is not worth that amount.", "How much does it cost?", "Do you have my size?", "It matches perfectly."],
+      "answer": "It is not worth that amount."
+    },
+    {
+      "id": "l10-m12",
+      "question": "What does the verb “jaqbel” (mamma: qabel) mean?",
+      "options": ["to match", "to roam around", "to dress", "to be worth"],
+      "answer": "to match"
+    }
+  ],
+  "fill_in_blank": [
+    { "id": "l10-b1", "sentence": "raġel dħuli (m.) → mara ___ (f.)", "answer": "dħulija", "hint": "Feminine of dħuli" },
+    { "id": "l10-b2", "sentence": "tifel kwiet (m.) → tifla ___ (f.)", "answer": "kwieta", "hint": "Add -a for feminine" },
+    { "id": "l10-b3", "sentence": "mutur abjad (m.) → vetturi ___ (pl.)", "answer": "bojod", "hint": "Plural of abjad (white)" },
+    { "id": "l10-b4", "sentence": "qmis ħamra (sg.) → qomos ___ (pl.)", "answer": "ħomor", "hint": "Plural of aħmar (red)" },
+    { "id": "l10-b5", "sentence": "skola ___ (big, f.)", "answer": "kbira", "hint": "Feminine of kbir" },
+    { "id": "l10-b6", "sentence": "lezzjonijiet ___ (long, pl.)", "answer": "twal", "hint": "Plural of twil" },
+    { "id": "l10-b7", "sentence": "Il-ġiraffa ___ (tall, f.)", "answer": "twila", "hint": "Feminine of twil" },
+    { "id": "l10-b8", "sentence": "Il-borra ___ (cold, f.)", "answer": "kiesħa", "hint": "Feminine of kiesaħ" },
+    { "id": "l10-b9", "sentence": "It-tifla ___ (happy, f.)", "answer": "kuntenta", "hint": "Feminine of kuntent" },
+    { "id": "l10-b10", "sentence": "Skużani. ___ hu dan il-kappell? (How much?)", "answer": "Kemm", "hint": "How much" }
+  ],
+  "comprehension": [
+    {
+      "title": "Reklam: Malja għall-bejgħ!",
+      "text": "Is-Sajf dalwaqt magħna! Tridu malja sabiħa għal ħdejn il-baħar? Fil-ħanut tagħna Sun and Sea ssibu dik il-malja li tolqot il-gosti tagħkom! Agħżlu l-kulur li jogħġobkom: ħamra, blu, roża, safra, ħadra jew oranġjo, inkella kkulurita jew forsi tippreferu waħda sewda. Għandna malji ta' kull qies u stil: sħaħ, f'biċċtejn, biċ-ċingi jew mingħajrhom, jew inkella jduru mal-għonq. Mela x'qed tistennew? Ejjew issa fil-ħanut tagħna, li jinsab fi Triq ir-Repubblika, il-Belt, u ixtru l-malja tal-gosti tagħkom bi ftit flus! Għal aktar informazzjoni ċemplu fuq 213334456 jew ibagħtu email fuq sunandsea@email.com",
+      "text_en": "Summer is almost here! Do you want a beautiful swimsuit for the beach? In our shop 'Sun and Sea', you can find a swimsuit that matches your taste! Choose the colour you like: red, blue, pink, yellow, green, orange, multi-coloured, or perhaps you prefer a black one. We have swimsuits of all sizes and styles: one-piece, two-piece, with straps or without them, or halter-neck. So what are you waiting for? Come now to our shop, located on Republic Street, Valletta, and buy your favourite swimsuit for less money! For more information, call 213334456 or send an email to sunandsea@email.com.",
+      "questions": [
+        {
+          "id": "l10-c1",
+          "question": "What is the shop 'Sun and Sea' selling?",
+          "options": ["Swimsuits (malji)", "Straw hats", "Books", "Food"],
+          "answer": "Swimsuits (malji)"
+        },
+        {
+          "id": "l10-c2",
+          "question": "Where is the shop 'Sun and Sea' located?",
+          "options": ["Triq ir-Repubblika, Valletta (il-Belt)", "San Lawrenz, Gozo", "Mellieħa", "Ħaż-Żebbuġ"],
+          "answer": "Triq ir-Repubblika, Valletta (il-Belt)"
+        },
+        {
+          "id": "l10-c3",
+          "question": "Which style is mentioned in the advert?",
+          "options": ["One-piece, two-piece, with or without straps, or halter-neck", "Winter coats and scarves", "Running shoes only", "School uniforms"],
+          "answer": "One-piece, two-piece, with or without straps, or halter-neck"
+        }
+      ]
+    },
+    {
+      "title": "Fuq il-monti",
+      "text": "Marija u bintha Caroline marru fuq il-monti. Bdew iduru u jaraw affarijiet differenti. Lil Caroline għoġobha kappell tat-tiben.\nCaroline: Skużani. Kemm hu dan il-kappell?\nBejjiegħ: Għaxar ewro (€10).\nCaroline: U le, dan ma jiswiehomx. Nagħtik sebgħa ewro. (€7)\nBejjiegħ: Tmien ewro (€8) sinjura.\nCaroline: Kollox sew. Hawn huma.\nBejjiegħ: Kollox sew. Grazzi. Saħħa.\nKomplew iduru u Marija rat karkur għall-baħar.\nCaroline: Kemm għandu kulur sabiħ dan il-karkur, ma! Jaqbel perfettament ma' din il-libsa li tilbes għall-baħar.\nMarija: Veru Caroline. Ħa nara għandux il-qies tiegħi.... Skużani, għandek bħal dan il-karkur qies disgħa u tletin (39)?\nBejjiegħ: Iva, mela. Għandi aħmar jew aħdar.\nMarija: Jien xtaqtu isfar.\nBejjiegħ: Isfar m'għandix. Skużani.\nMarija: Ma jimpurtax; mela nieħdu l-aħdar. Kemm?\nBejjiegħ: Ħames ewro (€5)\nMarija: Hawn huma. Grazzi.\nBejjiegħ: Grazzi lilek.",
+      "text_en": "Marija and her daughter Caroline went to the open market. They began roaming about, seeing different things. Caroline liked a straw hat.\nCaroline: Excuse me. How much does this hat cost?\nBejjiegħ: Ten euro (€10).\nCaroline: Oh no, it is not worth that amount. I will give you seven euro (€7).\nBejjiegħ: Eight euro (€8), madam.\nCaroline: All right. Here they are.\nBejjiegħ: All right. Thank you. Bye.\nThey continued strolling, and Marija saw a pair of beach sandals.\nCaroline: This pair of sandals has a very nice colour, mum. It matches perfectly with this dress that you wear to the beach.\nMarija: True, Caroline. Let me check if he has my size... Excuse me, do you have sandals like these in size thirty-nine (39)?\nBejjiegħ: Yes, of course. I have red or green.\nMarija: I wanted them in yellow.\nBejjiegħ: I don't have yellow. Sorry.\nMarija: Don't worry; I will take the green pair then. How much?\nBejjiegħ: Five euro (€5).\nMarija: Here it is. Thanks.\nBejjiegħ: Thank you.",
+      "questions": [
+        {
+          "id": "l10-c4",
+          "question": "How much did Caroline pay for the straw hat in the end?",
+          "options": ["€8 (tmien ewro)", "€10 (għaxar ewro)", "€7 (sebgħa ewro)", "€5 (ħames ewro)"],
+          "answer": "€8 (tmien ewro)"
+        },
+        {
+          "id": "l10-c5",
+          "question": "What size beach sandals did Marija ask for?",
+          "options": ["39 (disgħa u tletin)", "38 (tmienja u tletin)", "40 (erbgħin)", "37 (sebgħa u tletin)"],
+          "answer": "39 (disgħa u tletin)"
+        },
+        {
+          "id": "l10-c6",
+          "question": "Which colour sandals did Marija end up buying?",
+          "options": ["Green (l-aħdar)", "Yellow (isfar)", "Red (aħmar)", "Blue (blu)"],
+          "answer": "Green (l-aħdar)"
+        }
+      ]
+    }
+  ],
+  "revision": [
+    {
+      "id": "l10-r1",
+      "kind": "choice",
+      "question": "From Lesson 9: What is the broken plural of “knisja” (church)?",
+      "options": ["knejjes", "knisji", "knisjiet", "knajjes"],
+      "answer": "knejjes"
+    },
+    {
+      "id": "l10-r2",
+      "kind": "choice",
+      "question": "From Lesson 9: What does “Dażgur.” mean?",
+      "options": ["Of course.", "Not at all.", "How much?", "Excuse me."],
+      "answer": "Of course."
+    },
+    {
+      "id": "l10-r3",
+      "kind": "choice",
+      "question": "From Lesson 8: How do you ask for the bill at a café?",
+      "options": ["Tista' ġġibilna l-kont?", "X'se tieħdu?", "Żomm il-bqija.", "X'nagħmillek?"],
+      "answer": "Tista' ġġibilna l-kont?"
+    },
+    {
+      "id": "l10-r4",
+      "kind": "choice",
+      "question": "From Lesson 5: How do you say “we have” in Maltese?",
+      "options": ["għandna", "għandi", "għandhom", "għandek"],
+      "answer": "għandna"
+    }
+  ]
+}

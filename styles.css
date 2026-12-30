@@ -4793,34 +4793,36 @@ input[type="search"]:focus,
 }
 
 /* Shuffle out: card arcs behind the stack */
+/* Fluid card send-back & deal-in physics */
 .card-deck-stack.is-sending-back .flip {
-  animation: cardSendBack 0.21s ease-in forwards;
+  animation: cardSendBack 0.28s cubic-bezier(0.32, 0.72, 0, 1) forwards;
 }
 
 .card-deck-stack.is-sending-left .flip {
-  animation: cardSendLeft 0.21s ease-in forwards;
+  animation: cardSendLeft 0.28s cubic-bezier(0.32, 0.72, 0, 1) forwards;
 }
 
 @keyframes cardSendBack {
   0%   { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
-  60%  { transform: translate(44px, -10px) scale(0.95) rotate(4deg); opacity: 0.7; }
-  100% { transform: translate(14px, 16px) scale(0.9) rotate(2deg); opacity: 0; }
+  55%  { transform: translate(48px, -12px) scale(0.95) rotate(4.5deg); opacity: 0.72; }
+  100% { transform: translate(18px, 18px) scale(0.89) rotate(2deg); opacity: 0; }
 }
 
 @keyframes cardSendLeft {
   0%   { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
-  60%  { transform: translate(-44px, -10px) scale(0.95) rotate(-4deg); opacity: 0.7; }
-  100% { transform: translate(-14px, 16px) scale(0.9) rotate(-2deg); opacity: 0; }
+  55%  { transform: translate(-48px, -12px) scale(0.95) rotate(-4.5deg); opacity: 0.72; }
+  100% { transform: translate(-18px, 18px) scale(0.89) rotate(-2deg); opacity: 0; }
 }
 
-/* Shuffle in: next card rises from the deck to the front */
+/* Shuffle in: next card rises fluidly from the deck with subtle spring settle */
 .card-deck-stack.is-dealing-in .flip {
-  animation: cardDealIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cardDealIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes cardDealIn {
-  from { transform: translateY(14px) scale(0.94); opacity: 0; }
-  to   { transform: translateY(0) scale(1); opacity: 1; }
+  0%   { transform: translateY(22px) scale(0.93); opacity: 0; }
+  72%  { transform: translateY(-2px) scale(1.006); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
 }
 
 .card-step-1 {
@@ -7231,6 +7233,177 @@ a.game-stage-btn:hover {
   }
 }
 
+/* === Complete App-Wide Fluid Motion & Micro-Interaction System === */
+:root {
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.dash-main,
+.tabs,
+.topic-nav,
+.prog-score-grid {
+  scroll-behavior: smooth;
+}
+
+/* Smooth view-level entrance when switching screens, tabs, steps, or rounds */
+.dash-main.is-view-entering {
+  animation: viewFluidEnter 0.36s var(--ease-fluid) both;
+}
+
+@keyframes viewFluidEnter {
+  0% { opacity: 0.25; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Noticeable, liquid staggered card & element reveal */
+.fluid-pending {
+  opacity: 0 !important;
+  transform: translateY(26px) scale(0.955);
+  will-change: transform, opacity;
+}
+
+.is-fluid-in {
+  animation: fluidCardAppear 0.52s var(--ease-fluid) var(--fluid-delay, 0ms) both;
+}
+
+@keyframes fluidCardAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.955);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(-2.5px) scale(1.006);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Liquid progress bars & meters */
+.dash-bar span,
+.meter span,
+.mastery-fill {
+  transition: width 0.65s var(--ease-fluid);
+  transform-origin: left center;
+}
+
+.dash-main.is-view-entering .dash-bar span,
+.dash-main.is-view-entering .mastery-fill {
+  animation: fluidBarGrow 0.72s var(--ease-fluid) 0.1s both;
+}
+
+@keyframes fluidBarGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Silky 3D flashcard flip & feedback banners */
+.flip {
+  transition: transform 0.56s var(--ease-fluid) !important;
+}
+
+.feedback,
+.game-feedback,
+.learn-warmup-fb {
+  animation: fluidFeedbackIn 0.32s var(--ease-fluid) both;
+}
+
+@keyframes fluidFeedbackIn {
+  0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Fluid modal spring entrance */
+.signup-modal {
+  animation: fluidModalPop 0.32s var(--ease-spring) both;
+}
+
+@keyframes fluidModalPop {
+  0% { opacity: 0; transform: translateY(20px) scale(0.93); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Unified silky hover elevation & spring press across all interactive surfaces */
+.btn,
+.tab,
+.topic-nav a,
+.dash-menu a,
+.dash-card,
+.ref-link,
+.animal-card,
+.color-card,
+.place-card,
+.ref-card,
+.letter,
+.option,
+.game-level-card,
+.game-stage-btn,
+.game-tile,
+.game-drag-pill,
+.game-vis-card,
+.game-bin-card,
+.learn-step-pill,
+.learn-warmup-opt,
+.set-pace-card,
+.set-emblem-btn {
+  transition:
+    transform 0.24s var(--ease-fluid),
+    box-shadow 0.24s var(--ease-fluid),
+    background-color 0.2s var(--ease-fluid),
+    border-color 0.2s var(--ease-fluid),
+    color 0.2s var(--ease-fluid),
+    opacity 0.2s ease;
+}
+
+.dash-card:hover,
+.ref-link:hover,
+.animal-card:hover,
+.color-card:hover,
+.place-card:hover,
+.game-level-card:not(.is-locked):hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1) !important;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+}
+
+.btn:active:not(:disabled),
+.dash-card:active,
+.ref-link:active,
+.option:active:not(:disabled),
+.game-stage-btn:not(.is-locked):active,
+.tab:active,
+.topic-nav a:active {
+  transform: scale(0.975);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-main,
+  .tabs,
+  .topic-nav,
+  .prog-score-grid {
+    scroll-behavior: auto;
+  }
+  .fluid-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .is-fluid-in,
+  .dash-main.is-view-entering,
+  .dash-main.is-view-entering .dash-bar span,
+  .dash-main.is-view-entering .mastery-fill,
+  .feedback,
+  .game-feedback,
+  .signup-modal {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 379px) {
   .mobile-brand-pill {
     display: none !important;
@@ -7242,4 +7415,30 @@ a.game-stage-btn:hover {
     bottom: calc(5.6rem + env(safe-area-inset-bottom));
     right: 0.9rem;
   }
+}
+
+.game-chapter.is-soon {
+  opacity: 0.72;
+}
+
+.game-chapter.is-soon .game-chapter-banner {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  color: var(--ink);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.game-chapter.is-soon .game-chapter-kicker {
+  color: var(--muted);
+}
+
+.game-chapter-soon-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--muted);
+  white-space: nowrap;
 }
