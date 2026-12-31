@@ -4818,7 +4818,7 @@ input[type="search"]:focus,
 
 /* Shuffle in: next card rises fluidly from the deck with subtle spring settle */
 .card-deck-stack.is-dealing-in .flip {
-  animation: cardDealIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cardDealIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @keyframes cardDealIn {

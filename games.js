@@ -158,6 +158,7 @@
     if (s.roundIdx + 1 < s.rounds.length) {
       s.roundIdx += 1;
       s.roundState = initRoundState(s.rounds[s.roundIdx]);
+      state.resetMainScroll = true;
       render();
       return;
     }
@@ -172,6 +173,7 @@
     store.completed[k] = Math.max(store.completed[k] || 0, stars);
     saveGameStore(store);
     if (typeof awardXp === "function") awardXp(s.xp);
+    state.resetMainScroll = true;
     render();
   }
 
@@ -701,6 +703,7 @@
     }
     if (action === "game-retry" && gState.session) {
       startStage(gState.session.level, gState.session.stage);
+      state.resetMainScroll = true;
       render();
       return true;
     }
