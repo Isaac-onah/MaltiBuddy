@@ -50,6 +50,7 @@ const state = {
   authMode: "signin",
   authBusy: "",
   authMessage: null,
+  authProviders: null,
   showPassword: false,
   pendingOAuthUser: null,
   lastAnimScope: "",
@@ -1135,22 +1136,32 @@ function socialIcon(provider) {
   if (provider === "facebook") {
     return `<svg class="social-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07z"/></svg>`;
   }
+  if (provider === "github") {
+    return `<svg class="social-ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>`;
+  }
   return "";
 }
 
 function socialButtonsHtml() {
-  const providers = [
+  const catalog = [
     ["google", "Google"],
     ["apple", "Apple"],
     ["facebook", "Facebook"],
+    ["github", "GitHub"],
   ];
+  const ext = state.authProviders;
+  const providers = ext
+    ? catalog.filter(([id]) => ext[id] === true)
+    : [];
+  if (!providers.length) return "";
   const busy = Boolean(state.authBusy);
+  const cols = Math.min(3, providers.length);
   return `
-    <div class="social-auth-grid" role="group" aria-label="Continue with a social account">
+    <div class="social-auth-grid cols-${cols}" role="group" aria-label="Continue with a social account">
       ${providers.map(([id, label]) => `
         <button type="button" class="social-auth-btn is-${id}" data-action="social-auth" data-provider="${id}" ${busy ? "disabled" : ""}>
           ${socialIcon(id)}
-          <span>${state.authBusy === id ? "Connecting…" : label}</span>
+          <span>${state.authBusy === id ? "Connecting…" : (cols === 1 ? `Continue with ${label}` : label)}</span>
         </button>`).join("")}
     </div>
     <div class="auth-divider" aria-hidden="true"><span>or continue with email</span></div>`;
@@ -4438,9 +4449,31 @@ const AUTH_RETURN_HASH_KEY = "ilmalti.authReturnHash";
 
 let supabaseClient = null;
 let authListenerBound = false;
+let authProvidersPromise = null;
 
 function authRedirectUrl() {
   return `${window.location.origin}${window.location.pathname}`;
+}
+
+async function fetchAuthProviders() {
+  if (state.authProviders) return state.authProviders;
+  const config = cloudConfig();
+  if (!config) return null;
+  if (!authProvidersPromise) {
+    authProvidersPromise = fetch(`${config.url.replace(/\/+$/, "")}/auth/v1/settings`, {
+      headers: { apikey: config.key },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        state.authProviders = data?.external && typeof data.external === "object" ? data.external : {};
+        return state.authProviders;
+      })
+      .catch(() => {
+        state.authProviders = {};
+        return state.authProviders;
+      });
+  }
+  return authProvidersPromise;
 }
 
 async function cloud() {
@@ -4492,6 +4525,7 @@ function providerLabel(user) {
   if (raw === "google") return "Google";
   if (raw === "apple") return "Apple";
   if (raw === "facebook") return "Facebook";
+  if (raw === "github") return "GitHub";
   if (raw === "email") return "Email";
   return "";
 }
@@ -4591,6 +4625,9 @@ async function restoreAccount() {
   state.pendingOAuthUser = null;
   const client = await cloud();
   if (!client) return;
+  void fetchAuthProviders().then(() => {
+    if (state.signupOpen || state.route.view === "progress") render();
+  });
 
   // Handle OAuth / Magic Link error or return params cleanly before hash routing
   const searchParams = new URLSearchParams(window.location.search);
@@ -4732,6 +4769,10 @@ async function signInWithSocial(provider) {
   state.authMessage = null;
   render();
   try {
+    const providers = await fetchAuthProviders();
+    if (providers && providers[provider] !== true) {
+      throw new Error("Unsupported provider: provider is not enabled");
+    }
     const client = await cloud();
     if (!client) throw new Error("Cloud account configuration is missing.");
     try { sessionStorage.setItem(AUTH_RETURN_HASH_KEY, window.location.hash || "#/"); } catch {}
