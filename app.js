@@ -49,10 +49,17 @@ const state = {
   signupDismissed: false,
   authMode: "signin",
   authBusy: "",
+  authSigningOut: false,
   authMessage: null,
+  authDraft: { firstName: "", lastName: "", email: "", gdpr: false },
   authProviders: null,
   showPassword: false,
   pendingOAuthUser: null,
+  avatarPickerOpen: false,
+  avatarUploading: false,
+  avatarError: "",
+  toast: "",
+  loadingText: "Loading lessons…",
   lastAnimScope: "",
   config: { leaderboardUrl: "", supabaseUrl: "", supabaseAnonKey: "" },
   account: null,
@@ -808,6 +815,9 @@ const ICONS = {
   mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
   eyeOff: '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/>',
+  camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+  trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>',
 };
 
 const TOPIC_META = {
@@ -846,6 +856,35 @@ function icon(name, size = 18) {
 }
 
 const EMBLEMS = ["sailboat", "landmark", "sun", "anchor", "fish"];
+const AVATAR_MASCOTS = [
+  ["ganni", "Ġanni"],
+  ["marija", "Marija"],
+  ["klara", "Klara"],
+  ["david", "David"],
+  ["mark", "Mark"],
+  ["rita", "Rita"],
+  ["zuzu", "Żużu"],
+  ["merill", "Merill"],
+  ["wejter", "Wejter"],
+  ["xerrej", "Xerrej"],
+];
+
+let toastTimer = null;
+function showToast(message) {
+  state.toast = String(message || "");
+  clearTimeout(toastTimer);
+  const host = document.getElementById("luzzu-toast-host");
+  if (host) {
+    host.innerHTML = state.toast ? `<div class="luzzu-toast" role="status">${icon("check", 15)}<span>${esc(state.toast)}</span></div>` : "";
+  }
+  if (state.toast) {
+    toastTimer = setTimeout(() => {
+      state.toast = "";
+      const h = document.getElementById("luzzu-toast-host");
+      if (h) h.innerHTML = "";
+    }, 3200);
+  }
+}
 
 function currentEmblem() {
   try {
@@ -854,6 +893,132 @@ function currentEmblem() {
   } catch {
     return "sailboat";
   }
+}
+
+function avatarStorageKey(uid) {
+  const id = uid || state.account?.id || "guest";
+  return `ilmalti.avatar.${id}`;
+}
+
+function currentAvatar() {
+  try {
+    const raw = localStorage.getItem(avatarStorageKey());
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && parsed.type && parsed.value) {
+        if (parsed.type === "emblem" && EMBLEMS.includes(parsed.value)) return parsed;
+        if (parsed.type === "mascot" && AVATAR_MASCOTS.some(([id]) => id === parsed.value)) return parsed;
+        if (parsed.type === "photo" && /^data:image\//i.test(parsed.value)) return parsed;
+        if (parsed.type === "url" && /^https:\/\//i.test(parsed.value)) return parsed;
+      }
+    }
+  } catch {}
+  return { type: "emblem", value: currentEmblem() };
+}
+
+function profileAvatarHtml(iconSize = 18) {
+  const av = currentAvatar();
+  if (av.type === "photo" || av.type === "url") {
+    return `<img class="profile-avatar-img" src="${esc(av.value)}" alt="" loading="lazy">`;
+  }
+  if (av.type === "mascot") {
+    return `<img class="profile-avatar-img" src="assets/mascots/${esc(av.value)}.jpg" alt="" loading="lazy">`;
+  }
+  return icon(av.value || "sailboat", iconSize);
+}
+
+function saveProfileAvatar(next, { syncCloud = true, toast = "" } = {}) {
+  try {
+    localStorage.setItem(avatarStorageKey(), JSON.stringify(next));
+    if (next.type === "emblem") localStorage.setItem("ilmalti.emblem", next.value);
+  } catch {
+    state.avatarError = "Could not save this image in browser storage — try a smaller photo.";
+    render();
+    return false;
+  }
+  state.avatarError = "";
+  if (syncCloud && state.account && next.type !== "photo") {
+    void cloud().then((client) => {
+      if (client) return client.auth.updateUser({ data: { luzzu_avatar: next } }).catch(() => null);
+    });
+  }
+  if (toast) showToast(toast);
+  render();
+  return true;
+}
+
+function compressProfileImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Could not read that image file."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Unsupported image format. Try JPG, PNG, or WebP."));
+      img.onload = () => {
+        const size = 256;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        const side = Math.min(img.naturalWidth || img.width, img.naturalHeight || img.height);
+        const sx = Math.round(((img.naturalWidth || img.width) - side) / 2);
+        const sy = Math.round(((img.naturalHeight || img.height) - side) / 2);
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+        try {
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.84);
+          resolve({ dataUrl, canvas });
+        } catch {
+          reject(new Error("Could not process that image."));
+        }
+      };
+      img.src = String(reader.result || "");
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleAvatarFileUpload(file) {
+  if (!file) return;
+  if (!String(file.type || "").startsWith("image/")) {
+    state.avatarError = "Please select an image file (JPG, PNG, or WebP).";
+    render();
+    return;
+  }
+  if (file.size > 10 * 1024 * 1024) {
+    state.avatarError = "Please choose an image under 10 MB.";
+    render();
+    return;
+  }
+  state.avatarUploading = true;
+  state.avatarError = "";
+  render();
+  try {
+    const { dataUrl, canvas } = await compressProfileImage(file);
+    const saved = saveProfileAvatar({ type: "photo", value: dataUrl }, { syncCloud: false });
+    if (saved && state.account) {
+      // Optional cloud sync if a public 'avatars' Storage bucket exists in Supabase
+      try {
+        const client = await cloud();
+        const blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.84));
+        if (client && blob) {
+          const path = `${state.account.id}/avatar.jpg`;
+          const { error: upErr } = await client.storage.from("avatars").upload(path, blob, { upsert: true, contentType: "image/jpeg" });
+          if (!upErr) {
+            const { data: pub } = client.storage.from("avatars").getPublicUrl(path);
+            if (pub?.publicUrl) {
+              const bustUrl = `${pub.publicUrl}?t=${Date.now()}`;
+              await client.auth.updateUser({ data: { luzzu_avatar: { type: "url", value: bustUrl } } }).catch(() => null);
+            }
+          }
+        }
+      } catch {}
+    }
+    if (saved) showToast("Profile picture updated!");
+  } catch (err) {
+    state.avatarError = err?.message || "Could not upload that photo.";
+  }
+  state.avatarUploading = false;
+  render();
 }
 
 function nextLessonHref() {
@@ -888,7 +1053,7 @@ function dashLeftNavHtml(activeView) {
           </a>
           <a class="btn btn-primary dash-cta-mobile" href="${quickHref}">${icon("zap", 14)}<span>Practice</span></a>
           <a class="mobile-profile-btn" href="#/settings"${activeView === "settings" ? ' aria-current="page"' : ""} aria-label="Profile and settings">
-            ${icon(currentEmblem(), 17)}
+            ${profileAvatarHtml(17)}
           </a>
         </div>
       </div>
@@ -903,7 +1068,7 @@ function dashLeftNavHtml(activeView) {
       </nav>
       <div class="dash-nav-foot">
         <a class="nav-profile" href="#/settings"${activeView === "settings" ? ' aria-current="page"' : ""}>
-          <span class="nav-profile-avatar" aria-hidden="true">${icon(currentEmblem(), 18)}</span>
+          <span class="nav-profile-avatar" aria-hidden="true">${profileAvatarHtml(18)}</span>
           <span class="nav-profile-text">
             <span class="nav-profile-name">${esc(displayName)}</span>
             <span class="nav-profile-sub">${esc(subLine)}</span>
@@ -995,12 +1160,55 @@ function settingsHtml() {
   });
 
   const pace = (() => { try { return localStorage.getItem("ilmalti.pace") || "normali"; } catch { return "normali"; } })();
-  const emblem = currentEmblem();
+  const av = currentAvatar();
   const emblems = EMBLEMS;
+  const hasCustomPhoto = av.type === "photo" || av.type === "url";
 
   const g = loadGamify();
   const rank = rankForXp(g.totalXp);
   const goal = dailyGoalXp();
+
+  const avatarStudioHtml = state.avatarPickerOpen
+    ? `<section class="dash-card avatar-studio" aria-label="Customize avatar and profile picture">
+        <div class="avatar-studio-head">
+          <div>
+            <p class="kicker">Stampa tal-Profil · Avatar</p>
+            <h2 class="dash-card-title">Avatar &amp; Profile Picture</h2>
+          </div>
+          <button type="button" class="signup-modal-close" data-action="toggle-avatar-picker" aria-label="Close avatar picker">${icon("x", 16)}</button>
+        </div>
+
+        <div class="avatar-upload-bar">
+          <input type="file" id="avatar-file-input" accept="image/*" hidden>
+          <button type="button" class="btn btn-primary" data-action="avatar-upload-trigger" ${state.avatarUploading ? "disabled" : ""}>
+            ${state.avatarUploading ? `<span class="spinner is-sm is-light" aria-hidden="true"></span><span>Uploading photo…</span>` : `${icon("upload", 15)}<span>Upload profile photo</span>`}
+          </button>
+          ${account?.googleAvatar && av.value !== account.googleAvatar ? `
+            <button type="button" class="btn" data-action="set-avatar-google" ${state.avatarUploading ? "disabled" : ""}>
+              ${socialIcon("google")}<span>Use Google photo</span>
+            </button>` : ""}
+          ${hasCustomPhoto ? `
+            <button type="button" class="btn" data-action="avatar-remove-photo" ${state.avatarUploading ? "disabled" : ""}>
+              ${icon("trash", 15)}<span>Remove photo</span>
+            </button>` : ""}
+        </div>
+        ${state.avatarError ? `<p class="form-note" role="alert">${esc(state.avatarError)}</p>` : `<p class="meta">JPG, PNG, or WebP · automatically center-cropped into a crisp circle.</p>`}
+
+        <p class="set-sublabel">Maltese Characters</p>
+        <div class="avatar-mascot-grid" role="group" aria-label="Choose a character avatar">
+          ${AVATAR_MASCOTS.map(([id, label]) => `
+            <button type="button" class="avatar-mascot-btn${av.type === "mascot" && av.value === id ? " is-active" : ""}" data-action="set-avatar-mascot" data-mascot="${id}" aria-pressed="${av.type === "mascot" && av.value === id ? "true" : "false"}">
+              <img src="assets/mascots/${id}.jpg" alt="${esc(label)}" loading="lazy">
+              <span>${esc(label)}</span>
+            </button>`).join("")}
+        </div>
+
+        <p class="set-sublabel">Maltese Emblems</p>
+        <div class="set-emblems" role="group" aria-label="Choose emblem">
+          ${emblems.map((e) => `<button type="button" class="set-emblem-btn${av.type === "emblem" && av.value === e ? " is-active" : ""}" data-action="set-emblem" data-emblem="${e}" aria-label="${e} emblem" aria-pressed="${av.type === "emblem" && av.value === e ? "true" : "false"}">${icon(e, 18)}</button>`).join("")}
+        </div>
+      </section>`
+    : "";
 
   return shell(`
     <div class="page-head">
@@ -1011,16 +1219,20 @@ function settingsHtml() {
     </div>
     <div class="set-profile-card">
       <div class="set-profile-left">
-        <div class="set-avatar-box" aria-hidden="true">${icon(emblem, 30)}</div>
+        <button type="button" class="set-avatar-trigger" data-action="toggle-avatar-picker" aria-expanded="${state.avatarPickerOpen ? "true" : "false"}" aria-label="Change avatar or profile picture">
+          <span class="set-avatar-box">${state.avatarUploading ? `<span class="spinner" aria-hidden="true"></span>` : profileAvatarHtml(32)}</span>
+          <span class="set-avatar-cam" aria-hidden="true">${icon("camera", 13)}</span>
+        </button>
         <div>
           <div class="set-badges">
             <span class="badge">${esc(rank)}</span>
             <span class="meta">${esc(email)}</span>
           </div>
           <h2 class="set-name">${esc(fullName)}</h2>
-          <div class="set-emblems" role="group" aria-label="Choose emblem">
-            <span class="meta">Emblem:</span>
-            ${emblems.map((e) => `<button type="button" class="set-emblem-btn${e === emblem ? " is-active" : ""}" data-action="set-emblem" data-emblem="${e}" aria-label="${e} emblem">${icon(e, 16)}</button>`).join("")}
+          <div class="set-avatar-actions">
+            <button type="button" class="btn set-avatar-edit-btn" data-action="toggle-avatar-picker">
+              ${icon("camera", 14)}<span>${state.avatarPickerOpen ? "Done editing avatar" : "Change avatar / photo"}</span>
+            </button>
           </div>
         </div>
       </div>
@@ -1031,6 +1243,7 @@ function settingsHtml() {
         <div class="set-stat"><span class="set-stat-num">${totalStars}</span><span class="meta">STARS</span></div>
       </div>
     </div>
+    ${avatarStudioHtml}
 
     <div class="set-grid">
       <div class="dash-card">
@@ -1100,7 +1313,7 @@ function settingsHtml() {
                 <button type="button" class="btn btn-primary" data-action="open-signin">${icon("logIn", 16)}<span>Sign in</span></button>
                 <button type="button" class="btn" data-action="open-signup">${icon("user", 16)}<span>Sign up</span></button>
               </div>` : ""}
-            ${account && cloudConfig() ? `<button type="button" class="btn" data-action="sign-out">${icon("logOut", 16)}<span>Sign out</span></button>` : ""}
+            ${account && cloudConfig() ? `<button type="button" class="btn" data-action="sign-out" ${state.authSigningOut ? "disabled" : ""}>${state.authSigningOut ? `<span class="spinner is-sm" aria-hidden="true"></span><span>Signing out…</span>` : `${icon("logOut", 16)}<span>Sign out</span>`}</button>` : ""}
             <a class="btn" href="#/progress">${icon("chart", 16)}<span>View progress charts</span></a>
             <button type="button" class="btn" data-action="export-json">${icon("download", 16)}<span>Export progress (JSON)</span></button>
             <button type="button" class="btn set-danger-btn" data-action="reset-local">${icon("rotate", 16)}<span>Reset course progress</span></button>
@@ -1142,29 +1355,14 @@ function socialIcon(provider) {
   return "";
 }
 
-function socialButtonsHtml() {
-  const catalog = [
-    ["google", "Google"],
-    ["apple", "Apple"],
-    ["facebook", "Facebook"],
-    ["github", "GitHub"],
-  ];
-  const ext = state.authProviders;
-  const providers = ext
-    ? catalog.filter(([id]) => ext[id] === true)
-    : [];
-  if (!providers.length) return "";
+function googleButtonHtml(label) {
   const busy = Boolean(state.authBusy);
-  const cols = Math.min(3, providers.length);
   return `
-    <div class="social-auth-grid cols-${cols}" role="group" aria-label="Continue with a social account">
-      ${providers.map(([id, label]) => `
-        <button type="button" class="social-auth-btn is-${id}" data-action="social-auth" data-provider="${id}" ${busy ? "disabled" : ""}>
-          ${socialIcon(id)}
-          <span>${state.authBusy === id ? "Connecting…" : (cols === 1 ? `Continue with ${label}` : label)}</span>
-        </button>`).join("")}
-    </div>
-    <div class="auth-divider" aria-hidden="true"><span>or continue with email</span></div>`;
+    <div class="auth-divider" aria-hidden="true"><span>or</span></div>
+    <button type="button" class="social-auth-btn is-google is-full" data-action="social-auth" data-provider="google" ${busy ? "disabled" : ""}>
+      ${socialIcon("google")}
+      <span>${esc(label || "Continue with Google")}</span>
+    </button>`;
 }
 
 function authMessageHtml() {
@@ -1174,56 +1372,86 @@ function authMessageHtml() {
   return `<p class="${cls}" id="record-status" tabindex="-1" role="status">${esc(msg.text)}</p>`;
 }
 
-function authPanelBodyHtml(context) {
+function authLoaderHtml() {
+  if (!state.authBusy) return "";
+  return `
+    <div class="auth-loader-overlay" role="status" aria-live="polite">
+      <div class="auth-loader-card">
+        <span class="spinner is-lg" aria-hidden="true"></span>
+        <p class="auth-loader-text">${esc(state.authBusy)}</p>
+      </div>
+    </div>`;
+}
+
+function authPanelBodyHtml() {
   const mode = state.authMode || "signin";
   const busy = Boolean(state.authBusy);
+  const draft = state.authDraft || { firstName: "", lastName: "", email: "" };
   const pwType = state.showPassword ? "text" : "password";
   const pwToggle = `
     <button type="button" class="pw-toggle" data-action="toggle-pw" aria-label="${state.showPassword ? "Hide password" : "Show password"}">
       ${icon(state.showPassword ? "eyeOff" : "eye", 16)}
     </button>`;
 
+  if (mode === "confirm-email") {
+    return `
+      <div class="auth-confirm-box">
+        <div class="auth-confirm-ico" aria-hidden="true">${icon("mail", 26)}</div>
+        <h3 class="auth-confirm-title">Check your inbox</h3>
+        <p class="signup-modal-lede">We sent a confirmation link to <strong>${esc(draft.email || "your email")}</strong>. Click the link in that email to activate your Luzzu account, then sign in.</p>
+        ${authMessageHtml()}
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-action="auth-tab" data-mode="signin">Go to Sign in</button>
+          <button type="button" class="btn" data-action="auth-resend" ${busy ? "disabled" : ""}>Resend email</button>
+        </div>
+      </div>`;
+  }
+
   if (mode === "complete-oauth" && state.pendingOAuthUser) {
     const meta = state.pendingOAuthUser.user_metadata || {};
     const parsed = splitFullName(meta.full_name || meta.name || "", meta.given_name, meta.family_name);
-    const email = state.pendingOAuthUser.email || "";
+    const firstVal = draft.firstName || parsed.firstName;
+    const lastVal = draft.lastName || parsed.lastName;
+    const emailVal = draft.email || state.pendingOAuthUser.email || "";
+    const googlePic = meta.avatar_url || meta.picture || "";
     return `
-      <form data-action="auth-complete-oauth" autocomplete="on">
+      <form data-action="auth-complete-oauth" autocomplete="on" novalidate>
+        ${googlePic ? `<div class="auth-oauth-preview"><img src="${esc(googlePic)}" alt=""><div><strong>${esc(meta.full_name || emailVal)}</strong><span class="meta">Signed in with Google</span></div></div>` : ""}
         <div class="record-notice">
           <span class="record-shield" aria-hidden="true">${icon("shield", 18)}</span>
           <div>
-            <p>One last step to save your progress! Confirm your name and privacy consent so Luzzu can store your scores.</p>
+            <p>Confirm your name and privacy consent once so Luzzu can save your progress and charts.</p>
           </div>
         </div>
         <div class="record-row-2">
           <div class="record-field">
             <label class="field-label" for="auth-first-name">First name</label>
-            <input id="auth-first-name" name="first_name" class="record-input" value="${esc(parsed.firstName)}" placeholder="e.g. Marija" maxlength="80" autocomplete="given-name" required>
+            <input id="auth-first-name" name="first_name" class="record-input" value="${esc(firstVal)}" placeholder="e.g. Marija" maxlength="80" autocomplete="given-name" required>
           </div>
           <div class="record-field">
             <label class="field-label" for="auth-last-name">Last name</label>
-            <input id="auth-last-name" name="last_name" class="record-input" value="${esc(parsed.lastName)}" placeholder="e.g. Borg" maxlength="80" autocomplete="family-name" required>
+            <input id="auth-last-name" name="last_name" class="record-input" value="${esc(lastVal)}" placeholder="e.g. Borg" maxlength="80" autocomplete="family-name" required>
           </div>
         </div>
         <div class="record-field">
           <label class="field-label" for="auth-email">Email</label>
-          <input id="auth-email" name="email" class="record-input" type="email" value="${esc(email)}" placeholder="you@example.com" maxlength="120" ${email ? "readonly" : ""} required>
+          <input id="auth-email" name="email" class="record-input" type="email" value="${esc(emailVal)}" placeholder="you@example.com" maxlength="120" ${state.pendingOAuthUser.email ? "readonly" : ""} required>
         </div>
         <label class="consent">
-          <input name="gdpr" type="checkbox" value="yes">
+          <input name="gdpr" type="checkbox" value="yes"${draft.gdpr ? " checked" : ""}>
           <span>I agree. Keep my name, email, and scores only to track my progress.</span>
         </label>
         ${authMessageHtml()}
         <div class="actions">
-          <button class="btn btn-primary" type="submit" data-record-save disabled>${state.authBusy === "complete" ? "Finishing…" : "Finish sign-in"}</button>
-          <button class="btn" type="button" data-action="sign-out">Cancel</button>
+          <button class="btn btn-primary" type="submit" ${busy ? "disabled" : ""}>Finish sign-in</button>
+          <button class="btn" type="button" data-action="sign-out" ${busy ? "disabled" : ""}>Cancel</button>
         </div>
       </form>`;
   }
 
   if (mode === "reset-password") {
     return `
-      <form data-action="auth-update-password" autocomplete="on">
+      <form data-action="auth-update-password" autocomplete="on" novalidate>
         <p class="signup-modal-lede">Choose a new password for your Luzzu account.</p>
         <div class="record-field">
           <label class="field-label" for="auth-new-password">New password</label>
@@ -1234,42 +1462,41 @@ function authPanelBodyHtml(context) {
         </div>
         ${authMessageHtml()}
         <div class="actions">
-          <button class="btn btn-primary" type="submit" ${busy ? "disabled" : ""}>${state.authBusy === "reset" ? "Updating…" : "Update password"}</button>
-          ${context === "modal" ? `<button class="btn" type="button" data-action="close-signup">Close</button>` : ""}
+          <button class="btn btn-primary" type="submit" ${busy ? "disabled" : ""}>Update password</button>
+          <button class="btn" type="button" data-action="close-signup" ${busy ? "disabled" : ""}>Close</button>
         </div>
       </form>`;
   }
 
   if (mode === "forgot") {
     return `
-      <form data-action="auth-forgot" autocomplete="on">
+      <form data-action="auth-forgot" autocomplete="on" novalidate>
         <p class="signup-modal-lede">Enter your email address and we'll send you a link to reset your password.</p>
         <div class="record-field">
           <label class="field-label" for="auth-reset-email">Email</label>
-          <input id="auth-reset-email" name="email" class="record-input" type="email" placeholder="you@example.com" maxlength="120" autocomplete="email" required>
+          <input id="auth-reset-email" name="email" class="record-input" type="email" value="${esc(draft.email)}" placeholder="you@example.com" maxlength="120" autocomplete="email" required>
         </div>
         ${authMessageHtml()}
         <div class="actions">
-          <button class="btn btn-primary" type="submit" ${busy ? "disabled" : ""}>${state.authBusy === "forgot" ? "Sending…" : "Send reset link"}</button>
-          <button class="btn" type="button" data-action="auth-tab" data-mode="signin">Back to sign in</button>
+          <button class="btn btn-primary" type="submit" ${busy ? "disabled" : ""}>Send reset link</button>
+          <button class="btn" type="button" data-action="auth-tab" data-mode="signin" ${busy ? "disabled" : ""}>Back to sign in</button>
         </div>
       </form>`;
   }
 
   const tabs = `
     <div class="auth-mode-tabs" role="tablist" aria-label="Account mode">
-      <button type="button" class="auth-mode-tab${mode === "signin" ? " is-active" : ""}" role="tab" aria-selected="${mode === "signin" ? "true" : "false"}" data-action="auth-tab" data-mode="signin">Sign in</button>
-      <button type="button" class="auth-mode-tab${mode === "signup" ? " is-active" : ""}" role="tab" aria-selected="${mode === "signup" ? "true" : "false"}" data-action="auth-tab" data-mode="signup">Sign up</button>
+      <button type="button" class="auth-mode-tab${mode === "signin" ? " is-active" : ""}" role="tab" aria-selected="${mode === "signin" ? "true" : "false"}" data-action="auth-tab" data-mode="signin" ${busy ? "disabled" : ""}>Sign in</button>
+      <button type="button" class="auth-mode-tab${mode === "signup" ? " is-active" : ""}" role="tab" aria-selected="${mode === "signup" ? "true" : "false"}" data-action="auth-tab" data-mode="signup" ${busy ? "disabled" : ""}>Sign up</button>
     </div>`;
 
   if (mode === "signin") {
     return `
       ${tabs}
-      ${socialButtonsHtml()}
-      <form data-action="auth-signin" autocomplete="on">
+      <form data-action="auth-signin" autocomplete="on" novalidate>
         <div class="record-field">
           <label class="field-label" for="auth-email">Email</label>
-          <input id="auth-email" name="email" class="record-input" type="email" placeholder="you@example.com" maxlength="120" autocomplete="email" required>
+          <input id="auth-email" name="email" class="record-input" type="email" value="${esc(draft.email)}" placeholder="you@example.com" maxlength="120" autocomplete="email" required>
         </div>
         <div class="record-field">
           <div class="auth-label-row">
@@ -1282,39 +1509,29 @@ function authPanelBodyHtml(context) {
           </div>
         </div>
         ${authMessageHtml()}
-        <div class="actions">
-          <button class="btn btn-primary" type="submit" ${busy ? "disabled" : ""}>${state.authBusy === "email" ? "Signing in…" : "Sign in"}</button>
-          <button class="btn" type="button" data-action="auth-magic" ${busy ? "disabled" : ""}>${icon("mail", 15)}<span>${state.authBusy === "magic" ? "Sending…" : "Email magic link"}</span></button>
-          ${context === "modal" ? `<button class="btn" type="button" data-action="close-signup">Maybe later</button>` : ""}
-        </div>
+        <button class="btn btn-primary auth-submit-full" type="submit" ${busy ? "disabled" : ""}>Sign in</button>
       </form>
+      ${googleButtonHtml("Continue with Google")}
       <p class="auth-switch-foot">New to Luzzu? <button type="button" class="auth-text-link" data-action="auth-tab" data-mode="signup">Create an account</button></p>`;
   }
 
   return `
     ${tabs}
-    ${socialButtonsHtml()}
-    <form data-action="${context === "result" ? "record" : "record-progress"}" autocomplete="on">
-      <div class="record-notice">
-        <span class="record-shield" aria-hidden="true">${icon("shield", 18)}</span>
-        <div>
-          <p>We store your name, email, and lesson scores <strong>only</strong> to track your progress and draw your chart — never for marketing or third parties.</p>
-          <p class="meta">You can sign out or delete your record anytime. Nothing is saved unless you tick the box below.</p>
-        </div>
-      </div>
+    <p class="signup-modal-lede">If you want to keep track of your progress throughout the course of your learning, sign up.</p>
+    <form data-action="record-progress" autocomplete="on" novalidate>
       <div class="record-row-2">
         <div class="record-field">
           <label class="field-label" for="first-name">First name</label>
-          <input id="first-name" name="first_name" class="record-input" placeholder="e.g. Marija" maxlength="80" autocomplete="given-name" required>
+          <input id="first-name" name="first_name" class="record-input" value="${esc(draft.firstName)}" placeholder="e.g. Marija" maxlength="80" autocomplete="given-name" required>
         </div>
         <div class="record-field">
           <label class="field-label" for="last-name">Last name</label>
-          <input id="last-name" name="last_name" class="record-input" placeholder="e.g. Borg" maxlength="80" autocomplete="family-name" required>
+          <input id="last-name" name="last_name" class="record-input" value="${esc(draft.lastName)}" placeholder="e.g. Borg" maxlength="80" autocomplete="family-name" required>
         </div>
       </div>
       <div class="record-field">
         <label class="field-label" for="record-email">Email</label>
-        <input id="record-email" name="email" class="record-input" type="email" placeholder="you@example.com" maxlength="120" autocomplete="email" required>
+        <input id="record-email" name="email" class="record-input" type="email" value="${esc(draft.email)}" placeholder="you@example.com" maxlength="120" autocomplete="email" required>
       </div>
       <div class="record-field">
         <label class="field-label" for="record-password">Password</label>
@@ -1324,42 +1541,46 @@ function authPanelBodyHtml(context) {
         </div>
       </div>
       <label class="consent">
-        <input name="gdpr" type="checkbox" value="yes">
-        <span>I agree. Keep my name, email, and scores only to track my progress.</span>
+        <input name="gdpr" type="checkbox" value="yes"${draft.gdpr ? " checked" : ""}>
+        <span>I agree. Keep my name, email, and scores only to track my progress (never shared or used for marketing).</span>
       </label>
       ${authMessageHtml()}
-      <div class="actions">
-        <button class="btn btn-primary" type="submit" data-record-save disabled>${state.authBusy === "email" ? "Creating account…" : "Sign up"}</button>
-        ${context === "modal" ? `<button class="btn" type="button" data-action="close-signup">Maybe later</button>` : ""}
-        ${context === "result" ? `<button class="btn" type="button" data-action="record-close">Not now</button>` : ""}
-      </div>
+      <button class="btn btn-primary auth-submit-full" type="submit" ${busy ? "disabled" : ""}>Create account</button>
     </form>
+    ${googleButtonHtml("Continue with Google")}
     <p class="auth-switch-foot">Already have an account? <button type="button" class="auth-text-link" data-action="auth-tab" data-mode="signin">Sign in</button></p>`;
 }
 
-function signupModalHtml() {
-  if (!state.signupOpen || !cloudConfig() || (state.account && state.authMode !== "reset-password")) return "";
+function authModalMeta() {
   const mode = state.authMode || "signin";
   const titles = {
     signin: ["Welcome back", "Sign in to Luzzu"],
-    signup: ["Track your progress", "Sign up for Luzzu"],
+    signup: ["Track your progress", "Create your account"],
+    "confirm-email": ["One last step", "Confirm your email"],
     forgot: ["Account recovery", "Reset your password"],
     "complete-oauth": ["Almost there", "Complete your profile"],
     "reset-password": ["Account recovery", "Set a new password"],
   };
-  const [kicker, heading] = titles[mode] || titles.signin;
+  return titles[mode] || titles.signin;
+}
+
+function signupModalHtml() {
+  if (!state.signupOpen || !cloudConfig() || (state.account && state.authMode !== "reset-password")) return "";
+  const [kicker, heading] = authModalMeta();
   return `
     <div class="signup-modal-backdrop" data-action="close-signup-backdrop" role="dialog" aria-modal="true" aria-labelledby="signup-modal-title">
       <div class="signup-modal">
         <div class="signup-modal-head">
-          <div>
+          <div id="signup-modal-head-text">
             <p class="kicker">${esc(kicker)}</p>
             <h2 id="signup-modal-title" class="record-title">${esc(heading)}</h2>
           </div>
-          <button type="button" class="signup-modal-close" data-action="close-signup" aria-label="Close">${icon("x", 18)}</button>
+          <button type="button" class="signup-modal-close" data-action="close-signup" aria-label="Close" ${state.authBusy ? "disabled" : ""}>${icon("x", 18)}</button>
         </div>
-        ${mode === "signup" ? `<p class="signup-modal-lede">If you want to keep track of your progress throughout the course of your learning, sign up.</p>` : ""}
-        ${authPanelBodyHtml("modal")}
+        <div class="signup-modal-scroll">
+          <div id="signup-modal-body">${authPanelBodyHtml()}</div>
+        </div>
+        <div id="signup-modal-loader">${authLoaderHtml()}</div>
       </div>
     </div>`;
 }
@@ -1373,6 +1594,7 @@ function shell(main) {
       ${dashRightSidebarHtml()}
     </div>
     <div id="signup-modal-host">${signupModalHtml()}</div>
+    <div id="luzzu-toast-host" aria-live="polite">${state.toast ? `<div class="luzzu-toast" role="status">${icon("check", 15)}<span>${esc(state.toast)}</span></div>` : ""}</div>
     <button type="button" id="scroll-top-btn" class="scroll-top-btn" data-action="scroll-top" aria-label="Scroll to top" hidden>
       ${icon("arrowUp", 18)}
     </button>`;
@@ -1392,8 +1614,13 @@ function navHtml() {
 
 function loadingBlock(title) {
   return shell(`
-    <p class="kicker">Please wait</p>
-    <p class="lede">${esc(title)}</p>`);
+    <div class="app-loader-box" role="status" aria-live="polite">
+      <span class="spinner is-lg" aria-hidden="true"></span>
+      <div>
+        <p class="kicker">Please wait</p>
+        <p class="lede" style="margin:0.15rem 0 0;">${esc(title)}</p>
+      </div>
+    </div>`);
 }
 
 function homeHtml() {
@@ -3748,7 +3975,7 @@ function syncPersistentNav(navEl) {
   if (profBtn) {
     if (view === "settings") profBtn.setAttribute("aria-current", "page");
     else profBtn.removeAttribute("aria-current");
-    profBtn.innerHTML = icon(currentEmblem(), 17);
+    profBtn.innerHTML = profileAvatarHtml(17);
   }
 
   const footProf = navEl.querySelector(".nav-profile");
@@ -3758,16 +3985,60 @@ function syncPersistentNav(navEl) {
     const av = footProf.querySelector(".nav-profile-avatar");
     const nm = footProf.querySelector(".nav-profile-name");
     const sb = footProf.querySelector(".nav-profile-sub");
-    if (av) av.innerHTML = icon(currentEmblem(), 18);
+    if (av) av.innerHTML = profileAvatarHtml(18);
     if (nm) nm.textContent = displayName;
     if (sb) sb.textContent = subLine;
   }
 }
 
+function patchModalHost(existingModal, newModal, options = {}) {
+  if (!existingModal || !newModal) return;
+  const curCard = existingModal.querySelector(".signup-modal");
+  const nextCard = newModal.querySelector(".signup-modal");
+  if (curCard && nextCard) {
+    // Modal is already open — patch inner sections in place so it NEVER double-animates or flickers!
+    const curHead = curCard.querySelector("#signup-modal-head-text");
+    const nextHead = nextCard.querySelector("#signup-modal-head-text");
+    if (curHead && nextHead && curHead.innerHTML !== nextHead.innerHTML) {
+      curHead.innerHTML = nextHead.innerHTML;
+    }
+    const curClose = curCard.querySelector(".signup-modal-close");
+    if (curClose) curClose.disabled = Boolean(state.authBusy);
+    const curLoader = curCard.querySelector("#signup-modal-loader");
+    const nextLoader = nextCard.querySelector("#signup-modal-loader");
+    if (curLoader && nextLoader && curLoader.innerHTML !== nextLoader.innerHTML) {
+      curLoader.innerHTML = nextLoader.innerHTML;
+    }
+    if (!options.loaderOnly) {
+      const curBody = curCard.querySelector("#signup-modal-body");
+      const nextBody = nextCard.querySelector("#signup-modal-body");
+      if (curBody && nextBody && curBody.innerHTML !== nextBody.innerHTML) {
+        curBody.innerHTML = nextBody.innerHTML;
+      }
+    }
+  } else if (existingModal.innerHTML !== newModal.innerHTML) {
+    existingModal.innerHTML = newModal.innerHTML;
+  }
+}
+
 function render(options = {}) {
   const root = document.getElementById("app");
+  if (options.modalOnly) {
+    const existingModal = root.querySelector("#signup-modal-host");
+    if (existingModal) {
+      const tpl = document.createElement("template");
+      tpl.innerHTML = `<div id="signup-modal-host">${signupModalHtml()}</div>`;
+      patchModalHost(existingModal, tpl.content.firstElementChild, options);
+      if (options.focus) {
+        const target = document.querySelector(options.focus);
+        if (target) target.focus();
+      }
+      return;
+    }
+  }
+
   let html = "";
-  if (state.loading) html = loadingBlock("Loading lessons");
+  if (state.loading) html = loadingBlock(state.loadingText || "Loading lessons…");
   else if (state.bootError) {
     html = shell(`
       <p class="kicker">Cannot open the lessons</p>
@@ -3800,12 +4071,7 @@ function render(options = {}) {
     if (existingRight && newRight && existingRight.innerHTML !== newRight.innerHTML) {
       existingRight.innerHTML = newRight.innerHTML;
     }
-    const existingModal = root.querySelector("#signup-modal-host");
-    if (existingModal && newModal) {
-      if (existingModal.innerHTML !== newModal.innerHTML) {
-        existingModal.innerHTML = newModal.innerHTML;
-      }
-    }
+    patchModalHost(root.querySelector("#signup-modal-host"), newModal, options);
     existingMain.scrollTop = state.resetMainScroll ? 0 : prevScroll;
     state.resetMainScroll = false;
     initFluidCards(existingMain);
@@ -4052,7 +4318,7 @@ function onClick(event) {
     state.authMessage = null;
     state.showPassword = false;
     if (state.deleteState === "done") state.deleteState = "idle";
-    render({ focus: state.pendingOAuthUser ? "#auth-first-name" : "#auth-email" });
+    render({ modalOnly: true, focus: state.pendingOAuthUser ? "#auth-first-name" : "#auth-email" });
     return;
   }
   if (action === "open-signup") {
@@ -4061,30 +4327,33 @@ function onClick(event) {
     state.authMessage = null;
     state.showPassword = false;
     if (state.deleteState === "done") state.deleteState = "idle";
-    render({ focus: state.pendingOAuthUser ? "#auth-first-name" : "#first-name" });
+    render({ modalOnly: true, focus: state.pendingOAuthUser ? "#auth-first-name" : "#first-name" });
     return;
   }
   if (action === "close-signup") {
+    if (state.authBusy) return;
     state.signupOpen = false;
     state.authMessage = null;
-    render();
+    render({ modalOnly: true });
     return;
   }
   if (action === "close-signup-backdrop") {
-    if (event.target === el) {
+    if (event.target === el && !state.authBusy) {
       state.signupOpen = false;
       state.authMessage = null;
-      render();
+      render({ modalOnly: true });
     }
     return;
   }
   if (action === "auth-tab") {
+    if (state.authBusy) return;
     const next = el.dataset.mode || "signin";
     if (["signin", "signup", "forgot"].includes(next)) {
+      captureAuthDraft();
       state.authMode = next;
       state.authMessage = null;
       state.showPassword = false;
-      render({ focus: next === "signup" ? "#first-name" : (next === "forgot" ? "#auth-reset-email" : "#auth-email") });
+      render({ modalOnly: true, focus: next === "signup" ? "#first-name" : (next === "forgot" ? "#auth-reset-email" : "#auth-email") });
     }
     return;
   }
@@ -4106,14 +4375,38 @@ function onClick(event) {
     if (provider) void signInWithSocial(provider);
     return;
   }
-  if (action === "auth-magic") {
-    const form = el.closest("form");
-    const email = String(form?.querySelector("[name='email']")?.value || "").trim();
-    void sendMagicLink(email);
+  if (action === "auth-resend") {
+    void resendConfirmationEmail();
     return;
   }
   if (action === "sign-out") {
     void signOutAccount();
+    return;
+  }
+  if (action === "toggle-avatar-picker") {
+    state.avatarPickerOpen = !state.avatarPickerOpen;
+    state.avatarError = "";
+    render();
+    return;
+  }
+  if (action === "avatar-upload-trigger") {
+    const input = document.getElementById("avatar-file-input");
+    if (input) input.click();
+    return;
+  }
+  if (action === "set-avatar-mascot") {
+    const id = el.dataset.mascot || "";
+    if (id) saveProfileAvatar({ type: "mascot", value: id }, { toast: "Avatar updated!" });
+    return;
+  }
+  if (action === "set-avatar-google") {
+    if (state.account?.googleAvatar) {
+      saveProfileAvatar({ type: "url", value: state.account.googleAvatar }, { toast: "Google photo applied!" });
+    }
+    return;
+  }
+  if (action === "avatar-remove-photo") {
+    saveProfileAvatar({ type: "emblem", value: currentEmblem() }, { toast: "Profile photo removed" });
     return;
   }
   if (action === "dismiss-signup") {
@@ -4263,8 +4556,8 @@ function onClick(event) {
     return;
   }
   if (action === "set-emblem") {
-    try { localStorage.setItem("ilmalti.emblem", el.dataset.emblem || "sailboat"); } catch {}
-    render();
+    const em = el.dataset.emblem || "sailboat";
+    saveProfileAvatar({ type: "emblem", value: em }, { toast: "Emblem updated!" });
     return;
   }
   if (action === "sandbox-key") {
@@ -4408,8 +4701,11 @@ function onSubmit(event) {
 
 function onKeydown(event) {
   if (event.key === "Escape" && state.signupOpen) {
-    state.signupOpen = false;
-    render();
+    if (!state.authBusy) {
+      state.signupOpen = false;
+      state.authMessage = null;
+      render({ modalOnly: true });
+    }
     return;
   }
   if (event.metaKey || event.ctrlKey || event.altKey) return;
@@ -4549,18 +4845,46 @@ function writePendingProfile(profile) {
   } catch {}
 }
 
+function captureAuthDraft() {
+  const modal = document.getElementById("signup-modal-body");
+  if (!modal) return;
+  const first = modal.querySelector("[name='first_name']")?.value;
+  const last = modal.querySelector("[name='last_name']")?.value;
+  const email = modal.querySelector("[name='email']")?.value;
+  const gdpr = modal.querySelector("[name='gdpr']");
+  if (typeof first === "string") state.authDraft.firstName = first;
+  if (typeof last === "string") state.authDraft.lastName = last;
+  if (typeof email === "string") state.authDraft.email = email;
+  if (gdpr) state.authDraft.gdpr = gdpr.checked === true;
+}
+
 function setAccount(row, user) {
   if (!row?.gdpr_accepted) {
     state.account = null;
     return;
   }
+  const meta = user?.user_metadata || {};
+  const googleAvatar = meta.avatar_url || meta.picture || "";
   state.account = {
     id: row.id,
     firstName: row.first_name,
     lastName: row.last_name,
     email: row.email,
     provider: providerLabel(user),
+    googleAvatar: /^https:\/\//i.test(googleAvatar) ? googleAvatar : "",
   };
+  // Adopt cloud avatar or Google profile photo if this browser has no saved avatar for this account yet
+  try {
+    const key = avatarStorageKey(row.id);
+    if (!localStorage.getItem(key)) {
+      const cloudAv = meta.luzzu_avatar;
+      if (cloudAv && cloudAv.type && cloudAv.value) {
+        localStorage.setItem(key, JSON.stringify(cloudAv));
+      } else if (state.account.googleAvatar) {
+        localStorage.setItem(key, JSON.stringify({ type: "url", value: state.account.googleAvatar }));
+      }
+    }
+  } catch {}
 }
 
 async function syncRemoteToLocal(client, userId) {
@@ -4595,6 +4919,18 @@ async function syncRemoteToLocal(client, userId) {
 }
 
 async function ensureLearnerRow(client, user, profile) {
+  const { data: existing } = await client
+    .from("learners")
+    .select("id, first_name, last_name, email, gdpr_accepted")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (existing?.gdpr_accepted) {
+    setAccount(existing, user);
+    writePendingProfile(null);
+    return;
+  }
+
   const { error: profileError } = await client.from("learners").insert({
     id: user.id,
     first_name: profile.firstName,
@@ -4625,11 +4961,10 @@ async function restoreAccount() {
   state.pendingOAuthUser = null;
   const client = await cloud();
   if (!client) return;
-  void fetchAuthProviders().then(() => {
-    if (state.signupOpen || state.route.view === "progress") render();
-  });
+  // Prefetch enabled providers silently — never trigger an extra modal re-render!
+  void fetchAuthProviders();
 
-  // Handle OAuth / Magic Link error or return params cleanly before hash routing
+  // Handle OAuth / Email-Link error or return params cleanly before hash routing
   const searchParams = new URLSearchParams(window.location.search);
   const urlError = searchParams.get("error_description") || searchParams.get("error");
   const hadAuthCallback = searchParams.has("code") || searchParams.has("token_hash") || /[&#]access_token=/.test(window.location.hash || "");
@@ -4673,6 +5008,7 @@ async function restoreAccount() {
   if (!error && row?.gdpr_accepted) {
     setAccount(row, user);
     await syncRemoteToLocal(client, user.id);
+    if (hadAuthCallback) showToast(`Signed in as ${row.first_name}!`);
     return;
   }
 
@@ -4686,6 +5022,7 @@ async function restoreAccount() {
         email: user.email,
       });
       await syncRemoteToLocal(client, user.id);
+      if (hadAuthCallback) showToast(`Welcome, ${pending.firstName}!`);
       return;
     } catch {}
   }
@@ -4736,7 +5073,7 @@ function authError(error, providerName) {
     return `${label} sign-in isn't enabled yet in your Supabase project (Authentication → Providers). Turn it on there, or continue with email below.`;
   }
   if (/invalid login credentials/i.test(text)) {
-    return "Incorrect email or password. Try again, or use Forgot password / Email magic link.";
+    return "Incorrect email or password. Try again, or click Forgot password.";
   }
   if (/email not confirmed/i.test(text)) {
     return "Please check your inbox and confirm your email address before signing in.";
@@ -4765,12 +5102,14 @@ function recordError(error) {
 
 async function signInWithSocial(provider) {
   if (state.authBusy) return;
-  state.authBusy = provider;
+  captureAuthDraft();
+  const label = provider === "google" ? "Google" : provider;
+  state.authBusy = `Connecting to ${label}…`;
   state.authMessage = null;
-  render();
+  render({ modalOnly: true, loaderOnly: true });
   try {
     const providers = await fetchAuthProviders();
-    if (providers && providers[provider] !== true) {
+    if (providers && Object.keys(providers).length && providers[provider] !== true) {
       throw new Error("Unsupported provider: provider is not enabled");
     }
     const client = await cloud();
@@ -4788,10 +5127,11 @@ async function signInWithSocial(provider) {
       window.location.assign(data.url);
       return;
     }
+    throw new Error("Could not start Google sign-in.");
   } catch (error) {
     state.authBusy = "";
     state.authMessage = { tone: "error", text: authError(error, provider) };
-    render({ focus: "#record-status" });
+    render({ modalOnly: true, focus: "#record-status" });
   }
 }
 
@@ -4800,19 +5140,20 @@ async function signInWithEmail(form) {
   const fd = new FormData(form);
   const email = String(fd.get("email") || "").trim().slice(0, 120);
   const password = String(fd.get("password") || "");
+  state.authDraft.email = email;
   if (!validEmail(email)) {
     state.authMessage = { tone: "error", text: "Please enter a valid email address." };
-    render({ focus: "#record-status" });
+    render({ modalOnly: true, focus: "#auth-email" });
     return;
   }
   if (password.length < 6) {
     state.authMessage = { tone: "error", text: "Please enter your password (at least 6 characters)." };
-    render({ focus: "#record-status" });
+    render({ modalOnly: true, focus: "#auth-password" });
     return;
   }
-  state.authBusy = "email";
+  state.authBusy = "Signing you in…";
   state.authMessage = null;
-  render();
+  render({ modalOnly: true, loaderOnly: true });
   try {
     const client = await cloud();
     if (!client) throw new Error("Cloud account configuration is missing.");
@@ -4832,73 +5173,88 @@ async function signInWithEmail(form) {
       await syncRemoteToLocal(client, user.id);
       state.signupOpen = false;
       state.authMessage = null;
+      state.authBusy = "";
       state.deleteState = "idle";
+      state.authDraft = { firstName: "", lastName: "", email: "", gdpr: false };
       if (state.quiz?.finished && state.quiz.record?.mode === "ask") {
         void saveAttempt();
       }
-    } else {
-      const pending = readPendingProfile();
-      if (pending?.gdprAccepted && pending.firstName && pending.lastName && pending.email?.toLowerCase() === email.toLowerCase()) {
-        await ensureLearnerRow(client, user, { firstName: pending.firstName, lastName: pending.lastName, email });
-        await syncRemoteToLocal(client, user.id);
-        state.signupOpen = false;
-        state.authMessage = null;
-        state.deleteState = "idle";
-        if (state.quiz?.finished && state.quiz.record?.mode === "ask") {
-          void saveAttempt();
-        }
-      } else {
-        state.pendingOAuthUser = user;
-        state.authMode = "complete-oauth";
-        state.signupOpen = true;
-        state.authMessage = null;
-      }
+      render();
+      showToast(`Signed in as ${row.first_name}!`);
+      return;
     }
+
+    const pending = readPendingProfile();
+    if (pending?.gdprAccepted && pending.firstName && pending.lastName && pending.email?.toLowerCase() === email.toLowerCase()) {
+      await ensureLearnerRow(client, user, { firstName: pending.firstName, lastName: pending.lastName, email });
+      await syncRemoteToLocal(client, user.id);
+      state.signupOpen = false;
+      state.authMessage = null;
+      state.authBusy = "";
+      state.deleteState = "idle";
+      state.authDraft = { firstName: "", lastName: "", email: "", gdpr: false };
+      if (state.quiz?.finished && state.quiz.record?.mode === "ask") {
+        void saveAttempt();
+      }
+      render();
+      showToast(`Welcome, ${pending.firstName}!`);
+      return;
+    }
+
+    state.pendingOAuthUser = user;
+    state.authMode = "complete-oauth";
+    state.signupOpen = true;
+    state.authMessage = null;
+    state.authBusy = "";
+    render({ modalOnly: true, focus: "#auth-first-name" });
+    return;
   } catch (error) {
+    state.authBusy = "";
     state.authMessage = { tone: "error", text: authError(error) };
+    render({ modalOnly: true, focus: "#record-status" });
   }
-  state.authBusy = "";
-  render({ focus: state.authMessage ? "#record-status" : "" });
 }
 
-async function sendMagicLink(email) {
+async function resendConfirmationEmail() {
   if (state.authBusy) return;
+  const email = String(state.authDraft?.email || "").trim();
   if (!validEmail(email)) {
-    state.authMessage = { tone: "error", text: "Enter your email address above first, then click Email magic link." };
-    render({ focus: "#auth-email" });
+    state.authMessage = { tone: "error", text: "Please enter your email again to resend confirmation." };
+    render({ modalOnly: true, focus: "#record-status" });
     return;
   }
-  state.authBusy = "magic";
+  state.authBusy = "Resending confirmation email…";
   state.authMessage = null;
-  render();
+  render({ modalOnly: true, loaderOnly: true });
   try {
     const client = await cloud();
     if (!client) throw new Error("Cloud account configuration is missing.");
-    try { sessionStorage.setItem(AUTH_RETURN_HASH_KEY, window.location.hash || "#/"); } catch {}
-    const { error } = await client.auth.signInWithOtp({
+    const { error } = await client.auth.resend({
+      type: "signup",
       email,
       options: { emailRedirectTo: authRedirectUrl() },
     });
     if (error) throw error;
-    state.authMessage = { tone: "ok", text: `Magic sign-in link sent to ${email}. Open your inbox to sign in!` };
+    state.authMessage = { tone: "ok", text: `Confirmation email resent to ${email}.` };
   } catch (error) {
     state.authMessage = { tone: "error", text: authError(error) };
   }
   state.authBusy = "";
-  render({ focus: "#record-status" });
+  render({ modalOnly: true, focus: "#record-status" });
 }
 
 async function sendPasswordReset(form) {
   if (state.authBusy) return;
   const email = String(new FormData(form).get("email") || "").trim().slice(0, 120);
+  state.authDraft.email = email;
   if (!validEmail(email)) {
     state.authMessage = { tone: "error", text: "Please enter a valid email address." };
-    render({ focus: "#record-status" });
+    render({ modalOnly: true, focus: "#auth-reset-email" });
     return;
   }
-  state.authBusy = "forgot";
+  state.authBusy = "Sending reset link…";
   state.authMessage = null;
-  render();
+  render({ modalOnly: true, loaderOnly: true });
   try {
     const client = await cloud();
     if (!client) throw new Error("Cloud account configuration is missing.");
@@ -4909,7 +5265,7 @@ async function sendPasswordReset(form) {
     state.authMessage = { tone: "error", text: authError(error) };
   }
   state.authBusy = "";
-  render({ focus: "#record-status" });
+  render({ modalOnly: true, focus: "#record-status" });
 }
 
 async function updatePassword(form) {
@@ -4917,12 +5273,12 @@ async function updatePassword(form) {
   const password = String(new FormData(form).get("password") || "");
   if (password.length < 6) {
     state.authMessage = { tone: "error", text: "Choose a new password with at least 6 characters." };
-    render({ focus: "#record-status" });
+    render({ modalOnly: true, focus: "#auth-new-password" });
     return;
   }
-  state.authBusy = "reset";
+  state.authBusy = "Updating your password…";
   state.authMessage = null;
-  render();
+  render({ modalOnly: true, loaderOnly: true });
   try {
     const client = await cloud();
     if (!client) throw new Error("Cloud account configuration is missing.");
@@ -4931,12 +5287,16 @@ async function updatePassword(form) {
     state.authMode = "signin";
     state.signupOpen = false;
     state.authMessage = null;
+    state.authBusy = "";
     await restoreAccount();
+    render();
+    showToast("Password updated!");
+    return;
   } catch (error) {
+    state.authBusy = "";
     state.authMessage = { tone: "error", text: authError(error) };
+    render({ modalOnly: true, focus: "#record-status" });
   }
-  state.authBusy = "";
-  render({ focus: state.authMessage ? "#record-status" : "" });
 }
 
 async function completeOAuthProfile(form) {
@@ -4946,24 +5306,25 @@ async function completeOAuthProfile(form) {
   const firstName = personName(fd.get("first_name"));
   const lastName = personName(fd.get("last_name"));
   const email = String(fd.get("email") || state.pendingOAuthUser.email || "").trim().slice(0, 120);
-  if (!agreed) {
-    state.authMessage = { tone: "error", text: "Tick the privacy consent box before continuing." };
-    render({ focus: "#record-status" });
-    return;
-  }
+  state.authDraft = { firstName, lastName, email, gdpr: agreed };
   if (!firstName || !lastName) {
     state.authMessage = { tone: "error", text: "Please enter both your first name and last name." };
-    render({ focus: "#record-status" });
+    render({ modalOnly: true, focus: firstName ? "#auth-last-name" : "#auth-first-name" });
     return;
   }
   if (!validEmail(email)) {
     state.authMessage = { tone: "error", text: "Please enter a valid email address." };
-    render({ focus: "#record-status" });
+    render({ modalOnly: true, focus: "#auth-email" });
     return;
   }
-  state.authBusy = "complete";
+  if (!agreed) {
+    state.authMessage = { tone: "error", text: "Please tick the privacy consent box before continuing." };
+    render({ modalOnly: true, focus: "#record-status" });
+    return;
+  }
+  state.authBusy = "Saving your profile…";
   state.authMessage = null;
-  render();
+  render({ modalOnly: true, loaderOnly: true });
   try {
     const client = await cloud();
     if (!client) throw new Error("Cloud account configuration is missing.");
@@ -4973,14 +5334,27 @@ async function completeOAuthProfile(form) {
     state.signupOpen = false;
     state.authMode = "signin";
     state.deleteState = "idle";
+    state.authBusy = "";
+    state.authDraft = { firstName: "", lastName: "", email: "" };
+    render();
+    showToast(`Welcome, ${firstName}!`);
+    return;
   } catch (error) {
+    state.authBusy = "";
     state.authMessage = { tone: "error", text: authError(error) };
+    render({ modalOnly: true, focus: "#record-status" });
   }
-  state.authBusy = "";
-  render({ focus: state.authMessage ? "#record-status" : "" });
 }
 
 async function signOutAccount() {
+  if (state.authSigningOut) return;
+  state.authSigningOut = true;
+  if (state.signupOpen) {
+    state.authBusy = "Signing out…";
+    render({ modalOnly: true, loaderOnly: true });
+  } else {
+    render();
+  }
   try {
     const client = await cloud();
     if (client) await client.auth.signOut();
@@ -4991,8 +5365,10 @@ async function signOutAccount() {
   state.signupOpen = false;
   state.authMessage = null;
   state.authBusy = "";
+  state.authSigningOut = false;
   state.deleteState = "idle";
   render();
+  showToast("Signed out");
 }
 
 async function saveAttempt() {
@@ -5023,31 +5399,30 @@ async function createRecord(form, source) {
   const lastName = personName(fd.get("last_name"));
   const email = String(fd.get("email") || "").trim().slice(0, 120);
   const password = String(fd.get("password") || "");
-  const fail = (message) => {
+  state.authDraft = { firstName, lastName, email, gdpr: agreed };
+  const fail = (message, focusId = "#record-status") => {
     state.authMessage = { tone: "error", text: message };
-    if (source === "result" && state.quiz) state.quiz.record = { mode: "ask", error: message };
-    render({ focus: "#record-status" });
+    render({ modalOnly: true, focus: focusId });
   };
-  if (!agreed) {
-    fail("Tick the notice before creating an account.");
-    return;
-  }
   if (!firstName || !lastName) {
-    fail("Add a first name and a last name.");
+    fail("Please enter your first name and last name.", firstName ? "#last-name" : "#first-name");
     return;
   }
   if (!validEmail(email)) {
-    fail("Add a valid email address.");
+    fail("Please enter a valid email address.", "#record-email");
     return;
   }
   if (password.length < 6) {
-    fail("Choose a password with at least 6 characters.");
+    fail("Please choose a password with at least 6 characters.", "#record-password");
     return;
   }
-  state.authBusy = "email";
+  if (!agreed) {
+    fail("Please tick the privacy agreement box to create your account.");
+    return;
+  }
+  state.authBusy = "Creating your account…";
   state.authMessage = null;
-  if (source === "result" && state.quiz) state.quiz.record = { mode: "saving", error: "" };
-  render();
+  render({ modalOnly: true, loaderOnly: true });
   try {
     const client = await cloud();
     if (!client) throw new Error("Cloud account configuration is missing.");
@@ -5064,7 +5439,6 @@ async function createRecord(form, source) {
     const user = data?.user;
     if (!user) throw new Error("Account creation could not be completed.");
 
-    // Supabase returns empty identities array when email is already registered
     if (Array.isArray(user.identities) && user.identities.length === 0) {
       throw new Error("User already registered");
     }
@@ -5074,24 +5448,29 @@ async function createRecord(form, source) {
       state.deleteState = "idle";
       state.signupOpen = false;
       state.authMessage = null;
-      if (source === "result" && state.quiz) state.quiz.record = { mode: "saved", error: "" };
-    } else {
-      // Email confirmation required — store pending profile so first login completes learners row seamlessly
-      writePendingProfile({ firstName, lastName, email, gdprAccepted: true });
-      state.authMessage = {
-        tone: "ok",
-        text: `Check your inbox (${email}) and click the confirmation link to finish signing up!`,
-      };
-      if (source === "result" && state.quiz) state.quiz.record = { mode: "ask", error: "" };
+      state.authBusy = "";
+      state.authDraft = { firstName: "", lastName: "", email: "", gdpr: false };
+      if (state.quiz?.finished && state.quiz.record?.mode === "ask") {
+        state.quiz.record = { mode: "saved", error: "" };
+      }
+      render();
+      showToast(`Welcome, ${firstName}! Your account is ready.`);
+      return;
     }
+
+    // Email confirmation enabled in Supabase — save pending profile and show confirmation step
+    writePendingProfile({ firstName, lastName, email, gdprAccepted: true });
+    state.authMode = "confirm-email";
+    state.authMessage = null;
+    state.authBusy = "";
+    render({ modalOnly: true });
+    return;
   } catch (error) {
     if (!state.account) state.account = null;
-    const message = authError(error);
-    state.authMessage = { tone: "error", text: message };
-    if (source === "result" && state.quiz) state.quiz.record = { mode: "ask", error: message };
+    state.authBusy = "";
+    state.authMessage = { tone: "error", text: authError(error) };
+    render({ modalOnly: true, focus: "#record-status" });
   }
-  state.authBusy = "";
-  render({ focus: "#record-status" });
 }
 
 function recordPanel() {
@@ -5099,7 +5478,7 @@ function recordPanel() {
   const record = quiz?.record;
   if (!record || record.mode === "off") return "";
   if (record.mode === "saving") {
-    return `<section class="record"><p id="record-status" tabindex="-1">Saving this score to your record…</p></section>`;
+    return `<section class="record"><div class="inline-loader"><span class="spinner is-sm" aria-hidden="true"></span><span id="record-status" tabindex="-1">Saving this score to your record…</span></div></section>`;
   }
   if (record.mode === "saved") {
     const who = state.account ? `${state.account.firstName} ${state.account.lastName}` : "your record";
@@ -5108,12 +5487,19 @@ function recordPanel() {
   if (record.mode === "error") {
     return `<section class="record"><p id="record-status" tabindex="-1">${esc(record.error)}</p></section>`;
   }
-  if (record.mode === "closed" || state.signupOpen) return "";
+  if (record.mode === "closed") return "";
   return `
-    <section class="record">
-      <p class="kicker">Optional record</p>
-      <h2 class="record-title">Keep this score?</h2>
-      ${authPanelBodyHtml("result")}
+    <section class="record record-cta">
+      <div>
+        <p class="kicker">Save your progress</p>
+        <h2 class="record-title">Keep this score on your account?</h2>
+        <p class="meta">Sign in or create a free account to sync your progress across devices and view charts.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-action="open-signup">Sign up</button>
+        <button type="button" class="btn" data-action="open-signin">Sign in</button>
+        <button type="button" class="btn" data-action="record-close">Not now</button>
+      </div>
     </section>`;
 }
 
@@ -5133,30 +5519,38 @@ function recordStatusHtml() {
         </div>
       </div>`
     : `<div class="actions">
-        <button type="button" class="btn" data-action="sign-out">${icon("logOut", 15)}<span>Sign out</span></button>
-        <button type="button" class="btn" data-action="delete-ask">${state.deleteState === "working" ? "Removing…" : "Delete my record"}</button>
+        <button type="button" class="btn" data-action="sign-out" ${state.authSigningOut ? "disabled" : ""}>${state.authSigningOut ? `<span class="spinner is-sm" aria-hidden="true"></span><span>Signing out…</span>` : `${icon("logOut", 15)}<span>Sign out</span>`}</button>
+        <button type="button" class="btn" data-action="delete-ask" ${state.deleteState === "working" ? "disabled" : ""}>${state.deleteState === "working" ? `<span class="spinner is-sm" aria-hidden="true"></span><span>Removing…</span>` : "Delete my record"}</button>
       </div>
       ${typeof state.deleteState === "string" && !["idle", "confirm", "working", "done"].includes(state.deleteState) ? `<p class="form-note" id="record-status">${esc(state.deleteState)}</p>` : ""}`;
   return `
     <section class="record record-live">
-      <p class="kicker">Saved record${state.account.provider ? ` · ${esc(state.account.provider)}` : ""}</p>
-      <h2 class="record-title">${esc(state.account.firstName)} ${esc(state.account.lastName)}</h2>
-      <p class="meta">${esc(state.account.email)}</p>
+      <div class="record-live-head">
+        <span class="record-live-avatar" aria-hidden="true">${profileAvatarHtml(22)}</span>
+        <div>
+          <p class="kicker">Saved record${state.account.provider ? ` · ${esc(state.account.provider)}` : ""}</p>
+          <h2 class="record-title" style="margin:0.1rem 0 0.15rem;">${esc(state.account.firstName)} ${esc(state.account.lastName)}</h2>
+          <p class="meta" style="margin:0;">${esc(state.account.email)}</p>
+        </div>
+      </div>
       ${chart}
       ${remove}
     </section>`;
 }
 
 function progressRecordForm() {
-  if (!cloudConfig() || state.account || state.deleteState === "done" || state.signupOpen) return "";
-  const mode = state.authMode || "signin";
-  const heading = mode === "signup" ? "Sign up to save your progress" : (mode === "forgot" ? "Reset your password" : "Sign in to your account");
+  if (!cloudConfig() || state.account || state.deleteState === "done") return "";
   return `
-    <section class="record">
-      <p class="kicker">Track your progress</p>
-      <h2 class="record-title">${esc(heading)}</h2>
-      ${mode === "signup" ? `<p class="signup-modal-lede">If you want to keep track of your progress throughout the course of your learning, sign up.</p>` : ""}
-      ${authPanelBodyHtml("progress")}
+    <section class="record record-cta">
+      <div>
+        <p class="kicker">Sync across devices</p>
+        <h2 class="record-title">Save your progress with an account</h2>
+        <p class="meta">If you want to keep track of your progress throughout the course of your learning, sign up or sign in to sync your scores.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-action="open-signup">Sign up</button>
+        <button type="button" class="btn" data-action="open-signin">Sign in</button>
+      </div>
     </section>`;
 }
 
@@ -5234,6 +5628,10 @@ async function deleteRecord() {
 }
 
 async function boot() {
+  const sp = new URLSearchParams(window.location.search);
+  if (sp.has("code") || sp.has("token_hash") || /[&#]access_token=/.test(window.location.hash || "")) {
+    state.loadingText = "Completing sign-in…";
+  }
   render();
   try {
     const [indexResponse, configResponse, referenceResponse, glossaryResponse] = await Promise.all([
@@ -5282,6 +5680,12 @@ document.addEventListener("click", onClick);
 document.addEventListener("submit", onSubmit);
 document.addEventListener("keydown", onKeydown);
 document.addEventListener("change", (event) => {
+  if (event.target.id === "avatar-file-input") {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (file) void handleAvatarFileUpload(file);
+    return;
+  }
   if (event.target.name !== "gdpr") return;
   const button = event.target.form?.querySelector("[data-record-save]");
   if (button) button.disabled = !event.target.checked;
