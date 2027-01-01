@@ -53,6 +53,7 @@ const state = {
   authMessage: null,
   authDraft: { firstName: "", lastName: "", email: "", gdpr: false },
   authProviders: null,
+  isRecoverySession: false,
   showPassword: false,
   pendingOAuthUser: null,
   avatarPickerOpen: false,
@@ -1313,6 +1314,7 @@ function settingsHtml() {
                 <button type="button" class="btn btn-primary" data-action="open-signin">${icon("logIn", 16)}<span>Sign in</span></button>
                 <button type="button" class="btn" data-action="open-signup">${icon("user", 16)}<span>Sign up</span></button>
               </div>` : ""}
+            ${account && cloudConfig() && (!account.provider || account.provider === "Email") ? `<button type="button" class="btn" data-action="open-change-password">${icon("shield", 16)}<span>Change password</span></button>` : ""}
             ${account && cloudConfig() ? `<button type="button" class="btn" data-action="sign-out" ${state.authSigningOut ? "disabled" : ""}>${state.authSigningOut ? `<span class="spinner is-sm" aria-hidden="true"></span><span>Signing out…</span>` : `${icon("logOut", 16)}<span>Sign out</span>`}</button>` : ""}
             <a class="btn" href="#/progress">${icon("chart", 16)}<span>View progress charts</span></a>
             <button type="button" class="btn" data-action="export-json">${icon("download", 16)}<span>Export progress (JSON)</span></button>
@@ -1460,25 +1462,34 @@ function authPanelBodyHtml() {
             ${pwToggle}
           </div>
         </div>
+        <div class="record-field">
+          <label class="field-label" for="auth-confirm-password">Confirm new password</label>
+          <div class="pw-wrap">
+            <input id="auth-confirm-password" name="confirm_password" class="record-input" type="${pwType}" placeholder="Repeat your new password" minlength="6" maxlength="128" autocomplete="new-password" required>
+            ${pwToggle}
+          </div>
+        </div>
         ${authMessageHtml()}
         <div class="actions">
           <button class="btn btn-primary" type="submit" ${busy ? "disabled" : ""}>Update password</button>
-          <button class="btn" type="button" data-action="close-signup" ${busy ? "disabled" : ""}>Close</button>
+          <button class="btn" type="button" data-action="close-signup" ${busy ? "disabled" : ""}>Cancel</button>
         </div>
       </form>`;
   }
 
   if (mode === "forgot") {
+    const sent = state.authMessage?.tone === "ok";
     return `
       <form data-action="auth-forgot" autocomplete="on" novalidate>
-        <p class="signup-modal-lede">Enter your email address and we'll send you a link to reset your password.</p>
+        <p class="signup-modal-lede">Enter the email address on your Luzzu account and we'll send you a link to set a new password.</p>
         <div class="record-field">
           <label class="field-label" for="auth-reset-email">Email</label>
           <input id="auth-reset-email" name="email" class="record-input" type="email" value="${esc(draft.email)}" placeholder="you@example.com" maxlength="120" autocomplete="email" required>
         </div>
         ${authMessageHtml()}
+        ${sent ? `<p class="meta" style="margin-top:0.55rem;">Didn't see it? Check your Spam or Junk folder, then click the link inside to choose a new password.</p>` : ""}
         <div class="actions">
-          <button class="btn btn-primary" type="submit" ${busy ? "disabled" : ""}>Send reset link</button>
+          <button class="btn btn-primary" type="submit" ${busy ? "disabled" : ""}>${sent ? "Send link again" : "Send reset link"}</button>
           <button class="btn" type="button" data-action="auth-tab" data-mode="signin" ${busy ? "disabled" : ""}>Back to sign in</button>
         </div>
       </form>`;
@@ -4021,6 +4032,17 @@ function patchModalHost(existingModal, newModal, options = {}) {
   }
 }
 
+function scrollContentToTop(mainEl) {
+  const el = mainEl || document.querySelector(".dash-main");
+  if (el) {
+    try { el.scrollTo({ top: 0, behavior: "instant" }); } catch { el.scrollTop = 0; }
+    el.scrollTop = 0;
+  }
+  try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); } catch { window.scrollTo(0, 0); }
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
 function render(options = {}) {
   const root = document.getElementById("app");
   if (options.modalOnly) {
@@ -4053,6 +4075,8 @@ function render(options = {}) {
   else html = homeHtml();
 
   hideWordTooltip();
+  const shouldScrollTop = Boolean(state.resetMainScroll || options.scrollTop);
+  state.resetMainScroll = false;
   const existingFrame = root.querySelector(".dash-frame");
   const existingMain = existingFrame?.querySelector(".dash-main");
   const prevScroll = existingMain ? existingMain.scrollTop : 0;
@@ -4072,14 +4096,22 @@ function render(options = {}) {
       existingRight.innerHTML = newRight.innerHTML;
     }
     patchModalHost(root.querySelector("#signup-modal-host"), newModal, options);
-    existingMain.scrollTop = state.resetMainScroll ? 0 : prevScroll;
-    state.resetMainScroll = false;
+    if (shouldScrollTop) {
+      scrollContentToTop(existingMain);
+      requestAnimationFrame(() => scrollContentToTop(existingMain));
+    } else {
+      existingMain.scrollTop = prevScroll;
+    }
     initFluidCards(existingMain);
   } else {
     root.innerHTML = html;
     const nextMain = root.querySelector(".dash-main");
-    if (nextMain) nextMain.scrollTop = state.resetMainScroll ? 0 : prevScroll;
-    state.resetMainScroll = false;
+    if (shouldScrollTop) {
+      scrollContentToTop(nextMain);
+      requestAnimationFrame(() => scrollContentToTop(nextMain));
+    } else if (nextMain) {
+      nextMain.scrollTop = prevScroll;
+    }
     initFluidCards(nextMain);
   }
   setTitle();
@@ -4089,13 +4121,19 @@ function render(options = {}) {
   if (!options.focus) return;
   const target = document.querySelector(options.focus);
   if (!target) return;
-  target.focus();
-  if (options.scroll) target.scrollIntoView({ block: "center" });
+  try {
+    target.focus({ preventScroll: shouldScrollTop });
+  } catch {
+    target.focus();
+  }
+  if (options.scroll && !shouldScrollTop) target.scrollIntoView({ block: "center" });
 }
 
 function flipCard() {
   const flip = document.querySelector(".flip");
   if (!flip) return;
+  const deckEl = flip.closest(".card-deck-stack");
+  if (deckEl) deckEl.classList.remove("is-dealing-in", "is-sending-back", "is-sending-left");
   state.flipped = !state.flipped;
   flip.classList.toggle("is-flipped", state.flipped);
   flip.setAttribute("aria-pressed", String(state.flipped));
@@ -4222,7 +4260,7 @@ function nextItem() {
     quiz.percent = total ? Math.round((quiz.correct / total) * 100) : 0;
     quiz.stars = starsFor(quiz.percent);
     if (quiz.section === "mistakes") {
-      render({ focus: ".page-title", scroll: true });
+      render({ focus: ".page-title", scrollTop: true });
       return;
     }
     const completionXp = quiz.percent === 100 ? 25 : 15;
@@ -4230,11 +4268,11 @@ function nextItem() {
     awardXp(completionXp);
     quiz.saved = saveResult(state.lesson.lesson_id, quiz.section, quiz.percent);
     quiz.record = { mode: cloudConfig() ? (state.account ? "saving" : "ask") : "off", error: "" };
-    render({ focus: ".result-score", scroll: true });
+    render({ focus: ".result-score", scrollTop: true });
     if (quiz.record.mode === "saving") void saveAttempt();
     return;
   }
-  render({ focus: "#prompt", scroll: true });
+  render({ focus: "#prompt", scrollTop: true });
 }
 
 function rateCard(learning) {
@@ -4243,7 +4281,10 @@ function rateCard(learning) {
   if (!card) return;
   state.cardAnimating = true;
   const deckEl = document.querySelector(".card-deck-stack");
-  if (deckEl) deckEl.classList.add(learning ? "is-sending-left" : "is-sending-back");
+  if (deckEl) {
+    deckEl.classList.remove("is-dealing-in");
+    deckEl.classList.add(learning ? "is-sending-left" : "is-sending-back");
+  }
 
   window.setTimeout(() => {
     setWeak(state.lesson.lesson_id, card.maltese, learning);
@@ -4253,10 +4294,18 @@ function rateCard(learning) {
     state.cardIndex += 1;
     state.flipped = false;
     state.cardAnimating = false;
-    state.cardDealing = true;
-    if (state.cardIndex >= state.deck.length) markCardsReviewed(state.lesson.lesson_id);
-    render({ focus: "#card-status" });
+    const finishedDeck = state.cardIndex >= state.deck.length;
+    state.cardDealing = !finishedDeck;
+    if (finishedDeck) markCardsReviewed(state.lesson.lesson_id);
+    render({ focus: "#card-status", scrollTop: finishedDeck });
     state.cardDealing = false;
+    if (!finishedDeck) {
+      const nextDeck = document.querySelector(".card-deck-stack.is-dealing-in");
+      const nextFlip = nextDeck?.querySelector(".flip");
+      const clearDeal = () => nextDeck?.classList.remove("is-dealing-in");
+      if (nextFlip) nextFlip.addEventListener("animationend", clearDeal, { once: true });
+      window.setTimeout(clearDeal, 420);
+    }
   }, 210);
 }
 
@@ -4330,9 +4379,18 @@ function onClick(event) {
     render({ modalOnly: true, focus: state.pendingOAuthUser ? "#auth-first-name" : "#first-name" });
     return;
   }
+  if (action === "open-change-password") {
+    state.authMode = "reset-password";
+    state.signupOpen = true;
+    state.authMessage = null;
+    state.showPassword = false;
+    render({ modalOnly: true, focus: "#auth-new-password" });
+    return;
+  }
   if (action === "close-signup") {
     if (state.authBusy) return;
     state.signupOpen = false;
+    state.isRecoverySession = false;
     state.authMessage = null;
     render({ modalOnly: true });
     return;
@@ -4340,6 +4398,7 @@ function onClick(event) {
   if (action === "close-signup-backdrop") {
     if (event.target === el && !state.authBusy) {
       state.signupOpen = false;
+      state.isRecoverySession = false;
       state.authMessage = null;
       render({ modalOnly: true });
     }
@@ -4452,6 +4511,7 @@ function onClick(event) {
   }
   if (action === "learn-finish") {
     if (state.lesson?.lesson_id) markLearnDone(state.lesson.lesson_id);
+    state.resetMainScroll = true;
     const nextHref = el.dataset.next || `#/lesson/${state.lesson?.lesson_id || 1}/cards`;
     location.hash = nextHref;
     return;
@@ -4621,6 +4681,7 @@ function onClick(event) {
         q.picked = null;
         q.checked = false;
         q.note = "";
+        state.resetMainScroll = true;
         render();
       }
     }
@@ -4782,7 +4843,7 @@ async function cloud() {
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: true,
-        flowType: "pkce",
+        flowType: "implicit",
         storageKey: "mh.auth",
       },
     });
@@ -4791,14 +4852,34 @@ async function cloud() {
     authListenerBound = true;
     supabaseClient.auth.onAuthStateChange((event) => {
       if (event === "PASSWORD_RECOVERY") {
+        state.isRecoverySession = true;
         state.authMode = "reset-password";
         state.signupOpen = true;
         state.authMessage = null;
-        render({ focus: "#auth-new-password" });
+        if (!state.loading) render({ modalOnly: true, focus: "#auth-new-password" });
       }
     });
   }
   return supabaseClient;
+}
+
+function parseAuthUrlParams() {
+  const search = new URLSearchParams(window.location.search || "");
+  const rawHash = (window.location.hash || "").replace(/^#/, "");
+  const hashIsAuth = /^(access_token|refresh_token|error|error_code|error_description|type|token_hash|code)=/.test(rawHash)
+    || /[&](access_token|error_description|type)=/.test(rawHash);
+  const hash = hashIsAuth ? new URLSearchParams(rawHash) : new URLSearchParams();
+  const get = (k) => search.get(k) || hash.get(k) || "";
+  return {
+    code: get("code"),
+    tokenHash: get("token_hash"),
+    type: get("type"),
+    accessToken: get("access_token"),
+    error: get("error"),
+    errorCode: get("error_code"),
+    errorDescription: get("error_description"),
+    hasCallback: Boolean(get("code") || get("token_hash") || get("access_token") || hashIsAuth),
+  };
 }
 
 function personName(value) {
@@ -4955,7 +5036,9 @@ async function ensureLearnerRow(client, user, profile) {
   writePendingProfile(null);
 }
 
-async function restoreAccount() {
+async function restoreAccount(prefetchedAuthUrl) {
+  // Capture URL auth params BEFORE cloud() / Supabase initialize() can strip window.location.hash!
+  const authUrl = prefetchedAuthUrl || parseAuthUrlParams();
   state.account = null;
   state.remoteScores = null;
   state.pendingOAuthUser = null;
@@ -4964,36 +5047,79 @@ async function restoreAccount() {
   // Prefetch enabled providers silently — never trigger an extra modal re-render!
   void fetchAuthProviders();
 
-  // Handle OAuth / Email-Link error or return params cleanly before hash routing
-  const searchParams = new URLSearchParams(window.location.search);
-  const urlError = searchParams.get("error_description") || searchParams.get("error");
-  const hadAuthCallback = searchParams.has("code") || searchParams.has("token_hash") || /[&#]access_token=/.test(window.location.hash || "");
-  const isRecovery = searchParams.get("type") === "recovery" || /[&#]type=recovery/.test(window.location.hash || "");
+  const isRecovery = authUrl.type === "recovery" || state.isRecoverySession;
+  if (isRecovery) state.isRecoverySession = true;
 
-  if (urlError) {
-    const cleanHash = (() => { try { return sessionStorage.getItem(AUTH_RETURN_HASH_KEY) || "#/"; } catch { return "#/"; } })();
-    try { history.replaceState(null, "", `${window.location.pathname}${cleanHash}`); } catch {}
-    state.authMode = "signin";
+  const cleanAuthUrl = () => {
+    let returnHash = window.location.hash;
+    if (!returnHash || !returnHash.startsWith("#/")) {
+      try { returnHash = sessionStorage.getItem(AUTH_RETURN_HASH_KEY) || "#/"; } catch { returnHash = "#/"; }
+    }
+    try { sessionStorage.removeItem(AUTH_RETURN_HASH_KEY); } catch {}
+    try { history.replaceState(null, "", `${window.location.pathname}${returnHash}`); } catch {}
+  };
+
+  if (authUrl.error || authUrl.errorDescription) {
+    cleanAuthUrl();
+    const expired = authUrl.errorCode === "otp_expired" || /expired|invalid/i.test(authUrl.errorDescription || authUrl.error);
+    state.isRecoverySession = false;
+    state.authMode = expired ? "forgot" : "signin";
     state.signupOpen = true;
-    state.authMessage = { tone: "error", text: authError({ message: urlError }) };
+    state.authMessage = {
+      tone: "error",
+      text: expired
+        ? "That link has expired or was already used. Enter your email below to request a fresh reset link."
+        : authError({ message: authUrl.errorDescription || authUrl.error }),
+    };
     return;
+  }
+
+  // Explicitly support token_hash (?token_hash=...&type=recovery|signup) and PKCE ?code=... links
+  let callbackError = null;
+  if (authUrl.tokenHash && authUrl.type) {
+    try {
+      const { error } = await client.auth.verifyOtp({
+        token_hash: authUrl.tokenHash,
+        type: authUrl.type,
+      });
+      if (error) callbackError = error;
+    } catch (e) {
+      callbackError = e;
+    }
+  } else if (authUrl.code) {
+    try {
+      const { data: existing } = await client.auth.getSession();
+      if (!existing?.session) {
+        const { error } = await client.auth.exchangeCodeForSession(authUrl.code);
+        if (error) callbackError = error;
+      }
+    } catch (e) {
+      callbackError = e;
+    }
   }
 
   const { data } = await client.auth.getSession();
   const user = data?.session?.user;
 
-  if (hadAuthCallback) {
-    let returnHash = window.location.hash;
-    if (!returnHash || /access_token=|error=/.test(returnHash)) {
-      try { returnHash = sessionStorage.getItem(AUTH_RETURN_HASH_KEY) || "#/"; } catch { returnHash = "#/"; }
+  if (authUrl.hasCallback) cleanAuthUrl();
+
+  if (!user) {
+    if (callbackError || isRecovery) {
+      state.isRecoverySession = false;
+      state.authMode = "forgot";
+      state.signupOpen = true;
+      state.authMessage = {
+        tone: "error",
+        text: /verifier/i.test(String(callbackError?.message || ""))
+          ? "Please open the reset link in the same browser you requested it from, or request a fresh link below."
+          : authError(callbackError || { message: "That password reset link is invalid or expired. Request a new one below." }),
+      };
     }
-    try { sessionStorage.removeItem(AUTH_RETURN_HASH_KEY); } catch {}
-    try { history.replaceState(null, "", `${window.location.pathname}${returnHash}`); } catch {}
+    return;
   }
 
-  if (!user) return;
-
-  if (isRecovery) {
+  const recoveryActive = isRecovery || state.isRecoverySession;
+  if (recoveryActive) {
     state.authMode = "reset-password";
     state.signupOpen = true;
     state.authMessage = null;
@@ -5008,7 +5134,7 @@ async function restoreAccount() {
   if (!error && row?.gdpr_accepted) {
     setAccount(row, user);
     await syncRemoteToLocal(client, user.id);
-    if (hadAuthCallback) showToast(`Signed in as ${row.first_name}!`);
+    if (authUrl.hasCallback && !recoveryActive) showToast(`Signed in as ${row.first_name}!`);
     return;
   }
 
@@ -5022,7 +5148,7 @@ async function restoreAccount() {
         email: user.email,
       });
       await syncRemoteToLocal(client, user.id);
-      if (hadAuthCallback) showToast(`Welcome, ${pending.firstName}!`);
+      if (authUrl.hasCallback && !recoveryActive) showToast(`Welcome, ${pending.firstName}!`);
       return;
     } catch {}
   }
@@ -5033,11 +5159,13 @@ async function restoreAccount() {
     return;
   }
 
-  // First-time social or email-link user without a learners row yet: prompt 1-step profile + GDPR confirmation
-  state.pendingOAuthUser = user;
-  state.authMode = "complete-oauth";
-  state.signupOpen = true;
-  state.authMessage = null;
+  // If this is a password reset session, stay in reset-password mode first; otherwise prompt profile completion
+  if (!recoveryActive) {
+    state.pendingOAuthUser = user;
+    state.authMode = "complete-oauth";
+    state.signupOpen = true;
+    state.authMessage = null;
+  }
 }
 
 function lessonTitleFor(id) {
@@ -5270,10 +5398,17 @@ async function sendPasswordReset(form) {
 
 async function updatePassword(form) {
   if (state.authBusy) return;
-  const password = String(new FormData(form).get("password") || "");
+  const fd = new FormData(form);
+  const password = String(fd.get("password") || "");
+  const confirm = String(fd.get("confirm_password") || "");
   if (password.length < 6) {
     state.authMessage = { tone: "error", text: "Choose a new password with at least 6 characters." };
     render({ modalOnly: true, focus: "#auth-new-password" });
+    return;
+  }
+  if (password !== confirm) {
+    state.authMessage = { tone: "error", text: "Passwords do not match. Please type the same password in both fields." };
+    render({ modalOnly: true, focus: "#auth-confirm-password" });
     return;
   }
   state.authBusy = "Updating your password…";
@@ -5284,6 +5419,7 @@ async function updatePassword(form) {
     if (!client) throw new Error("Cloud account configuration is missing.");
     const { error } = await client.auth.updateUser({ password });
     if (error) throw error;
+    state.isRecoverySession = false;
     state.authMode = "signin";
     state.signupOpen = false;
     state.authMessage = null;
@@ -5628,8 +5764,10 @@ async function deleteRecord() {
 }
 
 async function boot() {
-  const sp = new URLSearchParams(window.location.search);
-  if (sp.has("code") || sp.has("token_hash") || /[&#]access_token=/.test(window.location.hash || "")) {
+  const authUrl = parseAuthUrlParams();
+  if (authUrl.type === "recovery") {
+    state.loadingText = "Opening password reset…";
+  } else if (authUrl.hasCallback) {
     state.loadingText = "Completing sign-in…";
   }
   render();
@@ -5644,7 +5782,7 @@ async function boot() {
     if (!indexResponse.ok) throw new Error("index");
     state.index = await indexResponse.json();
     state.config = configResponse.ok ? await configResponse.json() : { leaderboardUrl: "", supabaseUrl: "", supabaseAnonKey: "" };
-    await restoreAccount();
+    await restoreAccount(authUrl);
     if (referenceResponse.ok) {
       try {
         const data = await referenceResponse.json();
@@ -5718,6 +5856,11 @@ document.addEventListener("input", (event) => {
 });
 window.addEventListener("hashchange", () => {
   closeLetterPopover();
+  const authUrl = parseAuthUrlParams();
+  if (authUrl.hasCallback || authUrl.error) {
+    void restoreAccount().then(() => render());
+    return;
+  }
   if (state.index) void syncRoute();
 });
 
