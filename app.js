@@ -54,6 +54,13 @@ const state = {
   authDraft: { firstName: "", lastName: "", email: "", gdpr: false },
   authProviders: null,
   isRecoverySession: false,
+  mfaEnrolled: false,
+  mfaFactorId: "",
+  mfaBusy: "",
+  mfaError: "",
+  mfaEnrollData: null,
+  mfaChallengeFactorId: "",
+  turnstileToken: "",
   showPassword: false,
   pendingOAuthUser: null,
   avatarPickerOpen: false,
@@ -528,6 +535,7 @@ function parseHash() {
     .filter(Boolean);
   if (parts[0] === "progress") return { view: "progress" };
   if (parts[0] === "settings") return { view: "settings" };
+  if (parts[0] === "admin") return { view: "admin" };
   if (parts[0] === "mistakes") return { view: "mistakes" };
   if (parts[0] === "play") {
     return {
@@ -701,6 +709,7 @@ async function syncRoute() {
 
   if (token !== routeToken) return;
   if (route.view === "progress" && state.account && state.remoteScores == null) void loadRemoteScores();
+  if (route.view === "admin" && state.account?.role === "admin") window.LuzzuAdmin?.ensureLoaded();
   if (route.view === "mistakes" && changed) {
     const items = loadGamify().mistakes.map((m) => ({
       ...m,
@@ -743,6 +752,10 @@ function setTitle() {
   }
   if (state.route.view === "settings") {
     document.title = "Account & Settings · Luzzu";
+    return;
+  }
+  if (state.route.view === "admin") {
+    document.title = "Admin Dashboard · Luzzu";
     return;
   }
   if (state.route.view === "reference") {
@@ -943,6 +956,9 @@ function saveProfileAvatar(next, { syncCloud = true, toast = "" } = {}) {
       if (client) return client.auth.updateUser({ data: { luzzu_avatar: next } }).catch(() => null);
     });
   }
+  if (state.account) {
+    void logSecurityEvent("profile_avatar_updated", "info", state.account.email, { avatar_type: next.type });
+  }
   if (toast) showToast(toast);
   render();
   return true;
@@ -1066,6 +1082,7 @@ function dashLeftNavHtml(activeView) {
         ${item("#/play", "play", "gamepad", "Play")}
         ${item("#/reference", "reference", "bookOpen", "Reference")}
         ${item("#/progress", "progress", "chart", "Progress")}
+        ${account?.role === "admin" ? item("#/admin", "admin", "shield", "Admin") : ""}
       </nav>
       <div class="dash-nav-foot">
         <a class="nav-profile" href="#/settings"${activeView === "settings" ? ' aria-current="page"' : ""}>
@@ -1305,7 +1322,7 @@ function settingsHtml() {
           <p class="kicker">Kont u Privatezza</p>
           <h2 class="dash-card-title">Account & Privacy</h2>
           <div class="set-identity-box">
-            <strong>${account ? `Cloud Account Connected${account.provider ? ` · ${esc(account.provider)}` : ""}` : "Local-First Identity Active"}</strong>
+            <strong>${account ? `Cloud Account Connected${account.provider ? ` · ${esc(account.provider)}` : ""}${account.role === "admin" ? " · Admin" : ""}` : "Local-First Identity Active"}</strong>
             <p class="meta">${esc(email)}</p>
           </div>
           <div class="set-actions-col">
@@ -1314,13 +1331,56 @@ function settingsHtml() {
                 <button type="button" class="btn btn-primary" data-action="open-signin">${icon("logIn", 16)}<span>Sign in</span></button>
                 <button type="button" class="btn" data-action="open-signup">${icon("user", 16)}<span>Sign up</span></button>
               </div>` : ""}
+            ${account?.role === "admin" ? `<a class="btn btn-primary" href="#/admin">${icon("shield", 16)}<span>Open Admin Dashboard</span></a>` : ""}
             ${account && cloudConfig() && (!account.provider || account.provider === "Email") ? `<button type="button" class="btn" data-action="open-change-password">${icon("shield", 16)}<span>Change password</span></button>` : ""}
             ${account && cloudConfig() ? `<button type="button" class="btn" data-action="sign-out" ${state.authSigningOut ? "disabled" : ""}>${state.authSigningOut ? `<span class="spinner is-sm" aria-hidden="true"></span><span>Signing out…</span>` : `${icon("logOut", 16)}<span>Sign out</span>`}</button>` : ""}
             <a class="btn" href="#/progress">${icon("chart", 16)}<span>View progress charts</span></a>
             <button type="button" class="btn" data-action="export-json">${icon("download", 16)}<span>Export progress (JSON)</span></button>
             <button type="button" class="btn set-danger-btn" data-action="reset-local">${icon("rotate", 16)}<span>Reset course progress</span></button>
+            ${account && cloudConfig() ? `<button type="button" class="btn set-danger-btn" data-action="open-delete-account">${icon("trash", 16)}<span>Delete &amp; archive my account</span></button>` : ""}
           </div>
         </div>
+
+        ${account && cloudConfig() ? `
+        <div class="dash-card">
+          <p class="kicker">Sigurtà · Security</p>
+          <h2 class="dash-card-title">Two-Factor Authentication (2FA)</h2>
+          <p class="meta" style="margin-bottom:0.85rem;">Protect your account against password leaks and automated login attacks with an authenticator app (Google Authenticator, Apple Passwords, 1Password).</p>
+          ${state.mfaEnrollData ? `
+            <div class="mfa-setup-box">
+              <p class="meta" style="margin-bottom:0.6rem;"><strong>Step 1:</strong> Scan this QR code in your authenticator app (or copy the secret key below).</p>
+              <div class="mfa-qr-wrap"><img src="${esc(state.mfaEnrollData.qrCode)}" alt="2FA QR Code"></div>
+              <p class="mfa-secret"><span>Secret key:</span> <code>${esc(state.mfaEnrollData.secret)}</code></p>
+              <form data-action="mfa-confirm-enroll" novalidate>
+                <div class="record-field">
+                  <label class="field-label" for="mfa-enroll-code">Step 2: Enter 6-digit code</label>
+                  <input id="mfa-enroll-code" name="code" class="record-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="123456" autocomplete="one-time-code" required>
+                </div>
+                ${state.mfaError ? `<p class="form-note">${esc(state.mfaError)}</p>` : ""}
+                <div class="actions">
+                  <button type="submit" class="btn btn-primary" ${state.mfaBusy ? "disabled" : ""}>${state.mfaBusy ? `<span class="spinner is-sm is-light" aria-hidden="true"></span><span>Verifying…</span>` : "Verify & enable 2FA"}</button>
+                  <button type="button" class="btn" data-action="mfa-cancel-enroll" ${state.mfaBusy ? "disabled" : ""}>Cancel</button>
+                </div>
+              </form>
+            </div>
+          ` : state.mfaEnrolled ? `
+            <div class="mfa-active-row">
+              <span class="admin-pill is-mfa">${icon("shield", 12)} 2FA Active</span>
+              <span class="meta">Authenticator app verified</span>
+            </div>
+            ${state.mfaError ? `<p class="form-note">${esc(state.mfaError)}</p>` : ""}
+            <div class="actions" style="margin-top:0.75rem;">
+              <button type="button" class="btn set-danger-btn" data-action="mfa-disable" ${state.mfaBusy ? "disabled" : ""}>
+                ${state.mfaBusy ? `<span class="spinner is-sm" aria-hidden="true"></span><span>Disabling…</span>` : "Disable 2FA"}
+              </button>
+            </div>
+          ` : `
+            ${state.mfaError ? `<p class="form-note">${esc(state.mfaError)}</p>` : ""}
+            <button type="button" class="btn btn-primary" data-action="mfa-start-enroll" ${state.mfaBusy ? "disabled" : ""}>
+              ${state.mfaBusy ? `<span class="spinner is-sm is-light" aria-hidden="true"></span><span>Setting up…</span>` : `${icon("shield", 15)}<span>Enable 2-Step Verification</span>`}
+            </button>
+          `}
+        </div>` : ""}
       </div>
     </div>`);
 }
@@ -1477,6 +1537,54 @@ function authPanelBodyHtml() {
       </form>`;
   }
 
+  if (mode === "mfa-verify") {
+    return `
+      <form data-action="auth-mfa-verify" autocomplete="one-time-code" novalidate>
+        <p class="signup-modal-lede">Enter the 6-digit verification code from your authenticator app to finish signing in.</p>
+        <div class="record-field">
+          <label class="field-label" for="auth-mfa-code">6-digit code</label>
+          <input id="auth-mfa-code" name="code" class="record-input mfa-code-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="123456" autocomplete="one-time-code" required>
+        </div>
+        ${authMessageHtml()}
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" ${busy ? "disabled" : ""}>Verify &amp; sign in</button>
+          <button class="btn" type="button" data-action="sign-out" ${busy ? "disabled" : ""}>Cancel</button>
+        </div>
+      </form>`;
+  }
+
+  if (mode === "delete-account" && state.account) {
+    return `
+      <form data-action="auth-delete-account" novalidate>
+        <div class="record-notice is-warn-box">
+          <span class="record-shield" aria-hidden="true">${icon("trash", 18)}</span>
+          <div>
+            <p>Deleting your account (<strong>${esc(state.account.email)}</strong>) removes it from the active learner list and creates a private <strong>archive snapshot</strong> of your profile and scores.</p>
+            <p class="meta">You will be signed out immediately. Local progress saved in this browser stays untouched unless you clear it.</p>
+          </div>
+        </div>
+        <div class="record-field">
+          <label class="field-label" for="delete-reason">Reason for leaving (optional)</label>
+          <select id="delete-reason" name="reason" class="record-input">
+            <option value="user_requested">Prefer not to say</option>
+            <option value="finished_course">Finished the Maltese course</option>
+            <option value="switching_account">Switching to a different email</option>
+            <option value="privacy_request">Privacy / data cleanup</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <label class="consent">
+          <input name="confirm_delete" type="checkbox" value="yes">
+          <span>I understand my active account will be archived and I will be signed out.</span>
+        </label>
+        ${authMessageHtml()}
+        <div class="actions">
+          <button class="btn set-danger-btn is-solid" type="submit" ${busy ? "disabled" : ""}>Delete &amp; archive account</button>
+          <button class="btn" type="button" data-action="close-signup" ${busy ? "disabled" : ""}>Keep my account</button>
+        </div>
+      </form>`;
+  }
+
   if (mode === "forgot") {
     const sent = state.authMessage?.tone === "ok";
     return `
@@ -1486,6 +1594,7 @@ function authPanelBodyHtml() {
           <label class="field-label" for="auth-reset-email">Email</label>
           <input id="auth-reset-email" name="email" class="record-input" type="email" value="${esc(draft.email)}" placeholder="you@example.com" maxlength="120" autocomplete="email" required>
         </div>
+        ${turnstileSlotHtml()}
         ${authMessageHtml()}
         ${sent ? `<p class="meta" style="margin-top:0.55rem;">Didn't see it? Check your Spam or Junk folder, then click the link inside to choose a new password.</p>` : ""}
         <div class="actions">
@@ -1519,6 +1628,7 @@ function authPanelBodyHtml() {
             ${pwToggle}
           </div>
         </div>
+        ${turnstileSlotHtml()}
         ${authMessageHtml()}
         <button class="btn btn-primary auth-submit-full" type="submit" ${busy ? "disabled" : ""}>Sign in</button>
       </form>
@@ -1547,7 +1657,7 @@ function authPanelBodyHtml() {
       <div class="record-field">
         <label class="field-label" for="record-password">Password</label>
         <div class="pw-wrap">
-          <input id="record-password" name="password" class="record-input" type="${pwType}" placeholder="At least 6 characters" minlength="6" maxlength="128" autocomplete="new-password" required>
+          <input id="record-password" name="password" class="record-input" type="${pwType}" placeholder="At least 8 characters" minlength="8" maxlength="128" autocomplete="new-password" required>
           ${pwToggle}
         </div>
       </div>
@@ -1555,11 +1665,17 @@ function authPanelBodyHtml() {
         <input name="gdpr" type="checkbox" value="yes"${draft.gdpr ? " checked" : ""}>
         <span>I agree. Keep my name, email, and scores only to track my progress (never shared or used for marketing).</span>
       </label>
+      ${turnstileSlotHtml()}
       ${authMessageHtml()}
       <button class="btn btn-primary auth-submit-full" type="submit" ${busy ? "disabled" : ""}>Create account</button>
     </form>
     ${googleButtonHtml("Continue with Google")}
     <p class="auth-switch-foot">Already have an account? <button type="button" class="auth-text-link" data-action="auth-tab" data-mode="signin">Sign in</button></p>`;
+}
+
+function turnstileSlotHtml() {
+  if (!String(state.config?.turnstileSiteKey || "").trim()) return "";
+  return `<div id="auth-turnstile" class="turnstile-slot"></div>`;
 }
 
 function authModalMeta() {
@@ -1571,12 +1687,15 @@ function authModalMeta() {
     forgot: ["Account recovery", "Reset your password"],
     "complete-oauth": ["Almost there", "Complete your profile"],
     "reset-password": ["Account recovery", "Set a new password"],
+    "mfa-verify": ["Two-step verification", "Enter authenticator code"],
+    "delete-account": ["Archive & delete", "Delete your account?"],
   };
   return titles[mode] || titles.signin;
 }
 
 function signupModalHtml() {
-  if (!state.signupOpen || !cloudConfig() || (state.account && state.authMode !== "reset-password")) return "";
+  const allowWhileSignedIn = state.authMode === "reset-password" || state.authMode === "delete-account";
+  if (!state.signupOpen || !cloudConfig() || (state.account && !allowWhileSignedIn)) return "";
   const [kicker, heading] = authModalMeta();
   return `
     <div class="signup-modal-backdrop" data-action="close-signup-backdrop" role="dialog" aria-modal="true" aria-labelledby="signup-modal-title">
@@ -3966,6 +4085,16 @@ function syncPersistentNav(navEl) {
     progress: "#/progress",
   };
 
+  const menuEl = navEl.querySelector(".dash-menu");
+  if (menuEl) {
+    const existingAdmin = menuEl.querySelector('a[href="#/admin"]');
+    if (account?.role === "admin" && !existingAdmin) {
+      menuEl.insertAdjacentHTML("beforeend", `<a href="#/admin">${icon("shield", 18)}<span>Admin</span></a>`);
+    } else if (account?.role !== "admin" && existingAdmin) {
+      existingAdmin.remove();
+    }
+  }
+
   navEl.querySelectorAll(".dash-menu a").forEach((a) => {
     const href = a.getAttribute("href") || "";
     let v = "home";
@@ -3973,6 +4102,7 @@ function syncPersistentNav(navEl) {
     else if (href.startsWith("#/play")) v = "play";
     else if (href.startsWith("#/reference")) v = "reference";
     else if (href.startsWith("#/progress")) v = "progress";
+    else if (href.startsWith("#/admin")) v = "admin";
     if (v === "lesson") a.setAttribute("href", quickHref);
     if (v === view) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -4055,6 +4185,7 @@ function render(options = {}) {
         const target = document.querySelector(options.focus);
         if (target) target.focus();
       }
+      mountTurnstileIfNeeded();
       return;
     }
   }
@@ -4068,6 +4199,7 @@ function render(options = {}) {
       <p class="lede">Open this app through a local server or a hosted link. Opening the file directly blocks the lesson files.</p>`);
   } else if (state.route.view === "progress") html = progressHtml();
   else if (state.route.view === "settings") html = settingsHtml();
+  else if (state.route.view === "admin") html = window.LuzzuAdmin ? window.LuzzuAdmin.renderView() : homeHtml();
   else if (state.route.view === "mistakes") html = mistakesHtml();
   else if (state.route.view === "play") html = window.LuzzuGames ? window.LuzzuGames.renderView() : homeHtml();
   else if (state.route.view === "reference") html = referenceHtml();
@@ -4115,6 +4247,7 @@ function render(options = {}) {
     initFluidCards(nextMain);
   }
   setTitle();
+  mountTurnstileIfNeeded();
   if (state.route.view === "reference" && state.route.anchor) {
     document.getElementById(`ref-${state.route.anchor}`)?.scrollIntoView({ block: "start" });
   }
@@ -4359,6 +4492,28 @@ function onClick(event) {
     return;
   }
   if (action.startsWith("game-") && window.LuzzuGames?.handleAction(action, el)) {
+    return;
+  }
+  if (action.startsWith("admin-") && window.LuzzuAdmin?.handleAction(action, el, event)) {
+    return;
+  }
+  if (action === "open-delete-account") {
+    state.authMode = "delete-account";
+    state.signupOpen = true;
+    state.authMessage = null;
+    render({ modalOnly: true });
+    return;
+  }
+  if (action === "mfa-start-enroll") {
+    void startMfaEnroll();
+    return;
+  }
+  if (action === "mfa-cancel-enroll") {
+    void cancelMfaEnroll();
+    return;
+  }
+  if (action === "mfa-disable") {
+    void disableMfa();
     return;
   }
   if (action === "open-signin") {
@@ -4722,8 +4877,10 @@ function onClick(event) {
     return;
   }
   if (action === "delete-ask") {
-    state.deleteState = "confirm";
-    render();
+    state.authMode = "delete-account";
+    state.signupOpen = true;
+    state.authMessage = null;
+    render({ modalOnly: true });
     return;
   }
   if (action === "delete-cancel") {
@@ -4751,16 +4908,27 @@ function onSubmit(event) {
     checkText(new FormData(form).get("answer"));
     return;
   }
+  if (form.dataset.action.startsWith("admin-") && window.LuzzuAdmin?.handleSubmit(form)) {
+    return;
+  }
   if (form.dataset.action === "share") void shareScore(form);
   if (form.dataset.action === "auth-signin") void signInWithEmail(form);
   if (form.dataset.action === "auth-forgot") void sendPasswordReset(form);
   if (form.dataset.action === "auth-complete-oauth") void completeOAuthProfile(form);
   if (form.dataset.action === "auth-update-password") void updatePassword(form);
+  if (form.dataset.action === "auth-mfa-verify") void verifyMfaSignIn(form);
+  if (form.dataset.action === "auth-delete-account") void deleteAccountFromModal(form);
+  if (form.dataset.action === "mfa-confirm-enroll") void confirmMfaEnroll(form);
   if (form.dataset.action === "record") void createRecord(form, "result");
   if (form.dataset.action === "record-progress") void createRecord(form, "progress");
 }
 
 function onKeydown(event) {
+  if (event.key === "Enter" && event.target?.matches?.("#admin-user-search, #admin-log-search, #admin-archive-search")) {
+    event.preventDefault();
+    window.LuzzuAdmin?.handleAction("admin-apply-filters", event.target, event);
+    return;
+  }
   if (event.key === "Escape" && state.signupOpen) {
     if (!state.authBusy) {
       state.signupOpen = false;
@@ -4939,6 +5107,301 @@ function captureAuthDraft() {
   if (gdpr) state.authDraft.gdpr = gdpr.checked === true;
 }
 
+let turnstileScriptLoaded = false;
+let turnstileWidgetId = null;
+
+function mountTurnstileIfNeeded() {
+  const siteKey = String(state.config?.turnstileSiteKey || "").trim();
+  if (!siteKey) return;
+  const slot = document.getElementById("auth-turnstile");
+  if (!slot || slot.dataset.mounted === "1") return;
+  slot.dataset.mounted = "1";
+  state.turnstileToken = "";
+  const doRender = () => {
+    if (!window.turnstile || !document.getElementById("auth-turnstile")) return;
+    try {
+      turnstileWidgetId = window.turnstile.render("#auth-turnstile", {
+        sitekey: siteKey,
+        theme: "light",
+        callback: (token) => { state.turnstileToken = token || ""; },
+        "expired-callback": () => { state.turnstileToken = ""; },
+        "error-callback": () => { state.turnstileToken = ""; },
+      });
+    } catch {}
+  };
+  if (window.turnstile) {
+    doRender();
+    return;
+  }
+  if (!turnstileScriptLoaded) {
+    turnstileScriptLoaded = true;
+    const s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    s.async = true;
+    s.defer = true;
+    s.onload = doRender;
+    document.head.appendChild(s);
+  }
+}
+
+function resetTurnstile() {
+  state.turnstileToken = "";
+  if (window.turnstile && turnstileWidgetId != null) {
+    try { window.turnstile.reset(turnstileWidgetId); } catch {}
+  }
+}
+
+function captchaOptions() {
+  const siteKey = String(state.config?.turnstileSiteKey || "").trim();
+  if (!siteKey || !state.turnstileToken) return {};
+  return { captchaToken: state.turnstileToken };
+}
+
+async function logSecurityEvent(eventType, severity = "info", actorEmail = "", details = {}) {
+  try {
+    const client = await cloud();
+    if (!client) return;
+    if (eventType === "auth_signin_failed") {
+      await client.rpc("log_failed_signin", {
+        p_email: actorEmail || null,
+        p_reason: String(details?.reason || "invalid_credentials").slice(0, 120),
+      });
+      return;
+    }
+    await client.rpc("log_event", {
+      p_event_type: eventType,
+      p_severity: severity,
+      p_actor_email: actorEmail || state.account?.email || null,
+      p_details: details || {},
+    });
+  } catch {}
+}
+
+async function fetchLearnerRow(client, userId) {
+  let { data, error } = await client
+    .from("learners")
+    .select("id, first_name, last_name, email, role, status, gdpr_accepted")
+    .eq("id", userId)
+    .maybeSingle();
+  // Backward-compatible fallback if user hasn't run the new schema.sql migration yet
+  if (error && /role|status|column/i.test(String(error.message || ""))) {
+    const fallback = await client
+      .from("learners")
+      .select("id, first_name, last_name, email, gdpr_accepted")
+      .eq("id", userId)
+      .maybeSingle();
+    data = fallback.data;
+    error = fallback.error;
+  }
+  return { row: data, error };
+}
+
+async function refreshMfaStatus(client) {
+  state.mfaEnrolled = false;
+  state.mfaFactorId = "";
+  try {
+    const { data } = await client.auth.mfa.listFactors();
+    const verified = (data?.totp || []).find((f) => f.status === "verified");
+    if (verified) {
+      state.mfaEnrolled = true;
+      state.mfaFactorId = verified.id;
+    }
+  } catch {}
+}
+
+async function checkNeedsMfa(client) {
+  try {
+    const { data: aal } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (aal?.nextLevel === "aal2" && aal?.currentLevel !== "aal2") {
+      const { data: factors } = await client.auth.mfa.listFactors();
+      const totp = (factors?.totp || []).find((f) => f.status === "verified");
+      if (totp) return totp.id;
+    }
+  } catch {}
+  return "";
+}
+
+async function startMfaEnroll() {
+  if (state.mfaBusy || !state.account) return;
+  state.mfaBusy = "enroll";
+  state.mfaError = "";
+  render();
+  try {
+    const client = await cloud();
+    // Clean up any abandoned unverified factors first
+    const { data: existing } = await client.auth.mfa.listFactors();
+    for (const f of (existing?.totp || [])) {
+      if (f.status === "unverified") {
+        await client.auth.mfa.unenroll({ factorId: f.id }).catch(() => null);
+      }
+    }
+    const { data, error } = await client.auth.mfa.enroll({
+      factorType: "totp",
+      friendlyName: "Luzzu Authenticator",
+    });
+    if (error) throw error;
+    state.mfaEnrollData = {
+      id: data.id,
+      qrCode: data.totp.qr_code,
+      secret: data.totp.secret,
+    };
+  } catch (err) {
+    state.mfaError = authError(err);
+  }
+  state.mfaBusy = "";
+  render();
+}
+
+async function cancelMfaEnroll() {
+  const id = state.mfaEnrollData?.id;
+  state.mfaEnrollData = null;
+  state.mfaError = "";
+  render();
+  if (id) {
+    try {
+      const client = await cloud();
+      if (client) await client.auth.mfa.unenroll({ factorId: id });
+    } catch {}
+  }
+}
+
+async function confirmMfaEnroll(form) {
+  if (state.mfaBusy || !state.mfaEnrollData) return;
+  const code = String(new FormData(form).get("code") || "").replace(/\s+/g, "");
+  if (!/^\d{6}$/.test(code)) {
+    state.mfaError = "Enter the 6-digit code from your authenticator app.";
+    render();
+    return;
+  }
+  state.mfaBusy = "verify";
+  state.mfaError = "";
+  render();
+  try {
+    const client = await cloud();
+    const { data: ch, error: chErr } = await client.auth.mfa.challenge({ factorId: state.mfaEnrollData.id });
+    if (chErr) throw chErr;
+    const { error: verErr } = await client.auth.mfa.verify({
+      factorId: state.mfaEnrollData.id,
+      challengeId: ch.id,
+      code,
+    });
+    if (verErr) throw verErr;
+    state.mfaEnrolled = true;
+    state.mfaFactorId = state.mfaEnrollData.id;
+    state.mfaEnrollData = null;
+    void logSecurityEvent("auth_mfa_enrolled", "info", state.account?.email);
+    showToast("2-Step Verification enabled!");
+  } catch (err) {
+    state.mfaError = authError(err);
+  }
+  state.mfaBusy = "";
+  render();
+}
+
+async function disableMfa() {
+  if (state.mfaBusy || !state.mfaFactorId) return;
+  if (!window.confirm("Disable 2-Step Verification (2FA) on your account?")) return;
+  state.mfaBusy = "disable";
+  state.mfaError = "";
+  render();
+  try {
+    const client = await cloud();
+    const { error } = await client.auth.mfa.unenroll({ factorId: state.mfaFactorId });
+    if (error) throw error;
+    state.mfaEnrolled = false;
+    state.mfaFactorId = "";
+    void logSecurityEvent("auth_mfa_unenrolled", "warn", state.account?.email);
+    showToast("2-Step Verification disabled");
+  } catch (err) {
+    state.mfaError = authError(err);
+  }
+  state.mfaBusy = "";
+  render();
+}
+
+async function verifyMfaSignIn(form) {
+  if (state.authBusy || !state.mfaChallengeFactorId) return;
+  const code = String(new FormData(form).get("code") || "").replace(/\s+/g, "");
+  if (!/^\d{6}$/.test(code)) {
+    state.authMessage = { tone: "error", text: "Enter the 6-digit code from your authenticator app." };
+    render({ modalOnly: true, focus: "#auth-mfa-code" });
+    return;
+  }
+  state.authBusy = "Verifying 2FA code…";
+  state.authMessage = null;
+  render({ modalOnly: true, loaderOnly: true });
+  try {
+    const client = await cloud();
+    const { data: ch, error: chErr } = await client.auth.mfa.challenge({ factorId: state.mfaChallengeFactorId });
+    if (chErr) throw chErr;
+    const { error: verErr } = await client.auth.mfa.verify({
+      factorId: state.mfaChallengeFactorId,
+      challengeId: ch.id,
+      code,
+    });
+    if (verErr) throw verErr;
+    state.mfaChallengeFactorId = "";
+    state.authBusy = "";
+    state.signupOpen = false;
+    state.authMode = "signin";
+    state.authMessage = null;
+    await restoreAccount();
+    void logSecurityEvent("auth_mfa_verified", "info", state.account?.email);
+    render();
+    showToast(`Signed in as ${state.account?.firstName || "Learner"}!`);
+    return;
+  } catch (err) {
+    state.authBusy = "";
+    state.authMessage = { tone: "error", text: authError(err) };
+    render({ modalOnly: true, focus: "#auth-mfa-code" });
+  }
+}
+
+async function deleteAccountFromModal(form) {
+  if (state.authBusy || !state.account) return;
+  const confirmed = form.querySelector("[name='confirm_delete']")?.checked === true;
+  const reason = String(new FormData(form).get("reason") || "user_requested").trim();
+  if (!confirmed) {
+    state.authMessage = { tone: "error", text: "Please tick the confirmation box before archiving and deleting your account." };
+    render({ modalOnly: true, focus: "#record-status" });
+    return;
+  }
+  state.authBusy = "Archiving & deleting account…";
+  state.authMessage = null;
+  render({ modalOnly: true, loaderOnly: true });
+  try {
+    const client = await cloud();
+    let { error } = await client.rpc("archive_my_record", { p_reason: reason });
+    // Fallback to zero-arg archive_my_record() if older SQL function is still deployed
+    if (error && /could not find the function/i.test(String(error.message || ""))) {
+      const fb = await client.rpc("archive_my_record");
+      error = fb.error;
+    }
+    if (error) throw error;
+    await client.auth.signOut();
+    window.LuzzuAdmin?.reset();
+    state.account = null;
+    state.remoteScores = null;
+    state.mfaEnrolled = false;
+    state.mfaFactorId = "";
+    state.mfaEnrollData = null;
+    state.pendingOAuthUser = null;
+    state.signupOpen = false;
+    state.authBusy = "";
+    state.authMode = "signin";
+    state.authMessage = null;
+    state.deleteState = "done";
+    if (state.route.view === "admin") location.hash = "#/";
+    render();
+    showToast("Your account was archived and removed.");
+    return;
+  } catch (err) {
+    state.authBusy = "";
+    state.authMessage = { tone: "error", text: authError(err) };
+    render({ modalOnly: true, focus: "#record-status" });
+  }
+}
+
 function setAccount(row, user) {
   if (!row?.gdpr_accepted) {
     state.account = null;
@@ -4951,6 +5414,8 @@ function setAccount(row, user) {
     firstName: row.first_name,
     lastName: row.last_name,
     email: row.email,
+    role: row.role === "admin" ? "admin" : "learner",
+    status: row.status === "suspended" ? "suspended" : "active",
     provider: providerLabel(user),
     googleAvatar: /^https:\/\//i.test(googleAvatar) ? googleAvatar : "",
   };
@@ -5000,11 +5465,7 @@ async function syncRemoteToLocal(client, userId) {
 }
 
 async function ensureLearnerRow(client, user, profile) {
-  const { data: existing } = await client
-    .from("learners")
-    .select("id, first_name, last_name, email, gdpr_accepted")
-    .eq("id", user.id)
-    .maybeSingle();
+  const { row: existing } = await fetchLearnerRow(client, user.id);
 
   if (existing?.gdpr_accepted) {
     setAccount(existing, user);
@@ -5026,6 +5487,8 @@ async function ensureLearnerRow(client, user, profile) {
     first_name: profile.firstName,
     last_name: profile.lastName,
     email: profile.email,
+    role: "learner",
+    status: "active",
     gdpr_accepted: true,
   }, user);
   const rows = localBestRows(user.id);
@@ -5125,16 +5588,40 @@ async function restoreAccount(prefetchedAuthUrl) {
     state.authMessage = null;
   }
 
-  const { data: row, error } = await client
-    .from("learners")
-    .select("id, first_name, last_name, email, gdpr_accepted")
-    .eq("id", user.id)
-    .maybeSingle();
+  // Enforce 2FA challenge if user has MFA enrolled and session is still AAL1
+  if (!recoveryActive) {
+    const challengeFactor = await checkNeedsMfa(client);
+    if (challengeFactor) {
+      state.mfaChallengeFactorId = challengeFactor;
+      state.authMode = "mfa-verify";
+      state.signupOpen = true;
+      state.authMessage = null;
+      return;
+    }
+  }
+
+  const { row, error } = await fetchLearnerRow(client, user.id);
+
+  if (!error && row?.status === "suspended") {
+    void logSecurityEvent("auth_suspended_blocked", "warn", row.email);
+    await client.auth.signOut();
+    state.authMode = "signin";
+    state.signupOpen = true;
+    state.authMessage = { tone: "error", text: "This account has been suspended by an administrator." };
+    return;
+  }
 
   if (!error && row?.gdpr_accepted) {
     setAccount(row, user);
-    await syncRemoteToLocal(client, user.id);
-    if (authUrl.hasCallback && !recoveryActive) showToast(`Signed in as ${row.first_name}!`);
+    await Promise.all([
+      syncRemoteToLocal(client, user.id),
+      refreshMfaStatus(client),
+    ]);
+    if (authUrl.hasCallback && !recoveryActive) {
+      const prov = providerLabel(user);
+      void logSecurityEvent(prov === "Google" ? "auth_signin_google" : "auth_signin_email", "info", row.email, { provider: prov || "Email" });
+      showToast(`Signed in as ${row.first_name}!`);
+    }
     return;
   }
 
@@ -5209,8 +5696,17 @@ function authError(error, providerName) {
   if (/user already registered|already exists/i.test(text) || code === "23505" || /duplicate/i.test(text)) {
     return "An account with that email already exists. Switch to Sign in to access your saved progress.";
   }
-  if (/password.*6|weak password/i.test(text)) {
-    return "Please choose a password with at least 6 characters.";
+  if (/pwned|compromised|leaked|breached/i.test(text)) {
+    return "That password has appeared in a known data breach. Please choose a stronger, unique password.";
+  }
+  if (/captcha/i.test(text)) {
+    return "Please complete the human verification check and try again.";
+  }
+  if (/totp|mfa|factor|invalid.*code|otp/i.test(text)) {
+    return "Invalid or expired verification code. Check your authenticator app and try again.";
+  }
+  if (/password.*6|password.*8|weak password/i.test(text)) {
+    return "Please choose a stronger password (at least 8 characters).";
   }
   if (/rate limit|too many requests|for security purposes/i.test(text)) {
     return "Too many attempts right now — please wait a moment and try again.";
@@ -5285,20 +5781,42 @@ async function signInWithEmail(form) {
   try {
     const client = await cloud();
     if (!client) throw new Error("Cloud account configuration is missing.");
-    const { data, error } = await client.auth.signInWithPassword({ email, password });
+    const { data, error } = await client.auth.signInWithPassword({
+      email,
+      password,
+      options: captchaOptions(),
+    });
+    resetTurnstile();
     if (error) throw error;
     const user = data?.user;
     if (!user) throw new Error("Sign in could not be completed.");
 
-    const { data: row } = await client
-      .from("learners")
-      .select("id, first_name, last_name, email, gdpr_accepted")
-      .eq("id", user.id)
-      .maybeSingle();
+    const challengeFactor = await checkNeedsMfa(client);
+    if (challengeFactor) {
+      state.mfaChallengeFactorId = challengeFactor;
+      state.authMode = "mfa-verify";
+      state.signupOpen = true;
+      state.authMessage = null;
+      state.authBusy = "";
+      render({ modalOnly: true, focus: "#auth-mfa-code" });
+      return;
+    }
+
+    const { row } = await fetchLearnerRow(client, user.id);
+
+    if (row?.status === "suspended") {
+      void logSecurityEvent("auth_suspended_blocked", "warn", row.email);
+      await client.auth.signOut();
+      throw new Error("This account has been suspended by an administrator.");
+    }
 
     if (row?.gdpr_accepted) {
       setAccount(row, user);
-      await syncRemoteToLocal(client, user.id);
+      await Promise.all([
+        syncRemoteToLocal(client, user.id),
+        refreshMfaStatus(client),
+      ]);
+      void logSecurityEvent("auth_signin_email", "info", row.email, { role: row.role || "learner" });
       state.signupOpen = false;
       state.authMessage = null;
       state.authBusy = "";
@@ -5337,6 +5855,8 @@ async function signInWithEmail(form) {
     render({ modalOnly: true, focus: "#auth-first-name" });
     return;
   } catch (error) {
+    resetTurnstile();
+    void logSecurityEvent("auth_signin_failed", "warn", email, { reason: String(error?.message || "invalid_credentials").slice(0, 120) });
     state.authBusy = "";
     state.authMessage = { tone: "error", text: authError(error) };
     render({ modalOnly: true, focus: "#record-status" });
@@ -5386,10 +5906,16 @@ async function sendPasswordReset(form) {
   try {
     const client = await cloud();
     if (!client) throw new Error("Cloud account configuration is missing.");
-    const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: authRedirectUrl() });
+    const { error } = await client.auth.resetPasswordForEmail(email, {
+      redirectTo: authRedirectUrl(),
+      ...captchaOptions(),
+    });
+    resetTurnstile();
     if (error) throw error;
+    void logSecurityEvent("auth_password_reset_request", "info", email);
     state.authMessage = { tone: "ok", text: `Password reset link sent to ${email}. Check your inbox!` };
   } catch (error) {
+    resetTurnstile();
     state.authMessage = { tone: "error", text: authError(error) };
   }
   state.authBusy = "";
@@ -5401,8 +5927,8 @@ async function updatePassword(form) {
   const fd = new FormData(form);
   const password = String(fd.get("password") || "");
   const confirm = String(fd.get("confirm_password") || "");
-  if (password.length < 6) {
-    state.authMessage = { tone: "error", text: "Choose a new password with at least 6 characters." };
+  if (password.length < 8) {
+    state.authMessage = { tone: "error", text: "Choose a new password with at least 8 characters." };
     render({ modalOnly: true, focus: "#auth-new-password" });
     return;
   }
@@ -5419,6 +5945,7 @@ async function updatePassword(form) {
     if (!client) throw new Error("Cloud account configuration is missing.");
     const { error } = await client.auth.updateUser({ password });
     if (error) throw error;
+    void logSecurityEvent("auth_password_updated", "info", state.account?.email);
     state.isRecoverySession = false;
     state.authMode = "signin";
     state.signupOpen = false;
@@ -5429,6 +5956,8 @@ async function updatePassword(form) {
     showToast("Password updated!");
     return;
   } catch (error) {
+    resetTurnstile();
+    void logSecurityEvent("auth_signin_failed", "warn", email, { reason: String(error?.message || "invalid_credentials").slice(0, 120) });
     state.authBusy = "";
     state.authMessage = { tone: "error", text: authError(error) };
     render({ modalOnly: true, focus: "#record-status" });
@@ -5476,6 +6005,8 @@ async function completeOAuthProfile(form) {
     showToast(`Welcome, ${firstName}!`);
     return;
   } catch (error) {
+    resetTurnstile();
+    void logSecurityEvent("auth_signin_failed", "warn", email, { reason: String(error?.message || "invalid_credentials").slice(0, 120) });
     state.authBusy = "";
     state.authMessage = { tone: "error", text: authError(error) };
     render({ modalOnly: true, focus: "#record-status" });
@@ -5485,6 +6016,7 @@ async function completeOAuthProfile(form) {
 async function signOutAccount() {
   if (state.authSigningOut) return;
   state.authSigningOut = true;
+  const email = state.account?.email || "";
   if (state.signupOpen) {
     state.authBusy = "Signing out…";
     render({ modalOnly: true, loaderOnly: true });
@@ -5492,17 +6024,24 @@ async function signOutAccount() {
     render();
   }
   try {
+    if (email) await logSecurityEvent("auth_signout", "info", email);
     const client = await cloud();
     if (client) await client.auth.signOut();
   } catch {}
+  window.LuzzuAdmin?.reset();
   state.account = null;
   state.remoteScores = null;
+  state.mfaEnrolled = false;
+  state.mfaFactorId = "";
+  state.mfaEnrollData = null;
+  state.mfaChallengeFactorId = "";
   state.pendingOAuthUser = null;
   state.signupOpen = false;
   state.authMessage = null;
   state.authBusy = "";
   state.authSigningOut = false;
   state.deleteState = "idle";
+  if (state.route.view === "admin") location.hash = "#/";
   render();
   showToast("Signed out");
 }
@@ -5548,8 +6087,8 @@ async function createRecord(form, source) {
     fail("Please enter a valid email address.", "#record-email");
     return;
   }
-  if (password.length < 6) {
-    fail("Please choose a password with at least 6 characters.", "#record-password");
+  if (password.length < 8) {
+    fail("Please choose a password with at least 8 characters.", "#record-password");
     return;
   }
   if (!agreed) {
@@ -5569,8 +6108,10 @@ async function createRecord(form, source) {
       options: {
         emailRedirectTo: authRedirectUrl(),
         data: { first_name: firstName, last_name: lastName, full_name: `${firstName} ${lastName}` },
+        ...captchaOptions(),
       },
     });
+    resetTurnstile();
     if (error) throw error;
     const user = data?.user;
     if (!user) throw new Error("Account creation could not be completed.");
@@ -5578,6 +6119,8 @@ async function createRecord(form, source) {
     if (Array.isArray(user.identities) && user.identities.length === 0) {
       throw new Error("User already registered");
     }
+
+    void logSecurityEvent("auth_signup", "info", email, { confirmed: Boolean(data.session) });
 
     if (data.session) {
       await ensureLearnerRow(client, user, { firstName, lastName, email });
@@ -5602,6 +6145,7 @@ async function createRecord(form, source) {
     render({ modalOnly: true });
     return;
   } catch (error) {
+    resetTurnstile();
     if (!state.account) state.account = null;
     state.authBusy = "";
     state.authMessage = { tone: "error", text: authError(error) };
